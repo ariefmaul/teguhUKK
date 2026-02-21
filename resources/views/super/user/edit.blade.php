@@ -1,0 +1,149 @@
+@extends('layouts.super')
+@section('content')
+{{-- halaman edit user --}}
+    <div class="max-w-2xl bg-slate-900 border border-slate-700 rounded-2xl shadow p-6">
+
+        <h2 class="text-lg font-semibold text-white mb-6">
+            Edit User
+        </h2>
+
+        @if ($errors->any())
+            <div class="mb-4 p-4 rounded-lg bg-red-600 text-white text-sm">
+                <ul class="list-disc pl-5 space-y-1">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        <form action="{{ route('users.update', $user->id) }}" method="POST" class="space-y-5">
+            @csrf
+            @method('PUT')
+
+            <!-- Nama -->
+            <div>
+                <label class="block text-sm font-medium text-slate-300 mb-1">
+                    Nama
+                </label>
+                <input type="text" name="nama_lengkap"
+                    class="w-full rounded-lg bg-slate-800 border border-slate-700
+                       text-white px-4 py-2
+                       focus:outline-none focus:ring-2 focus:ring-blue-500
+                       focus:border-blue-500 transition"
+                    placeholder="Masukkan nama" value="{{ old('nama_lengkap', $user->name) }}">
+            </div>
+            {{-- username --}}
+            <div>
+                <label class="block text-sm font-medium text-slate-300 mb-1">
+                    Username
+                </label>
+                <input type="text" name="username"
+                    class="w-full rounded-lg bg-slate-800 border border-slate-700
+                       text-white px-4 py-2
+                       focus:outline-none focus:ring-2 focus:ring-blue-500
+                       focus:border-blue-500 transition"
+                    placeholder="Masukkan username" value="{{ old('username', $user->username) }}">
+            </div>
+
+            <!-- Email -->
+            <div>
+                <label class="block text-sm font-medium text-slate-300 mb-1">
+                    Email
+                </label>
+                <input type="email" name="email"
+                    class="w-full rounded-lg bg-slate-800 border border-slate-700
+                       text-white px-4 py-2
+                       focus:outline-none focus:ring-2 focus:ring-blue-500
+                       focus:border-blue-500 transition"
+                    placeholder="Masukkan email" value="{{ old('email', $user->email) }}">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-300 mb-1">
+                    Password (Kosongkan jika tidak ingin mengubah)
+                </label>
+                <input type="password" name="password"
+                    class="w-full rounded-lg bg-slate-800 border border-slate-700
+                       text-white px-4 py-2
+                       focus:outline-none focus:ring-2 focus:ring-blue-500
+                       focus:border-blue-500 transition"
+                    placeholder="Masukkan password" value="{{ old('password') }}">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-300 mb-1">
+                    Konfirmasi Password (Kosongkan jika tidak ingin mengubah)
+                </label>
+                <input type="password" name="password_confirmation"
+                    class="w-full rounded-lg bg-slate-800 border border-slate-700
+                       text-white px-4 py-2
+                       focus:outline-none focus:ring-2 focus:ring-blue-500
+                       focus:border-blue-500 transition"
+                    placeholder="Masukkan konfirmasi password" value="{{ old('password_confirmation') }}">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-300 mb-1">
+                    Role
+                </label>
+                <select name="id_role" id="id_role"
+                    class="w-full rounded-lg bg-slate-800 border border-slate-700
+                       text-white px-4 py-2
+                       focus:outline-none focus:ring-2 focus:ring-blue-500
+                       focus:border-blue-500 transition">
+                     <option value="">-- Pilih Role --</option>
+                     @foreach ($roles as $role)
+                        <option value="{{ $role->id_role }}" data-role="{{ strtolower($role->nama_role) }}" {{ old('id_role', $user->id_role) == $role->id_role ? 'selected' : '' }}>
+                             {{ $role->nama_role }}
+                         </option>
+                     @endforeach
+                </select>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-300 mb-1">
+                    Sekolah (Hanya untuk Kasir Sekolah)
+                </label>
+                <select name="id_sekolah" id="id_sekolah"
+                    class="w-full rounded-lg bg-slate-800 border border-slate-700
+                       text-white px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500
+                          focus:border-blue-500 transition">
+                        <option value="">-- Pilih Sekolah --</option>
+                        @foreach ($sekolahs as $sekolah)
+                            <option value="{{ $sekolah->id_sekolah }}" {{ old('id_sekolah', $user->id_sekolah) == $sekolah->id_sekolah ? 'selected' : '' }}>
+                                {{ $sekolah->nama_sekolah }}
+                            </option>
+                        @endforeach
+                </select>
+            </div>
+            <div>
+                <button type="submit"
+                    class="w-full rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium px-4 py-2
+                       focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                    Update User
+                </button>
+            </div>
+        </form>
+    </div>
+@endsection
+@section('scripts')
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const roleSelect = document.getElementById('id_role');
+            const sekolahField = document.getElementById('id_sekolah');
+
+            function toggleSekolahField() {
+                const selectedRole = roleSelect.options[roleSelect.selectedIndex].getAttribute('data-role');
+                if (selectedRole === 'kasir') {
+                    sekolahField.parentElement.classList.remove('hidden');
+                } else {
+                    sekolahField.parentElement.classList.add('hidden');
+                    sekolahField.value = '';
+                }
+            }
+
+            roleSelect.addEventListener('change', toggleSekolahField);
+
+            // Initial check on page load
+            toggleSekolahField();
+        });
+    </script>
+@endsection
+

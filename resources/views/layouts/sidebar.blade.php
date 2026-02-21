@@ -56,6 +56,18 @@
 
                 <span>Manajemen User</span>
             </a>
+            <a href="{{ route('sekolah.index') }}"
+               class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
+               {{ request()->routeIs('sekolah.*')
+                    ? 'bg-slate-800 text-white'
+                    : 'text-slate-400 hover:bg-slate-800 hover:text-white' }}">
+
+                @if(request()->routeIs('sekolah.*'))
+                    <span class="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r"></span>
+                @endif
+
+                <span>Manajemen Sekolah</span>
+            </a>
         @endif
 
         @if ($role === 'admin_sekolah')

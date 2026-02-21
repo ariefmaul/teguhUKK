@@ -15,7 +15,8 @@ Route::middleware(['auth', 'role:super_admin'])->group(function () {
     Route::get('/dashboard-super', function () {
         return view('super.dashboard');
     })->name('dashboard.super');
-    Route::resource('/users', \App\Http\Controllers\super_admin\UserController::class);
+    Route::resource('/users', \App\Http\Controllers\SuperAdmin\UserController::class);
+    Route::resource('/sekolah', \App\Http\Controllers\SuperAdmin\SekolahController::class);
 });
 
 Route::middleware(['auth', 'role:admin_sekolah'])->group(function () {

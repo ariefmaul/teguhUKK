@@ -3,16 +3,18 @@
 namespace App\Http\Controllers\SuperAdmin;
 
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
 
-class UserController extends Controller
+
+class SekolahController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        $user = \App\Models\User::with(['sekolah', 'role'])->get();
-        return view('super.user.index', compact('user'));
+        $sekolah = \App\Models\Sekolah::all();
+        return view('super.sekolah.index', compact('sekolah'));
     }
 
     /**
