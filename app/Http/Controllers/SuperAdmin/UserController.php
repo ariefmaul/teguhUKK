@@ -110,6 +110,7 @@ if ($existing) {
             'username' => ['required', 'string', 'max:255', Rule::unique('users', 'username')->whereNull('deleted_at')->ignore($user->id)],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', Rule::unique('users', 'email')->whereNull('deleted_at')->ignore($user->id)],
             'password' => ['nullable', 'confirmed'],
+            
             'id_role' => ['required', 'exists:roles,id_role'],
             'id_sekolah' => ['nullable', 'exists:tb_sekolah,id_sekolah'],
         ]);

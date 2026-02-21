@@ -1,14 +1,17 @@
 @extends('layouts.super')
 
 @section('content')
-    <div class="max-w-2xl bg-slate-900 border border-slate-700 rounded-2xl shadow p-6">
+<div class="py-12">
+
+
+    <div class="max-w-2xl bg-slate-900 border border-slate-700 rounded-2xl shadow p-6 mx-auto">
 
         <h2 class="text-lg font-semibold text-white mb-6">
             Tambah User
         </h2>
 
 
-@if ($errors->any())
+{{-- @if ($errors->any())
     <div class="mb-4 p-4 rounded-lg bg-red-600 text-white text-sm">
         <ul class="list-disc pl-5 space-y-1">
             @foreach ($errors->all() as $error)
@@ -16,7 +19,7 @@
             @endforeach
         </ul>
     </div>
-@endif
+@endif --}}
         <form action="{{ route('users.store') }}" method="POST" class="space-y-5">
             @csrf
 
@@ -31,6 +34,9 @@
                        focus:outline-none focus:ring-2 focus:ring-blue-500
                        focus:border-blue-500 transition"
                     placeholder="Masukkan nama" value="{{ old('nama_lengkap') }}">
+                @error('nama_lengkap')
+                    <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                @enderror
             </div>
             {{-- username --}}
             <div>
@@ -43,6 +49,9 @@
                        focus:outline-none focus:ring-2 focus:ring-blue-500
                        focus:border-blue-500 transition"
                     placeholder="Masukkan username" value="{{ old('username') }}">
+                    @error('username')
+                    <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                @enderror
             </div>
 
             <!-- Email -->
@@ -56,6 +65,9 @@
                        focus:outline-none focus:ring-2 focus:ring-blue-500
                        focus:border-blue-500 transition"
                     placeholder="Masukkan email" value="{{ old('email') }}">
+                    @error('email')
+                    <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                @enderror
             </div>
 
             <!-- Password -->
@@ -69,6 +81,9 @@
                        focus:outline-none focus:ring-2 focus:ring-blue-500
                        focus:border-blue-500 transition"
                     placeholder="Masukkan password" value="{{ old('password') }}">
+                    @error('password')
+                    <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                @enderror
             </div>
 
             <div>
@@ -81,6 +96,9 @@
                        focus:outline-none focus:ring-2 focus:ring-blue-500
                        focus:border-blue-500 transition"
                     placeholder="Masukkan konfirmasi password" value="{{ old('password_confirmation') }}">
+                    @error('password_confirmation')
+                    <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                @enderror
             </div>
 
             <!-- Role -->
@@ -101,6 +119,9 @@
                         </option>
                     @endforeach
                 </select>
+                @error('id_role')
+                    <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                @enderror
             </div>
 
             <!-- Sekolah (Hidden by default) -->
@@ -120,6 +141,9 @@
                         </option>
                     @endforeach
                 </select>
+                @error('id_sekolah')
+                    <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                @enderror
             </div>
 
             <!-- Button -->
@@ -139,6 +163,7 @@
             </div>
 
         </form>
+    </div>
     </div>
 @endsection
 @section('scripts')

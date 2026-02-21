@@ -34,12 +34,12 @@
             {{ session('success') }}
         </div>
     @endif
-<div class="overflow-x-auto rounded-xl border border-slate-700 bg-slate-900 shadow">
-    <table class="min-w-full text-sm text-left text-slate-300">
+<div class="overflow-x-auto rounded-xl dark:border border-slate-700 dark:bg-slate-900 shadow">
+    <table class="min-w-full text-sm text-left dark:text-slate-300">
 
-        <thead class="bg-slate-800 text-xs uppercase tracking-wider text-slate-400">
+        <thead class="dark:bg-slate-800 text-xs uppercase tracking-wider dark:text-slate-400">
             <tr>
-                <th class="px-6 py-3">ID</th>
+                <th class="px-6 py-3">No</th>
                 <th class="px-6 py-3">Nama</th>
                 <th class="px-6 py-3">Email</th>
                 <th class="px-6 py-3">Role</th>
@@ -47,11 +47,14 @@
             </tr>
         </thead>
 
-        <tbody class="divide-y divide-slate-700">
+        <tbody class="divide-y dark:divide-slate-700">
+            @php
+                $no = 1;
+            @endphp
             @foreach($user as $item)
-            <tr class="hover:bg-slate-800 transition">
-                <td class="px-6 py-4 font-medium text-white">
-                    {{ $item->id }}
+            <tr class="dark:hover:bg-slate-800 transition">
+                <td class="px-6 py-4 font-medium dark:text-white">
+                    {{ $no++ }}
                 </td>
 
                 <td class="px-6 py-4">
@@ -65,9 +68,9 @@
                 <td class="px-6 py-4">
                     {{-- {{ $item->role ? $item->role->nama_role : 'N/A' }} --}}
                     @if($item->role->nama_role == 'super_admin')
-                        <span class="bg-yellow-500 text-yellow-900 text-xs px-2 py-1 rounded-full ml-2">Super Admin</span>
+                        <span class="bg-yellow-500 text-white text-xs px-2 py-1 rounded-full ml-2">Super Admin</span>
                     @elseif($item->role->nama_role == 'admin_sekolah')
-                        <span class="bg-green-500 text-green-900 text-xs px-2 py-1 rounded-full ml-2">Admin Sekolah - {{ $item->sekolah->nama_sekolah }}</span>
+                        <span class="bg-green-500 text-white text-xs px-2 py-1 rounded-full ml-2">Admin Sekolah - {{ $item->sekolah->nama_sekolah }}</span>
                     @elseif($item->role->nama_role == 'kasir')
                         <span class="bg-blue-500 text-blue-900 text-xs px-2 py-1 rounded-full ml-2">Kasir Sekolah - {{ $item->sekolah->nama_sekolah }}</span>
                     @else
@@ -77,13 +80,15 @@
 
                 <td class="px-6 py-4 text-center space-x-3">
                     <a href="{{ route('users.edit', $item->id) }}"
-                       class="text-blue-400 hover:text-blue-300 transition">
+                       class="inline-flex items-center px-3 py-1 bg-yellow-500 hover:bg-yellow-600
+                       text-white text-xs font-medium rounded-lg transition">
                         Edit
                     </a>
 
                  <button type="button"
     onclick="confirmDelete({{ $item->id }})"
-    class="text-red-400 hover:text-red-300 transition">
+    class="inline-flex items-center px-3 py-1 bg-red-600 hover:bg-red-700
+                                text-white text-xs font-medium rounded-lg transition">
     Hapus
 </button>
                 </td>

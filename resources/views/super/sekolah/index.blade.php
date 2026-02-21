@@ -16,12 +16,12 @@
             {{ session('success') }}
         </div>
     @endif
-    <div class="overflow-x-auto rounded-xl border border-slate-700 bg-slate-900 shadow">
+    <div class="overflow-x-auto rounded-xl dark:border border-slate-700 dark:bg-slate-900 shadow">
         <table class="min-w-full text-sm text-left text-slate-300">
 
-            <thead class="bg-slate-800 text-xs uppercase tracking-wider text-slate-400">
+            <thead class="dark:bg-slate-800 text-xs uppercase tracking-wider dark:text-slate-400 text-black">
                 <tr>
-                    <th class="px-6 py-3">ID</th>
+                    <th class="px-6 py-3">No</th>
                     <th class="px-6 py-3">Kode Sekolah</th>
                     <th class="px-6 py-3">Nama Sekolah</th>
                     <th class="px-6 py-3">Alamat</th>
@@ -31,10 +31,14 @@
             </thead>
 
             <tbody class="divide-y divide-slate-700">
+                @php
+
+                $no = 1;
+                @endphp
                 @foreach ($sekolah as $item)
-                    <tr class="hover:bg-slate-800 transition">
-                        <td class="px-6 py-4 font-medium text-white">
-                            {{ $item->id_sekolah }}
+                    <tr class="dark:hover:bg-slate-800 transition text-black dark:text-slate-400">
+                        <td class="px-6 py-4 font-medium dark:text-white">
+                            {{ $no++ }}
                         </td>
 
                         <td class="px-6 py-4">

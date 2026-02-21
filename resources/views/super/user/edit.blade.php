@@ -1,21 +1,15 @@
 @extends('layouts.super')
 @section('content')
 {{-- halaman edit user --}}
-    <div class="max-w-2xl bg-slate-900 border border-slate-700 rounded-2xl shadow p-6">
+<div class="py-12">
+
+
+    <div class="max-w-2xl bg-slate-900 border border-slate-700 rounded-2xl shadow p-6 mx-auto">
 
         <h2 class="text-lg font-semibold text-white mb-6">
             Edit User
         </h2>
 
-        @if ($errors->any())
-            <div class="mb-4 p-4 rounded-lg bg-red-600 text-white text-sm">
-                <ul class="list-disc pl-5 space-y-1">
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
 
         <form action="{{ route('users.update', $user->id) }}" method="POST" class="space-y-5">
             @csrf
@@ -32,6 +26,9 @@
                        focus:outline-none focus:ring-2 focus:ring-blue-500
                        focus:border-blue-500 transition"
                     placeholder="Masukkan nama" value="{{ old('nama_lengkap', $user->name) }}">
+                    @error('nama_lengkap')
+                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                    @enderror
             </div>
             {{-- username --}}
             <div>
@@ -44,6 +41,9 @@
                        focus:outline-none focus:ring-2 focus:ring-blue-500
                        focus:border-blue-500 transition"
                     placeholder="Masukkan username" value="{{ old('username', $user->username) }}">
+                         @error('username')
+                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                    @enderror
             </div>
 
             <!-- Email -->
@@ -57,6 +57,9 @@
                        focus:outline-none focus:ring-2 focus:ring-blue-500
                        focus:border-blue-500 transition"
                     placeholder="Masukkan email" value="{{ old('email', $user->email) }}">
+                         @error('email')
+                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                    @enderror
             </div>
             <div>
                 <label class="block text-sm font-medium text-slate-300 mb-1">
@@ -67,7 +70,10 @@
                        text-white px-4 py-2
                        focus:outline-none focus:ring-2 focus:ring-blue-500
                        focus:border-blue-500 transition"
-                    placeholder="Masukkan password" value="{{ old('password') }}">
+                    placeholder="Masukkan password" >
+                         @error('password')
+                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                    @enderror
             </div>
             <div>
                 <label class="block text-sm font-medium text-slate-300 mb-1">
@@ -79,6 +85,9 @@
                        focus:outline-none focus:ring-2 focus:ring-blue-500
                        focus:border-blue-500 transition"
                     placeholder="Masukkan konfirmasi password" value="{{ old('password_confirmation') }}">
+                         @error('password_confirmation')
+                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                    @enderror
             </div>
             <div>
                 <label class="block text-sm font-medium text-slate-300 mb-1">
@@ -96,10 +105,13 @@
                          </option>
                      @endforeach
                 </select>
+                    @error('id_role')
+                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                    @enderror
             </div>
             <div>
                 <label class="block text-sm font-medium text-slate-300 mb-1">
-                    Sekolah (Hanya untuk Kasir Sekolah)
+                    Sekolah
                 </label>
                 <select name="id_sekolah" id="id_sekolah"
                     class="w-full rounded-lg bg-slate-800 border border-slate-700
@@ -112,6 +124,9 @@
                             </option>
                         @endforeach
                 </select>
+                    @error('id_sekolah')
+                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                    @enderror
             </div>
             <div>
                 <button type="submit"
@@ -122,6 +137,7 @@
             </div>
         </form>
     </div>
+    </div>
 @endsection
 @section('scripts')
     <script>
@@ -131,7 +147,7 @@
 
             function toggleSekolahField() {
                 const selectedRole = roleSelect.options[roleSelect.selectedIndex].getAttribute('data-role');
-                if (selectedRole === 'kasir') {
+                if (selectedRole !== 'super_admin') {
                     sekolahField.parentElement.classList.remove('hidden');
                 } else {
                     sekolahField.parentElement.classList.add('hidden');
