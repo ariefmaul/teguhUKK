@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Role extends Model
+{
+    protected $table = 'roles';
+    protected $primaryKey = 'id_role';
+    public $incrementing = true;
+    protected $keyType = 'int';
+
+    protected $fillable = [
+        'nama_role',
+    ];
+
+    protected $casts = [
+        'nama_role' => 'string',
+    ];
+
+    public function users()
+    {
+        return $this->hasMany(User::class, 'id_role', 'id_role');
+    }
+}

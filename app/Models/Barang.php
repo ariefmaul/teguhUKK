@@ -1,0 +1,60 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Traits\TenantScope;
+
+class Barang extends Model
+{
+    use SoftDeletes, TenantScope;
+
+    protected $table = 'tb_barang';
+    protected $primaryKey = 'id_barang';
+    public $incrementing = true;
+    protected $keyType = 'int';
+
+    protected $fillable = [
+        'id_sekolah',
+        'id_kategori',
+        'barcode',
+        'nama_barang',
+        'harga_beli',
+        'harga_jual',
+        'stok',
+        'satuan',
+        'is_active',
+        'created_by',
+        'deleted_by',
+        'is_delete',
+    ];
+
+    protected $casts = [
+        'harga_beli' => 'decimal:2',
+        'harga_jual' => 'decimal:2',
+        'is_active' => 'boolean',
+        'is_delete' => 'boolean',
+        'deleted_at' => 'datetime',
+    ];
+
+    public function sekolah()
+    {
+        return $this->belongsTo(Sekolah::class, 'id_sekolah', 'id_sekolah');
+    }
+
+    public function kategori()
+    {
+        return $this->belongsTo(Kategori::class, 'id_kategori', 'id_kategori');
+    }
+
+    public function detailPembelians()
+    {
+        return $this->hasMany(DetailPembelian::class, 'id_barang', 'id_barang');
+    }
+
+    public function detailPenjualans()
+    {
+        return $this->hasMany(DetailPenjualan::class, 'id_barang', 'id_barang');
+    }
+}

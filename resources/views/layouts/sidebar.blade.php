@@ -1,0 +1,162 @@
+<aside
+    x-cloak
+    class="fixed top-0 left-0 z-40 h-screen w-64 bg-slate-900
+           border-r border-slate-800
+           transition-transform duration-300 ease-in-out
+           lg:translate-x-0 lg:static lg:w-64
+           flex flex-col"
+    :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'">
+
+    @php
+        $role = Auth::user()?->role?->nama_role ?? null;
+    @endphp
+
+    <!-- Logo -->
+    <div class="h-20 flex items-center px-6 border-b border-slate-800">
+        <div>
+            <h1 class="text-lg font-bold text-white tracking-wide">
+                POS Koperasi
+            </h1>
+            <p class="text-xs text-slate-400 mt-1">
+                Sistem Penjualan
+            </p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="flex-1 px-3 py-6 space-y-1 overflow-y-auto">
+
+        @if ($role === 'super_admin')
+            <p class="px-3 text-xs text-slate-500 uppercase tracking-wider mb-2">
+                Administrator
+            </p>
+
+            <a href="{{ route('dashboard.super') }}"
+               class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
+               {{ request()->routeIs('dashboard.super')
+                    ? 'bg-slate-800 text-white'
+                    : 'text-slate-400 hover:bg-slate-800 hover:text-white' }}">
+
+                <!-- Active Indicator -->
+                @if(request()->routeIs('dashboard.super'))
+                    <span class="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r"></span>
+                @endif
+
+                <span>Dashboard</span>
+            </a>
+            <a href="{{ route('users.index') }}"
+               class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
+               {{ request()->routeIs('users.*')
+                    ? 'bg-slate-800 text-white'
+                    : 'text-slate-400 hover:bg-slate-800 hover:text-white' }}">
+
+                @if(request()->routeIs('users.*'))
+                    <span class="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r"></span>
+                @endif
+
+                <span>Manajemen User</span>
+            </a>
+        @endif
+
+        @if ($role === 'admin_sekolah')
+            <p class="px-3 text-xs text-slate-500 uppercase tracking-wider mb-2 mt-6">
+                Operasional
+            </p>
+
+            <a href="{{ route('dashboard.admin') }}"
+               class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
+               {{ request()->routeIs('dashboard.admin')
+                    ? 'bg-slate-800 text-white'
+                    : 'text-slate-400 hover:bg-slate-800 hover:text-white' }}">
+
+                @if(request()->routeIs('dashboard.admin'))
+                    <span class="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r"></span>
+                @endif
+
+                <span>Dashboard</span>
+            </a>
+
+            <a href="{{ route('barang.index') }}"
+               class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
+               {{ request()->routeIs('barang.*')
+                    ? 'bg-slate-800 text-white'
+                    : 'text-slate-400 hover:bg-slate-800 hover:text-white' }}">
+
+                @if(request()->routeIs('barang.*'))
+                    <span class="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r"></span>
+                @endif
+
+                <span>Data Barang</span>
+            </a>
+        @endif
+
+        @if ($role === 'kasir')
+            <p class="px-3 text-xs text-slate-500 uppercase tracking-wider mb-2 mt-6">
+                Penjualan
+            </p>
+
+            <a href="{{ route('dashboard.kasir') }}"
+               class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
+               {{ request()->routeIs('dashboard.kasir')
+                    ? 'bg-slate-800 text-white'
+                    : 'text-slate-400 hover:bg-slate-800 hover:text-white' }}">
+
+                @if(request()->routeIs('dashboard.kasir'))
+                    <span class="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r"></span>
+                @endif
+
+                <span>Dashboard</span>
+            </a>
+
+            <a href="{{ route('penjualan.index') }}"
+               class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
+               {{ request()->routeIs('penjualan.*')
+                    ? 'bg-slate-800 text-white'
+                    : 'text-slate-400 hover:bg-slate-800 hover:text-white' }}">
+
+                @if(request()->routeIs('penjualan.*'))
+                    <span class="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r"></span>
+                @endif
+
+                <span>Transaksi</span>
+            </a>
+        @endif
+
+    </nav>
+
+    <!-- User Section -->
+    <div class="border-t border-slate-800 p-4 bg-slate-950">
+
+        <div class="flex items-center">
+            <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-semibold">
+                {{ strtoupper(substr(Auth::user()->name ?? 'U', 0, 1)) }}
+            </div>
+
+            <div class="ml-3">
+                <div class="text-sm font-medium text-white">
+                    {{ Auth::user()->name }}
+                </div>
+                <div class="text-xs text-slate-400">
+                    {{ ucfirst(str_replace('_',' ',$role ?? 'User')) }}
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 space-y-2">
+            <a href="{{ route('profile.edit') }}"
+               class="block text-sm px-3 py-2 rounded-md text-slate-400 hover:bg-slate-800 hover:text-white transition">
+                Pengaturan
+            </a>
+
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit"
+                        class="w-full text-left text-sm px-3 py-2 rounded-md text-red-400 hover:bg-red-600 hover:text-white transition">
+                    Logout
+                </button>
+            </form>
+        </div>
+
+    </div>
+
+</aside>
