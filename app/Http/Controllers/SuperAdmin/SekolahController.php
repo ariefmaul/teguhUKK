@@ -12,9 +12,15 @@ class SekolahController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(request $request)
     {
-        $sekolah = \App\Models\Sekolah::all();
+        $search = $request->input('search');
+
+        $paginate = $request->input('paginate');
+        $sekolah = \App\Models\Sekolah::when(request('search'), function ($query) {
+            return $query->where('nama_sekolah', 'like', '%'.request('search').'%');
+        })
+            ->paginate($paginate ?? 10);
 
         return view('super.sekolah.index', compact('sekolah'));
     }
@@ -41,7 +47,7 @@ class SekolahController extends Controller
 
         \App\Models\Sekolah::create([
             'kode_sekolah' => $request->kode_sekolah,
-            'nama_sekolah' => $request->nama_sekolah->upper(),
+            'nama_sekolah' => Str::upper($request->nama_sekolah),
             'alamat_sekolah' => $request->alamat_sekolah,
             'website' => $request->website,
         ]);

@@ -2,17 +2,20 @@
 
 namespace App\Http\Controllers\SuperAdmin;
 
-use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\Kategori;
+use Illuminate\Http\Request;
 
 class kategoriController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(request $request)
     {
+        $search = $request->input('search');
+        $id_sekolah = $request->input('id_sekolah');
+        $paginate = $request->input('paginate');
         $sekolah = \App\Models\Sekolah::all();
         $kategori = \App\Models\Kategori::with('kelompokKategori', 'kelompokKategori.sekolah')
             ->when(request('id_sekolah'), function ($query) {
@@ -21,9 +24,10 @@ class kategoriController extends Controller
                 });
             })
             ->when(request('search'), function ($query) {
-                return $query->where('nama_kategori', 'like', '%' . request('search') . '%');
+                return $query->where('nama_kategori', 'like', '%'.request('search').'%');
             })
-            ->paginate(10);
+            ->paginate($paginate ?? 10);
+
         return view('super.kategori.index', compact('kategori', 'sekolah'));
     }
 
@@ -33,6 +37,7 @@ class kategoriController extends Controller
     public function create()
     {
         $kelompokKategori = \App\Models\KelompokKategori::all();
+
         return view('super.kategori.create', compact('kelompokKategori'));
     }
 
@@ -44,15 +49,16 @@ class kategoriController extends Controller
         $request->validate([
             'nama_kategori' => 'required|string|max:255',
             'id_kelompok_kategori' => 'required|exists:tb_kelompok_kategori,id_kelompok_kategori',
-            'keterangan' => 'nullable|string',
+
         ]);
 
         Kategori::create([
             'nama_kategori' => $request->nama_kategori,
             'id_kelompok_kategori' => $request->id_kelompok_kategori,
-            'keterangan' => $request->keterangan,
+
             'created_by' => auth()->id(),
         ]);
+
         return redirect()->route('kategori.index')->with('success', 'Data berhasil ditambahkan');
     }
 
@@ -71,6 +77,7 @@ class kategoriController extends Controller
     {
         $kategori = \App\Models\Kategori::findOrFail($id);
         $kelompokKategori = \App\Models\KelompokKategori::all();
+
         return view('super.kategori.edit', compact('kategori', 'kelompokKategori'));
     }
 
@@ -82,15 +89,16 @@ class kategoriController extends Controller
         $request->validate([
             'nama_kategori' => 'required|string|max:255',
             'id_kelompok_kategori' => 'required|exists:tb_kelompok_kategori,id_kelompok_kategori',
-            'keterangan' => 'nullable|string',
+
         ]);
 
         $kategori = \App\Models\Kategori::findOrFail($id);
         $kategori->update([
             'nama_kategori' => $request->nama_kategori,
             'id_kelompok_kategori' => $request->id_kelompok_kategori,
-            'keterangan' => $request->keterangan,
+
         ]);
+
         return redirect()->route('kategori.index')->with('success', 'Data berhasil diupdate');
     }
 
@@ -101,6 +109,7 @@ class kategoriController extends Controller
     {
         $kategori = \App\Models\Kategori::findOrFail($id);
         $kategori->delete();
+
         return redirect()->route('kategori.index')->with('success', 'Data berhasil dihapus');
     }
 }

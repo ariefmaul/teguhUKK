@@ -13,12 +13,18 @@ class kelompokKategoriController extends Controller
      */
     public function index(Request $request)
     {
+        $search = $request->input('search');
+        $id_sekolah = $request->input('id_sekolah');
+        $paginate = $request->input('paginate');
         $sekolah = \App\Models\sekolah::all();
         $kelompokKategori = \App\Models\kelompokKategori::with('sekolah')
             ->when(request('id_sekolah'), function ($query) {
                 return $query->where('id_sekolah', request('id_sekolah'));
             })
-            ->paginate(10);
+            ->when(request('search'), function ($query) {
+                return $query->where('nama', 'like', '%'.request('search').'%');
+            })
+            ->paginate($paginate ?? 10);
 
         return view('super.kelompokKategori.index', compact('kelompokKategori', 'sekolah'));
     }
@@ -41,13 +47,13 @@ class kelompokKategoriController extends Controller
         $request->validate([
             'nama' => 'required ',
             'sekolah' => 'required',
-            'keterangan' => 'nullable',
+
         ]);
 
         KelompokKategori::create([
             'nama' => $request->nama,
             'id_sekolah' => $request->sekolah,
-            'keterangan' => $request->keterangan,
+
             'created_by' => auth()->id(),
         ]);
 
@@ -81,14 +87,14 @@ class kelompokKategoriController extends Controller
         $request->validate([
             'nama' => 'required',
             'id_sekolah' => 'required',
-            'keterangan' => 'nullable',
+
         ]);
 
         $kelompokKategori = \App\Models\kelompokKategori::findOrFail($id);
         $kelompokKategori->update([
             'nama' => $request->nama,
             'id_sekolah' => $request->id_sekolah,
-            'keterangan' => $request->keterangan,
+
         ]);
 
         return redirect()->route('kelompokKategori.index')->with('success', 'Data berhasil diupdate');

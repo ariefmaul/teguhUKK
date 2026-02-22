@@ -37,15 +37,7 @@
                         <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
                     @enderror
                 </div>
-                <div>
-                    <label for="keterangan" class="block text-sm font-medium dark:text-slate-400">Keterangan</label>
-                    <textarea name="keterangan" id="keterangan" rows="3"
-                        class="mt-1 block w-full rounded-md dark:bg-slate-800 border border-slate-700 dark:text-white focus:ring-blue-500 focus:border-blue-500"
-                        placeholder="Keterangan tambahan (opsional)">{{ old('keterangan') }}</textarea>
-                    @error('keterangan')
-                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                    @enderror
-                </div>
+             
 
 
             <div class="flex items-center justify-end">
