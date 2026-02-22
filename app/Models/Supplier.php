@@ -2,17 +2,20 @@
 
 namespace App\Models;
 
+use App\Traits\TenantScope;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use App\Traits\TenantScope;
 
 class Supplier extends Model
 {
     use SoftDeletes, TenantScope;
 
     protected $table = 'tb_supplier';
+
     protected $primaryKey = 'id_supplier';
+
     public $incrementing = true;
+
     protected $keyType = 'int';
 
     protected $fillable = [
@@ -38,5 +41,10 @@ class Supplier extends Model
     public function pembelians()
     {
         return $this->hasMany(Pembelian::class, 'id_supplier', 'id_supplier');
+    }
+
+    public function barangs()
+    {
+        return $this->hasMany(Barang::class, 'id_supplier', 'id_supplier');
     }
 }

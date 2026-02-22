@@ -1,5 +1,4 @@
-<aside
-    x-cloak
+<aside x-cloak
     class="fixed top-0 left-0 z-40 h-screen w-64 dark:bg-slate-900
            border-r dark:border-slate-800
            transition-transform duration-300 ease-in-out
@@ -32,65 +31,89 @@
             </p>
 
             <a href="{{ route('dashboard.super') }}"
-               class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
+                class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
                {{ request()->routeIs('dashboard.super')
-                    ? 'dark:bg-slate-800 dark:text-white bg-slate-400 text-gray-800'
-                    : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-slate-400 hover:text-gray-800' }}">
+                   ? 'dark:bg-slate-800 dark:text-white bg-slate-400 text-gray-800'
+                   : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-slate-400 hover:text-gray-800' }}">
 
                 <!-- Active Indicator -->
-                @if(request()->routeIs('dashboard.super'))
+                @if (request()->routeIs('dashboard.super'))
                     <span class="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r"></span>
                 @endif
 
                 <span>Dashboard</span>
             </a>
             <a href="{{ route('users.index') }}"
-               class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
+                class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
                {{ request()->routeIs('users.*')
-                    ? 'dark:bg-slate-800 dark:text-white bg-slate-400 text-gray-800'
-                    : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-slate-400 hover:text-gray-800' }}">
+                   ? 'dark:bg-slate-800 dark:text-white bg-slate-400 text-gray-800'
+                   : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-slate-400 hover:text-gray-800' }}">
 
-                @if(request()->routeIs('users.*'))
+                @if (request()->routeIs('users.*'))
                     <span class="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r"></span>
                 @endif
 
                 <span>Manajemen User</span>
             </a>
             <a href="{{ route('sekolah.index') }}"
-               class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
+                class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
                {{ request()->routeIs('sekolah.*')
-                    ? 'dark:bg-slate-800 dark:text-white bg-slate-400 text-gray-800'
-                    : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-slate-400 hover:text-gray-800' }}">
+                   ? 'dark:bg-slate-800 dark:text-white bg-slate-400 text-gray-800'
+                   : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-slate-400 hover:text-gray-800' }}">
 
-                @if(request()->routeIs('sekolah.*'))
+                @if (request()->routeIs('sekolah.*'))
                     <span class="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r"></span>
                 @endif
 
                 <span>Manajemen Sekolah</span>
             </a>
             <a href="{{ route('kelompokKategori.index') }}"
-               class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
+                class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
                {{ request()->routeIs('kelompokKategori.*')
-                    ? 'dark:bg-slate-800 dark:text-white bg-slate-400 text-gray-800'
-                    : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-slate-400 hover:text-gray-800' }}">
+                   ? 'dark:bg-slate-800 dark:text-white bg-slate-400 text-gray-800'
+                   : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-slate-400 hover:text-gray-800' }}">
 
-                @if(request()->routeIs('kelompokKategori.*'))
+                @if (request()->routeIs('kelompokKategori.*'))
                     <span class="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r"></span>
                 @endif
 
                 <span>Manajemen Kelompok Kategori</span>
             </a>
             <a href="{{ route('kategori.index') }}"
-               class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
+                class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
                {{ request()->routeIs('kategori.*')
-                    ? 'dark:bg-slate-800 dark:text-white bg-slate-400 text-gray-800'
-                    : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-slate-400 hover:text-gray-800' }}">
+                   ? 'dark:bg-slate-800 dark:text-white bg-slate-400 text-gray-800'
+                   : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-slate-400 hover:text-gray-800' }}">
 
-                @if(request()->routeIs('kategori.*'))
+                @if (request()->routeIs('kategori.*'))
                     <span class="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r"></span>
                 @endif
 
                 <span>Manajemen Kategori</span>
+            </a>
+            <a href="{{ route('barang.index') }}"
+                class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
+               {{ request()->routeIs('barang.*')
+                   ? 'dark:bg-slate-800 dark:text-white bg-slate-400 text-gray-800'
+                   : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-slate-400 hover:text-gray-800' }}">
+
+                @if (request()->routeIs('barang.*'))
+                    <span class="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r"></span>
+                @endif
+
+                <span>Manajemen Barang</span>
+            </a>
+            <a href="{{ route('supplier.index') }}"
+                class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
+               {{ request()->routeIs('supplier.*')
+                   ? 'dark:bg-slate-800 dark:text-white bg-slate-400 text-gray-800'
+                   : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-slate-400 hover:text-gray-800' }}">
+
+                @if (request()->routeIs('supplier.*'))
+                    <span class="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r"></span>
+                @endif
+
+                <span>Manajemen Supplier</span>
             </a>
         @endif
 
@@ -100,12 +123,12 @@
             </p>
 
             <a href="{{ route('dashboard.admin') }}"
-               class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
+                class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
                {{ request()->routeIs('dashboard.admin')
-                    ? 'dark:bg-slate-800 dark:text-white bg-slate-400 text-gray-800'
-                    : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-slate-400 hover:text-gray-800' }}">
+                   ? 'dark:bg-slate-800 dark:text-white bg-slate-400 text-gray-800'
+                   : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-slate-400 hover:text-gray-800' }}">
 
-                @if(request()->routeIs('dashboard.admin'))
+                @if (request()->routeIs('dashboard.admin'))
                     <span class="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r"></span>
                 @endif
 
@@ -113,12 +136,12 @@
             </a>
 
             <a href="{{ route('barang.index') }}"
-               class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
+                class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
                {{ request()->routeIs('barang.*')
-                    ? 'dark:bg-slate-800 dark:text-white bg-slate-400 text-gray-800'
-                    : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-slate-400 hover:text-gray-800' }}">
+                   ? 'dark:bg-slate-800 dark:text-white bg-slate-400 text-gray-800'
+                   : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-slate-400 hover:text-gray-800' }}">
 
-                @if(request()->routeIs('barang.*'))
+                @if (request()->routeIs('barang.*'))
                     <span class="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r"></span>
                 @endif
 
@@ -132,12 +155,12 @@
             </p>
 
             <a href="{{ route('dashboard.kasir') }}"
-               class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
+                class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
                {{ request()->routeIs('dashboard.kasir')
-                    ? 'dark:bg-slate-800 dark:text-white bg-slate-400 text-gray-800'
-                    : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-slate-400 hover:text-gray-800' }}">
+                   ? 'dark:bg-slate-800 dark:text-white bg-slate-400 text-gray-800'
+                   : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-slate-400 hover:text-gray-800' }}">
 
-                @if(request()->routeIs('dashboard.kasir'))
+                @if (request()->routeIs('dashboard.kasir'))
                     <span class="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r"></span>
                 @endif
 
@@ -145,12 +168,12 @@
             </a>
 
             <a href="{{ route('penjualan.index') }}"
-               class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
+                class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
                {{ request()->routeIs('penjualan.*')
-                    ? 'dark:bg-slate-800 dark:text-white bg-slate-400 text-gray-800'
-                    : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-slate-400 hover:text-gray-800' }}">
+                   ? 'dark:bg-slate-800 dark:text-white bg-slate-400 text-gray-800'
+                   : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-slate-400 hover:text-gray-800' }}">
 
-                @if(request()->routeIs('penjualan.*'))
+                @if (request()->routeIs('penjualan.*'))
                     <span class="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r"></span>
                 @endif
 
@@ -173,21 +196,21 @@
                     {{ Auth::user()->name }}
                 </div>
                 <div class="text-xs dark:text-slate-400 text-gray-600">
-                    {{ ucfirst(str_replace('_',' ',$role ?? 'User')) }}
+                    {{ ucfirst(str_replace('_', ' ', $role ?? 'User')) }}
                 </div>
             </div>
         </div>
 
         <div class="mt-4 space-y-2">
             <a href="{{ route('profile.edit') }}"
-               class="block text-sm px-3 py-2 rounded-md dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white transition">
+                class="block text-sm px-3 py-2 rounded-md dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white transition">
                 Pengaturan
             </a>
 
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button type="submit"
-                        class="w-full text-left text-sm px-3 py-2 rounded-md dark:text-red-400 text-red-700 hover:bg-red-600 hover:text-white transition">
+                    class="w-full text-left text-sm px-3 py-2 rounded-md dark:text-red-400 text-red-700 hover:bg-red-600 hover:text-white transition">
                     Logout
                 </button>
             </form>

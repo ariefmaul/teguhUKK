@@ -65,7 +65,19 @@
                     </div>
                 </header>
             @endisset
+            <!-- Loading Overlay -->
+            <div id="globalLoader"
+                class="fixed inset-0 z-50 flex items-center justify-center
+           bg-slate-900/80 backdrop-blur-sm transition-opacity duration-300">
 
+                <div class="flex flex-col items-center gap-4">
+                    <div
+                        class="w-12 h-12 border-4 border-blue-500
+                    border-t-transparent rounded-full animate-spin">
+                    </div>
+                    <p class="text-slate-300 text-sm">Memuat...</p>
+                </div>
+            </div>
             {{-- Main Content --}}
             <main class="flex-1 overflow-y-auto">
                 <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 md:px-8">
@@ -79,6 +91,29 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     @yield('scripts')
     <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            const loader = document.getElementById('globalLoader');
+
+            // Saat halaman selesai load → sembunyikan loader
+            window.addEventListener('load', function() {
+                loader.classList.add('opacity-0');
+
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                }, 300);
+            });
+
+            // Saat form di-submit → tampilkan loader
+            document.querySelectorAll('form').forEach(form => {
+                form.addEventListener('submit', function() {
+                    loader.style.display = 'flex';
+                    loader.classList.remove('opacity-0');
+                });
+            });
+
+        });
+
         const getSwalTheme = () => {
             const isDark = document.documentElement.classList.contains('dark');
             return {

@@ -13,25 +13,34 @@ class BarangController extends Controller
      */
     public function index(Request $request)
     {
+        $search = $request->input('search');
+        $id_sekolah = $request->input('id_sekolah');
+        $id_kategori = $request->input('id_kategori');
+        $id_supplier = $request->input('id_supplier');
+        $paginate = $request->input('paginate');
+
         $sekolah = \App\Models\Sekolah::all();
         $kategori = \App\Models\Kategori::all();
         $supplier = \App\Models\Supplier::all();
 
-        $barang = Barang::with(['sekolah', 'kategori', 'supplier'])
-            ->when(request('id_sekolah'), function ($query) {
-                return $query->where('id_sekolah', request('id_sekolah'));
+        $barang = Barang::with('sekolah', 'kategori', 'supplier')
+            ->when($id_sekolah, function ($query) use ($id_sekolah) {
+                return $query->where('id_sekolah', $id_sekolah);
             })
-            ->when(request('id_kategori'), function ($query) {
-                return $query->where('id_kategori', request('id_kategori'));
+            ->when($id_kategori, function ($query) use ($id_kategori) {
+                return $query->where('id_kategori', $id_kategori);
             })
-            ->when(request('id_supplier'), function ($query) {
-                return $query->where('id_supplier', request('id_supplier'));
+            ->when($id_supplier, function ($query) use ($id_supplier) {
+                return $query->where('id_supplier', $id_supplier);
             })
-            ->when(request('search'), function ($query) {
-                return $query->where('nama_barang', 'like', '%'.request('search').'%')
-                    ->orWhere('barcode', 'like', '%'.request('search').'%');
+            ->when($search, function ($query) use ($search) {
+                return $query->where(function ($q) use ($search) {
+                    $q->where('nama_barang', 'like', '%'.$search.'%')
+                        ->orWhere('barcode', 'like', '%'.$search.'%');
+                });
             })
-            ->paginate(10);
+            ->orderBy('created_at', 'desc')
+            ->paginate($paginate ?? 10);
 
         return view('super.barang.index', compact('barang', 'sekolah', 'kategori', 'supplier'));
     }

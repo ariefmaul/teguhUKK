@@ -2,17 +2,20 @@
 
 namespace App\Models;
 
+use App\Traits\TenantScope;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use App\Traits\TenantScope;
 
 class Barang extends Model
 {
     use SoftDeletes, TenantScope;
 
     protected $table = 'tb_barang';
+
     protected $primaryKey = 'id_barang';
+
     public $incrementing = true;
+
     protected $keyType = 'int';
 
     protected $fillable = [
@@ -41,6 +44,11 @@ class Barang extends Model
     public function sekolah()
     {
         return $this->belongsTo(Sekolah::class, 'id_sekolah', 'id_sekolah');
+    }
+
+    public function supplier()
+    {
+        return $this->belongsTo(Supplier::class, 'id_supplier', 'id_supplier');
     }
 
     public function kategori()

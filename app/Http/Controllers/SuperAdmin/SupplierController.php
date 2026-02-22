@@ -15,7 +15,7 @@ class SupplierController extends Controller
     {
         $sekolah = \App\Models\Sekolah::all();
 
-        $supplier = Supplier::with('sekolah')
+        $suppliers = Supplier::with('sekolah')
             ->when(request('id_sekolah'), function ($query) {
                 return $query->where('id_sekolah', request('id_sekolah'));
             })
@@ -25,7 +25,7 @@ class SupplierController extends Controller
             })
             ->paginate(10);
 
-        return view('super.supplier.index', compact('supplier', 'sekolah'));
+        return view('super.supplier.index', compact('suppliers', 'sekolah'));
     }
 
     /**

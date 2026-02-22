@@ -12,9 +12,9 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware(['auth', 'role:super_admin'])->group(function () {
-    Route::get('/dashboard-super', function () {
-        return view('super.dashboard');
-    })->name('dashboard.super');
+    // arahkan ke dashboard controller untuk super admin
+    Route::get('/dashboard-super', [\App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard.super');
+
     Route::resource('/users', \App\Http\Controllers\SuperAdmin\UserController::class);
     Route::resource('/sekolah', \App\Http\Controllers\SuperAdmin\SekolahController::class);
     Route::resource('/kelompokKategori', \App\Http\Controllers\SuperAdmin\kelompokKategoriController::class);
