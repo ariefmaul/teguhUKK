@@ -13,12 +13,10 @@ return new class extends Migration
             $table->foreignId('id_pembelian')->constrained('tb_pembelian', 'id_pembelian')->onUpdate('cascade')->onDelete('cascade');
             $table->foreignId('id_barang')->constrained('tb_barang', 'id_barang')->onUpdate('cascade')->onDelete('restrict');
             $table->bigInteger('jumlah');
-            $table->decimal('harga_satuan', 14, 2);
+            $table->string('satuan')->nullable();
+
+            $table->decimal('harga_beli', 14, 2);
             $table->decimal('subtotal', 14, 2);
-            $table->unsignedBigInteger('created_by')->nullable();
-            $table->softDeletes('deleted_at', precision: 0);
-            $table->unsignedBigInteger('deleted_by')->nullable();
-            $table->boolean('is_delete')->default(false);
             $table->timestamps();
         });
     }

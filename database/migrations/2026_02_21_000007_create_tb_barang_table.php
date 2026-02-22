@@ -12,6 +12,7 @@ return new class extends Migration
             $table->id('id_barang');
             $table->foreignId('id_sekolah')->constrained('tb_sekolah', 'id_sekolah')->onUpdate('cascade')->onDelete('restrict');
             $table->foreignId('id_kategori')->constrained('tb_kategori', 'id_kategori')->onUpdate('cascade')->onDelete('restrict');
+            $table->foreignId('id_supplier')->constrained('tb_supplier', 'id_supplier')->onUpdate('cascade')->onDelete('restrict');
             $table->string('barcode')->unique();
             $table->string('nama_barang');
             $table->decimal('harga_beli', 14, 2);
@@ -24,7 +25,7 @@ return new class extends Migration
             $table->unsignedBigInteger('deleted_by')->nullable();
             $table->boolean('is_delete')->default(false);
             $table->timestamps();
-            
+
             $table->index('id_sekolah');
             $table->index('barcode');
             $table->unique(['id_sekolah', 'barcode']);

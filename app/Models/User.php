@@ -13,8 +13,19 @@ class User extends Authenticatable
     protected $table = 'users';
     protected $primaryKey = 'id';
 
-    protected $guarded = [
-        'id',
+    protected $fillable = [
+        'id_sekolah',
+        'id_role',
+        'name',
+        'email',
+        'username',
+        'nama_lengkap',
+        'password',
+        'is_active',
+        'created_by',
+        'updated_by',
+        'deleted_by',
+        'is_delete',
     ];
 
     protected $hidden = [

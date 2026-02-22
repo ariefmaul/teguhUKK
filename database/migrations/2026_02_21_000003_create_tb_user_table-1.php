@@ -22,7 +22,7 @@ return new class extends Migration
             $table->unsignedBigInteger('deleted_by')->nullable();
             $table->boolean('is_delete')->default(false);
             $table->timestamps();
-            
+
             $table->index('id_sekolah');
             $table->unique(['id_sekolah', 'username']);
         });

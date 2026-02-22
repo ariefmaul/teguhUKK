@@ -16,7 +16,11 @@ return new class extends Migration
             $table->string('nomor_faktur')->unique();
             $table->date('tanggal_pembelian');
             $table->decimal('total_pembelian', 14, 2)->default(0);
-            $table->text('keterangan')->nullable();
+            $table->enum('status', ['draft', 'selesai']);
+            $table->enum('jenis_transaksi', ['tunai', 'kredit']);
+            $table->string('cara_bayar')->nullable();
+            $table->text('note')->nullable();
+
             $table->unsignedBigInteger('created_by')->nullable();
             $table->softDeletes('deleted_at', precision: 0);
             $table->unsignedBigInteger('deleted_by')->nullable();

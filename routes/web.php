@@ -17,6 +17,12 @@ Route::middleware(['auth', 'role:super_admin'])->group(function () {
     })->name('dashboard.super');
     Route::resource('/users', \App\Http\Controllers\SuperAdmin\UserController::class);
     Route::resource('/sekolah', \App\Http\Controllers\SuperAdmin\SekolahController::class);
+    Route::resource('/kelompokKategori', \App\Http\Controllers\SuperAdmin\kelompokKategoriController::class);
+    Route::resource('/kategori', \App\Http\Controllers\SuperAdmin\kategoriController::class);
+    Route::resource('/barang', \App\Http\Controllers\SuperAdmin\BarangController::class);
+    Route::resource('/supplier', \App\Http\Controllers\SuperAdmin\SupplierController::class);
+    Route::resource('/pelanggan', \App\Http\Controllers\SuperAdmin\PelangganController::class);
+    Route::post('/sekolah/{id}/toggle-active', [\App\Http\Controllers\SuperAdmin\SekolahController::class, 'toggleActive'])->name('sekolah.toggleActive');
 });
 
 Route::middleware(['auth', 'role:admin_sekolah'])->group(function () {

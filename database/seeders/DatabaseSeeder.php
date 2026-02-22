@@ -24,78 +24,97 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // User::factory(10)->create();
- // Roles
-    Role::insert([
-        ['nama_role' => 'super_admin'],
-        ['nama_role' => 'admin_sekolah'],
-        ['nama_role' => 'kasir'],
-    ]);
+        // Roles
+        Role::insert([
+            ['nama_role' => 'super_admin'],
+            ['nama_role' => 'admin_sekolah'],
+            ['nama_role' => 'kasir'],
+        ]);
 
-    // Sekolah
-    $sekolah = Sekolah::create([
-        'kode_sekolah' => 'SMK01',
-        'nama_sekolah' => 'SMK Negeri 2 Tasikmalaya',
-        'alamat_sekolah' => 'Tasikmalaya',
-        'website' => 'https://smkn2tasik.sch.id',
-        'is_active' => true
-    ]);
+        // Sekolah
+        $sekolah = Sekolah::create([
+            'kode_sekolah' => 'SMK01',
+            'nama_sekolah' => 'SMK Negeri 2 Tasikmalaya',
+            'alamat_sekolah' => 'Tasikmalaya',
+            'website' => 'https://smkn2tasik.sch.id',
+            'is_active' => true,
+        ]);
 
-    // Super Admin
-    User::create([
-        'nama_lengkap' => 'Super Admin',
-        'name' => 'Super Admin',
-        'username' => 'superadmin',
-        'email' => 'ariefmaulanarizky@gmail.com',
-        'password' => Hash::make('123456'),
-        'id_sekolah' => $sekolah->id_sekolah,
-        'id_role' => 1,
-        'is_active' => true
-    ]);
-    KelompokKategori::create([
-        'id_sekolah' => $sekolah->id_sekolah,
-        'nama' => 'Makanan',
-    ]);
-    Kategori::create([
-        'id_sekolah' => $sekolah->id_sekolah,
-        'id_kelompok_kategori' => 1,
-        'nama_kategori' => 'Makanan Ringan',
-    ]);
-    Barang::create([
-        'id_sekolah' => $sekolah->id_sekolah,
-        'id_kategori' => 1,
-        'nama_barang' => 'Chitato',
-        'harga_beli' => 5000,
-        'harga_jual' => 8000,
-        'satuan' => 'pcs',
-        'barcode' => '1234567890123',
-        'stok' => 100,
-    ]);
-    KelompokPelanggan::create([
-        'id_sekolah' => $sekolah->id_sekolah,
-        'nama' => 'Siswa',
-    ]);
-    KelompokPelanggan::create([
-        'id_sekolah' => $sekolah->id_sekolah,
-        'nama' => 'Guru',
-    ]);
-    Pelanggan::create([
-        'id_sekolah' => $sekolah->id_sekolah,
-        'id_kelompok_pelanggan' => 1,
-        'nama_pelanggan' => 'John Doe',
-        'alamat_pelanggan' => 'Jl. Contoh Alamat No. 123',
-        'no_identitas' => '1234567890123456',
-        'no_telepon' => '081234567890',
-    ]);
-    Pelanggan::create([
-        'id_sekolah' => $sekolah->id_sekolah,
-        'id_kelompok_pelanggan' => 2,
-        'nama_pelanggan' => 'Jane Smith',
-        'alamat_pelanggan' => 'Jl. Contoh Alamat No. 456',
-        'no_telepon' => '081234567891',
-        'no_identitas' => '1234567890123457',
-    ]);
+        // Supplier
+        $supplier = \App\Models\Supplier::create([
+            'id_sekolah' => $sekolah->id_sekolah,
+            'nama' => 'PT. Indofood Sukses Makmur',
+            'no_telepon' => '021-12345678',
+            'alamat_supplier' => 'Jl. Raya Bogor KM 28, Cibinong, Bogor',
+            'created_by' => 1,
+        ]);
 
+        // Super Admin
+        User::create([
+            'nama_lengkap' => 'Super Admin',
+            'name' => 'Super Admin',
+            'username' => 'superadmin',
+            'email' => 'ariefmaulanarizky@gmail.com',
+            'password' => Hash::make('123456'),
+            'id_sekolah' => $sekolah->id_sekolah,
+            'id_role' => 1,
+            'is_active' => true,
+        ]);
 
+        // Kelompok Kategori
+        KelompokKategori::create([
+            'id_sekolah' => $sekolah->id_sekolah,
+            'nama' => 'Makanan',
+            'created_by' => 1,
+        ]);
+
+        // Kategori
+        Kategori::create([
+            'id_kelompok_kategori' => 1,
+            'nama_kategori' => 'Makanan Ringan',
+            'created_by' => 1,
+        ]);
+
+        // Barang
+        Barang::create([
+            'id_sekolah' => $sekolah->id_sekolah,
+            'id_kategori' => 1,
+            'id_supplier' => $supplier->id_supplier,
+            'nama_barang' => 'Chitato',
+            'harga_beli' => 5000,
+            'harga_jual' => 8000,
+            'satuan' => 'pcs',
+            'barcode' => '1234567890123',
+            'stok' => 100,
+            'is_active' => true,
+            'created_by' => 1,
+        ]);
+
+        // Kelompok Pelanggan
+        KelompokPelanggan::create([
+            'id_sekolah' => $sekolah->id_sekolah,
+            'nama' => 'Siswa',
+        ]);
+
+        KelompokPelanggan::create([
+            'id_sekolah' => $sekolah->id_sekolah,
+            'nama' => 'Guru',
+        ]);
+        Pelanggan::create([
+            'id_kelompok_pelanggan' => 1,
+            'nama_pelanggan' => 'John Doe',
+            'alamat_pelanggan' => 'Jl. Contoh Alamat No. 123',
+            'no_telepon' => '081234567890',
+            'created_by' => 1,
+        ]);
+
+        Pelanggan::create([
+            'id_kelompok_pelanggan' => 2,
+            'nama_pelanggan' => 'Jane Smith',
+            'alamat_pelanggan' => 'Jl. Contoh Alamat No. 456',
+            'no_telepon' => '081234567891',
+            'created_by' => 1,
+        ]);
 
     }
 }

@@ -2,9 +2,10 @@
 
 namespace App\Http\Controllers\SuperAdmin;
 
-use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
-
+use App\Models\Sekolah;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class SekolahController extends Controller
 {
@@ -14,6 +15,7 @@ class SekolahController extends Controller
     public function index()
     {
         $sekolah = \App\Models\Sekolah::all();
+
         return view('super.sekolah.index', compact('sekolah'));
     }
 
@@ -39,7 +41,7 @@ class SekolahController extends Controller
 
         \App\Models\Sekolah::create([
             'kode_sekolah' => $request->kode_sekolah,
-            'nama_sekolah' => $request->nama_sekolah,
+            'nama_sekolah' => $request->nama_sekolah->upper(),
             'alamat_sekolah' => $request->alamat_sekolah,
             'website' => $request->website,
         ]);
@@ -61,6 +63,7 @@ class SekolahController extends Controller
     public function edit(string $id)
     {
         $sekolah = \App\Models\Sekolah::findOrFail($id);
+
         return view('super.sekolah.edit', compact('sekolah'));
     }
 
@@ -72,7 +75,7 @@ class SekolahController extends Controller
         $sekolah = \App\Models\Sekolah::findOrFail($id);
 
         $request->validate([
-            'kode_sekolah' => 'required|unique:tb_sekolah,kode_sekolah,' . $sekolah->id_sekolah . ',id_sekolah',
+            'kode_sekolah' => 'required|unique:tb_sekolah,kode_sekolah,'.$sekolah->id_sekolah.',id_sekolah',
             'nama_sekolah' => 'required',
             'alamat_sekolah' => 'required',
             'website' => 'nullable|url',
@@ -80,7 +83,7 @@ class SekolahController extends Controller
 
         $sekolah->update([
             'kode_sekolah' => $request->kode_sekolah,
-            'nama_sekolah' => $request->nama_sekolah,
+            'nama_sekolah' => Str::upper($request->nama_sekolah),
             'alamat_sekolah' => $request->alamat_sekolah,
             'website' => $request->website,
         ]);
@@ -93,9 +96,37 @@ class SekolahController extends Controller
      */
     public function destroy(string $id)
     {
-        $sekolah = \App\Models\Sekolah::findOrFail($id);
-        $sekolah->delete();
 
-        return redirect()->route('sekolah.index')->with('success', 'Sekolah berhasil dihapus.');
+        try {
+            $sekolah = \App\Models\Sekolah::findOrFail($id);
+            $sekolah->delete();
+
+            return redirect()->back()->with('success', 'Sekolah berhasil dihapus!');
+        } catch (\Illuminate\Database\QueryException $e) {
+            // SQLSTATE 23000 adalah kode error untuk Integrity Constraint (Foreign Key)
+            if ($e->getCode() == '23000') {
+                return redirect()->back()->with('error', 'Gagal! Masih ada data Kategori yang menggunakan sekolah ini. Hapus dulu kategorinya ya!');
+            }
+
+            return redirect()->back()->with('error', 'Terjadi kesalahan sistem yang tidak terduga.');
+        }
+
+    }
+
+    public function toggleActive(Request $request, $id)
+    {
+        $request->validate([
+            'is_active' => 'required|boolean',
+        ]);
+
+        try {
+            $item = Sekolah::findOrFail($id);
+            $item->is_active = $request->is_active;
+            $item->save();
+
+            return response()->json(['success' => true, 'message' => 'Status berhasil diperbarui']);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'message' => 'Gagal memperbarui status: '.$e->getMessage()], 500);
+        }
     }
 }

@@ -68,6 +68,30 @@
 
                 <span>Manajemen Sekolah</span>
             </a>
+            <a href="{{ route('kelompokKategori.index') }}"
+               class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
+               {{ request()->routeIs('kelompokKategori.*')
+                    ? 'dark:bg-slate-800 dark:text-white bg-slate-400 text-gray-800'
+                    : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-slate-400 hover:text-gray-800' }}">
+
+                @if(request()->routeIs('kelompokKategori.*'))
+                    <span class="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r"></span>
+                @endif
+
+                <span>Manajemen Kelompok Kategori</span>
+            </a>
+            <a href="{{ route('kategori.index') }}"
+               class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
+               {{ request()->routeIs('kategori.*')
+                    ? 'dark:bg-slate-800 dark:text-white bg-slate-400 text-gray-800'
+                    : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-slate-400 hover:text-gray-800' }}">
+
+                @if(request()->routeIs('kategori.*'))
+                    <span class="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r"></span>
+                @endif
+
+                <span>Manajemen Kategori</span>
+            </a>
         @endif
 
         @if ($role === 'admin_sekolah')

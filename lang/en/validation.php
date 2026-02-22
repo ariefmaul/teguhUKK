@@ -140,7 +140,7 @@ return [
     'prohibited_unless' => 'Bagian :attribute dilarang kecuali :other berada dalam :values.',
     'prohibits' => 'Bagian :attribute melarang :other untuk hadir.',
     'regex' => 'Format bagian :attribute tidak valid.',
-    'required' => 'Bagian :attribute wajib diisi.',
+    'required' => 'Bagian ini wajib diisi.',
     'required_array_keys' => 'Bagian :attribute harus berisi entri untuk: :values.',
     'required_if' => 'Bagian :attribute wajib diisi ketika :other adalah :value.',
     'required_if_accepted' => 'Bagian :attribute wajib diisi ketika :other diterima.',

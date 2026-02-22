@@ -10,17 +10,16 @@ return new class extends Migration
     {
         Schema::create('tb_detail_penjualan', function (Blueprint $table) {
             $table->id('id_detail_penjualan');
-            $table->foreignId('id_penjualan')->constrained('tb_penjualan', 'id_penjualan')->onUpdate('cascade')->onDelete('cascade');
-            $table->foreignId('id_barang')->constrained('tb_barang', 'id_barang')->onUpdate('cascade')->onDelete('restrict');
-            $table->bigInteger('jumlah');
-            $table->decimal('harga_satuan', 14, 2);
-            $table->decimal('diskon', 14, 2)->default(0);
+            $table->foreignId('id_penjualan')->constrained('tb_penjualan', 'id_penjualan')->onUpdate('cascade')->onDelete('cascade')->nullable();
+            $table->foreignId('id_barang')->constrained('tb_barang', 'id_barang')->onUpdate('cascade')->onDelete('restrict')->nullable();
+            $table->bigInteger('jumlah_barang')->nullable();
+            $table->decimal('harga_beli', 12, 2);
+            $table->decimal('harga_jual', 12, 2);
+            $table->enum('diskon_tipe', ['persen', 'nominal']);
+            $table->decimal('diskon_nilai', 12, 2)->default(0);
+            $table->decimal('diskon_nominal', 12, 2)->default(0);
             $table->decimal('subtotal', 14, 2);
-            $table->unsignedBigInteger('created_by')->nullable();
-            $table->softDeletes('deleted_at', precision: 0);
-            $table->unsignedBigInteger('deleted_by')->nullable();
-            $table->boolean('is_delete')->default(false);
-            $table->timestamps();
+                   $table->timestamps();
         });
     }
 

@@ -10,17 +10,19 @@ return new class extends Migration
     {
         Schema::create('tb_penjualan', function (Blueprint $table) {
             $table->id('id_penjualan');
-            $table->foreignId('id_sekolah')->constrained('tb_sekolah', 'id_sekolah')->onUpdate('cascade')->onDelete('restrict');
-            $table->foreignId('id_user')->constrained('tb_user', 'id_user')->onUpdate('cascade')->onDelete('restrict');
-            $table->foreignId('id_pelanggan')->nullable()->constrained('tb_pelanggan', 'id_pelanggan')->onUpdate('cascade')->onDelete('restrict');
-            $table->string('nomor_faktur')->unique();
+            $table->foreignId('id_sekolah')->constrained('tb_sekolah', 'id_sekolah')->onUpdate('cascade')->onDelete('restrict')->nullable();
+            $table->foreignId('id_user')->constrained('tb_user', 'id_user')->onUpdate('cascade')->onDelete('restrict')->nullable();
+            $table->foreignId('id_pelanggan')->nullable()->constrained('tb_pelanggan', 'id_pelanggan')->onUpdate('cascade')->onDelete('restrict')->nullable();
+
+            $table->decimal('total_faktur', 14, 2)->default(0)->nullable();
+            $table->decimal('total_bayar', 14, 2)->default(0)->nullable();
+            $table->decimal('kembalian', 14, 2)->default(0);
+            $table->enum('status_pembayaran', ['draft', 'selesai']);
+            $table->enum('jenis_transaksi', ['tunai', 'transfer', 'kartu_kredit', 'cek']);
+           $table->string('cara_bayar')->nullable();
+           $table->string('note')->nullable();
             $table->date('tanggal_penjualan');
-            $table->decimal('total_penjualan', 14, 2)->default(0);
-            $table->decimal('diskon', 14, 2)->default(0);
-            $table->decimal('pajak', 14, 2)->default(0);
-            $table->decimal('grand_total', 14, 2)->default(0);
-            $table->enum('metode_pembayaran', ['tunai', 'transfer', 'kartu_kredit', 'cek']);
-            $table->text('keterangan')->nullable();
+
             $table->unsignedBigInteger('created_by')->nullable();
             $table->softDeletes('deleted_at', precision: 0);
             $table->unsignedBigInteger('deleted_by')->nullable();
@@ -28,7 +30,7 @@ return new class extends Migration
             $table->timestamps();
 
             $table->index('id_sekolah');
-            $table->index('nomor_faktur');
+           
         });
     }
 

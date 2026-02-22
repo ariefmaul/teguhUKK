@@ -16,7 +16,7 @@ class Pelanggan extends Model
     protected $keyType = 'int';
 
     protected $fillable = [
-        'id_sekolah',
+        // 'id_sekolah',
         'id_kelompok_pelanggan',
         'nama_pelanggan',
         'no_identitas',
@@ -32,10 +32,10 @@ class Pelanggan extends Model
         'deleted_at' => 'datetime',
     ];
 
-    public function sekolah()
-    {
-        return $this->belongsTo(Sekolah::class, 'id_sekolah', 'id_sekolah');
-    }
+    // public function sekolah()
+    // {
+    //     return $this->belongsTo(Sekolah::class, 'id_sekolah', 'id_sekolah');
+    // }
 
     public function kelompokPelanggan()
     {

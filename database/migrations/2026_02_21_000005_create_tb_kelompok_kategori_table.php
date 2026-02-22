@@ -12,11 +12,8 @@ return new class extends Migration
             $table->id('id_kelompok_kategori');
             $table->foreignId('id_sekolah')->constrained('tb_sekolah', 'id_sekolah')->onUpdate('cascade')->onDelete('restrict');
             $table->string('nama');
-            $table->text('keterangan')->nullable();
+
             $table->unsignedBigInteger('created_by')->nullable();
-            $table->softDeletes('deleted_at', precision: 0);
-            $table->unsignedBigInteger('deleted_by')->nullable();
-            $table->boolean('is_delete')->default(false);
             $table->timestamps();
 
             $table->index('id_sekolah');

@@ -10,12 +10,15 @@ class Kategori extends Model
     use SoftDeletes;
 
     protected $table = 'tb_kategori';
+
     protected $primaryKey = 'id_kategori';
+
     public $incrementing = true;
+
     protected $keyType = 'int';
 
     protected $fillable = [
-        'id_sekolah',
+        // 'id_sekolah',
         'id_kelompok_kategori',
         'nama_kategori',
         'keterangan',
@@ -29,10 +32,10 @@ class Kategori extends Model
         'deleted_at' => 'datetime',
     ];
 
-    public function sekolah()
-    {
-        return $this->belongsTo(Sekolah::class, 'id_sekolah', 'id_sekolah');
-    }
+    // public function sekolah()
+    // {
+    //     return $this->belongsTo(Sekolah::class, 'id_sekolah', 'id_sekolah');
+    // }
 
     public function kelompokKategori()
     {

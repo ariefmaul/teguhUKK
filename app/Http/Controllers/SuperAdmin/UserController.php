@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\SuperAdmin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\Models\User;
+use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
 class UserController extends Controller
@@ -12,17 +12,31 @@ class UserController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(request $request)
+    public function index(Request $request)
     {
         $search = $request->input('search');
         $paginate = $request->input('paginate', 10);
+        $id_sekolah = $request->input('id_sekolah');
+
         $user = User::with(['sekolah', 'role'])
-            ->when($search, function ($query, $search) {
-                return $query->where('name', 'like', "%{$search}%")
-                             ->orWhere('email', 'like', "%{$search}%");
+
+            ->when($id_sekolah, function ($query) use ($id_sekolah) {
+                return $query->where('id_sekolah', $id_sekolah);
             })
-            ->paginate();
-        return view('super.user.index', compact('user'));
+
+            ->when($search, function ($query) use ($search) {
+                return $query->where(function ($q) use ($search) {
+                    $q->where('name', 'like', "%{$search}%")
+                        ->orWhere('username', 'like', "%{$search}%");
+
+                });
+            })
+            ->paginate($paginate)
+            ->withQueryString(); // Penting biar filter nggak hilang pas pindah halaman pagination
+
+        $sekolah = \App\Models\Sekolah::all();
+
+        return view('super.user.index', compact('user', 'sekolah'));
     }
 
     /**
@@ -32,6 +46,7 @@ class UserController extends Controller
     {
         $roles = \App\Models\Role::all();
         $sekolahs = \App\Models\Sekolah::all();
+
         return view('super.user.create', compact('roles', 'sekolahs'));
         // return view('super.user.create');
     }
@@ -51,19 +66,20 @@ class UserController extends Controller
             'id_role' => ['required', 'exists:roles,id_role'],
             'id_sekolah' => ['nullable', 'exists:tb_sekolah,id_sekolah'],
         ]);
-    $existing = User::withTrashed()
-    ->where('email', $request->email)
-    ->first();
+        $existing = User::withTrashed()
+            ->where('email', $request->email)
+            ->first();
 
-if ($existing) {
-    if ($existing->trashed()) {
-        $existing->restore();
-        return redirect()->route('users.index')
-            ->with('success', 'User lama berhasil dipulihkan.');
-    } else {
-        return back()->withErrors(['email' => 'Email sudah digunakan.'])->withInput();
-    }
-}
+        if ($existing) {
+            if ($existing->trashed()) {
+                $existing->restore();
+
+                return redirect()->route('users.index')
+                    ->with('success', 'User lama berhasil dipulihkan.');
+            } else {
+                return back()->withErrors(['email' => 'Email sudah digunakan.'])->withInput();
+            }
+        }
         User::create([
             'name' => $request->nama_lengkap,
             'username' => $request->username,
@@ -72,10 +88,12 @@ if ($existing) {
             'id_role' => $request->id_role,
             'id_sekolah' => $request->id_sekolah,
             'is_active' => 1,
+            'created_by' => auth()->id(),
         ]);
+
         // dd(user::all());
         // exit;
-         return redirect()->route('users.index')->with('success', 'User berhasil dibuat.');
+        return redirect()->route('users.index')->with('success', 'User berhasil dibuat.');
         // return redirect()->route('users.index')->with('success', 'User berhasil dibuat.');
     }
 
@@ -95,6 +113,7 @@ if ($existing) {
         $user = User::findOrFail($id);
         $roles = \App\Models\Role::all();
         $sekolahs = \App\Models\Sekolah::all();
+
         return view('super.user.edit', compact('user', 'roles', 'sekolahs'));
     }
 
@@ -110,7 +129,7 @@ if ($existing) {
             'username' => ['required', 'string', 'max:255', Rule::unique('users', 'username')->whereNull('deleted_at')->ignore($user->id)],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', Rule::unique('users', 'email')->whereNull('deleted_at')->ignore($user->id)],
             'password' => ['nullable', 'confirmed'],
-            
+
             'id_role' => ['required', 'exists:roles,id_role'],
             'id_sekolah' => ['nullable', 'exists:tb_sekolah,id_sekolah'],
         ]);
@@ -122,6 +141,7 @@ if ($existing) {
             'password' => $request->password ? bcrypt($request->password) : $user->password,
             'id_role' => $request->id_role,
             'id_sekolah' => $request->id_sekolah,
+            'updated_by' => auth()->id(),
         ]);
 
         return redirect()->route('users.index')->with('success', 'User berhasil diperbarui.');
@@ -137,6 +157,7 @@ if ($existing) {
         $user->is_delete = true;
         $user->save();
         $user->delete(); // soft delete
+
         return redirect()->route('users.index')->with('success', 'User berhasil dihapus');
     }
 }
