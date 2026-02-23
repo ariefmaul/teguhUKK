@@ -25,10 +25,14 @@ Route::middleware(['auth', 'role:super_admin'])->group(function () {
     Route::post('/sekolah/{id}/toggle-active', [\App\Http\Controllers\SuperAdmin\SekolahController::class, 'toggleActive'])->name('sekolah.toggleActive');
 });
 
-Route::middleware(['auth', 'role:admin_sekolah'])->group(function () {
+Route::middleware(['auth', 'role:admin_sekolah,super_admin'])->group(function () {
     Route::get('/dashboard-admin', function () {
-        return view('dashboard.admin');
+        return view('admin.dashboard');
     })->name('dashboard.admin');
+    Route::resource('/users', \App\Http\Controllers\SuperAdmin\UserController::class);
+    Route::resource('/barang', \App\Http\Controllers\SuperAdmin\BarangController::class);
+    Route::post('/barang/{id}/toggle-active', [\App\Http\Controllers\SuperAdmin\BarangController::class, 'toggleActive'])->name('barang.toggleActive');
+    Route::resource('/supplier', \App\Http\Controllers\SuperAdmin\SupplierController::class);
 });
 
 Route::middleware(['auth', 'role:kasir'])->group(function () {

@@ -45,7 +45,33 @@
                         </div>
                     </form>
                 </div>
-                <div class="flex items-center">
+
+                <!-- RIGHT SECTION -->
+                @if ($users->role->id_role == 1)
+                    <div class="w-full lg:w-80">
+                        <form action="{{ route('kelompokKategori.index') }}" method="GET" id="filterForm">
+                            <label for="id_sekolah"
+                                class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2 ml-1">
+                                Pilih Unit Sekolah (Tenant)
+                            </label>
+                            <select name="id_sekolah" id="id_sekolah_users" class="select2-input" style="width: 100%;">
+                                <option value=""></option>
+                                <option value="{{ route('kelompokKategori.index') }}"
+                                    {{ !request('id_sekolah') ? 'selected' : '' }}>
+                                    Semua Sekolah
+                                </option>
+                                @foreach ($sekolah as $item)
+                                    <option
+                                        value="{{ route('kelompokKategori.index', ['id_sekolah' => $item->id_sekolah]) }}"
+                                        {{ request('id_sekolah') == $item->id_sekolah ? 'selected' : '' }}>
+                                        {{ $item->nama_sekolah }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </form>
+                    </div>
+                @endif
+                <div class=" w-24">
                     <label for="paginate" class="mr-2 text-sm text-slate-500 font-medium">Tampilkan:</label>
                     <select name="paginate" id="paginate"
                         onchange="window.location.href='{{ route('users.index') }}?paginate=' + this.value + '&search={{ request('search') }}&id_sekolah={{ request('id_sekolah') }}'"
@@ -56,28 +82,7 @@
                         <option value="100" {{ request('paginate') == 100 ? 'selected' : '' }}>100</option>
                     </select>
                 </div>
-                <!-- RIGHT SECTION -->
-                <div class="w-full lg:w-80">
-                    <form action="{{ route('kelompokKategori.index') }}" method="GET" id="filterForm">
-                        <label for="id_sekolah"
-                            class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2 ml-1">
-                            Pilih Unit Sekolah (Tenant)
-                        </label>
-                        <select name="id_sekolah" id="id_sekolah_users" class="select2-input" style="width: 100%;">
-                            <option value=""></option>
-                            <option value="{{ route('kelompokKategori.index') }}"
-                                {{ !request('id_sekolah') ? 'selected' : '' }}>
-                                Semua Sekolah
-                            </option>
-                            @foreach ($sekolah as $item)
-                                <option value="{{ route('kelompokKategori.index', ['id_sekolah' => $item->id_sekolah]) }}"
-                                    {{ request('id_sekolah') == $item->id_sekolah ? 'selected' : '' }}>
-                                    {{ $item->nama_sekolah }}
-                                </option>
-                            @endforeach
-                        </select>
-                    </form>
-                </div>
+
 
 
             </div>
@@ -91,7 +96,7 @@
             {{ session('success') }}
         </div>
     @endif
-    <div class="overflow-x-auto rounded-xl dark:border border-slate-700 dark:bg-slate-900 shadow">
+    <div class="bg-white overflow-x-auto rounded-xl dark:border border-slate-700 dark:bg-slate-900 shadow">
         <table class="min-w-full text-sm text-left dark:text-slate-300">
 
             <thead class="dark:bg-slate-800 text-xs uppercase tracking-wider dark:text-slate-400">

@@ -21,8 +21,13 @@ class BarangController extends Controller
 
         $sekolah = \App\Models\Sekolah::all();
         $kategori = \App\Models\Kategori::all();
-        $supplier = \App\Models\Supplier::all();
 
+        if (auth()->user()->id_role != 1) {
+            $id_sekolah = auth()->user()->id_sekolah; // pastikan hanya bisa lihat barang di sekolahnya sendiri
+            $suppliers = \App\Models\Supplier::where('id_sekolah', $id_sekolah)->get(); // pastikan hanya bisa lihat supplier di sekolahnya sendiri
+        } else {
+            $suppliers = \App\Models\Supplier::all();
+        }
         $barang = Barang::with('sekolah', 'kategori', 'supplier')
             ->when($id_sekolah, function ($query) use ($id_sekolah) {
                 return $query->where('id_sekolah', $id_sekolah);
@@ -39,10 +44,12 @@ class BarangController extends Controller
                         ->orWhere('barcode', 'like', '%'.$search.'%');
                 });
             })
+
             ->orderBy('created_at', 'desc')
             ->paginate($paginate ?? 10);
+        $user = \App\Models\User::where('id', auth()->id())->first();
 
-        return view('super.barang.index', compact('barang', 'sekolah', 'kategori', 'supplier'));
+        return view('super.barang.index', compact('barang', 'sekolah', 'kategori', 'suppliers', 'user'));
     }
 
     /**
@@ -51,10 +58,12 @@ class BarangController extends Controller
     public function create()
     {
         $sekolah = \App\Models\Sekolah::all();
-        $kategori = \App\Models\Kategori::all();
-        $supplier = \App\Models\Supplier::all();
+        $kategoris = \App\Models\Kategori::whereHas('kelompokKategori', function ($q) {
+            $q->where('id_sekolah', auth()->user()->id_sekolah);
+        })->get(); // pastikan kategori yang dipilih hanya kategori dari sekolah user yang membuat barang
+        $suppliers = \App\Models\Supplier::where('id_sekolah', auth()->user()->id_sekolah)->get(); // pastikan supplier yang dipilih hanya supplier dari sekolah user yang membuat barang
 
-        return view('super.barang.create', compact('sekolah', 'kategori', 'supplier'));
+        return view('super.barang.create', compact('sekolah', 'kategoris', 'suppliers'));
     }
 
     /**
@@ -69,11 +78,12 @@ class BarangController extends Controller
             'harga_jual' => 'required|numeric|min:0',
             'stok' => 'required|integer|min:0',
             'satuan' => 'nullable|string|max:50',
-            'id_sekolah' => 'required|exists:tb_sekolah,id_sekolah',
+
             'id_kategori' => 'required|exists:tb_kategori,id_kategori',
             'id_supplier' => 'required|exists:tb_supplier,id_supplier',
         ]);
-
+        // dd($request->all());
+        // exit;
         Barang::create([
             'nama_barang' => $request->nama_barang,
             'barcode' => $request->barcode,
@@ -81,7 +91,7 @@ class BarangController extends Controller
             'harga_jual' => $request->harga_jual,
             'stok' => $request->stok,
             'satuan' => $request->satuan,
-            'id_sekolah' => $request->id_sekolah,
+            'id_sekolah' => auth()->user()->id_sekolah, // pastikan barang yang dibuat otomatis terkait dengan sekolah user yang membuat
             'id_kategori' => $request->id_kategori,
             'id_supplier' => $request->id_supplier,
             'is_active' => true,
@@ -106,10 +116,12 @@ class BarangController extends Controller
     {
         $barang = Barang::findOrFail($id);
         $sekolah = \App\Models\Sekolah::all();
-        $kategori = \App\Models\Kategori::all();
-        $supplier = \App\Models\Supplier::all();
+        $kategoris = \App\Models\Kategori::whereHas('kelompokKategori', function ($q) {
+            $q->where('id_sekolah', auth()->user()->id_sekolah);
+        })->get(); // pastikan kategori yang dipilih hanya kategori dari sekolah user yang mengedit barang
+        $suppliers = \App\Models\Supplier::where('id_sekolah', auth()->user()->id_sekolah)->get(); // pastikan supplier yang dipilih hanya supplier dari sekolah user yang mengedit barang
 
-        return view('super.barang.edit', compact('barang', 'sekolah', 'kategori', 'supplier'));
+        return view('super.barang.edit', compact('barang', 'sekolah', 'kategoris', 'suppliers'));
     }
 
     /**
@@ -126,7 +138,7 @@ class BarangController extends Controller
             'harga_jual' => 'required|numeric|min:0',
             'stok' => 'required|integer|min:0',
             'satuan' => 'nullable|string|max:50',
-            'id_sekolah' => 'required|exists:tb_sekolah,id_sekolah',
+
             'id_kategori' => 'required|exists:tb_kategori,id_kategori',
             'id_supplier' => 'required|exists:tb_supplier,id_supplier',
         ]);
@@ -138,7 +150,7 @@ class BarangController extends Controller
             'harga_jual' => $request->harga_jual,
             'stok' => $request->stok,
             'satuan' => $request->satuan,
-            'id_sekolah' => $request->id_sekolah,
+            'id_sekolah' => auth()->user()->id_sekolah, // pastikan barang yang diupdate tetap terkait dengan sekolah user yang mengupdate
             'id_kategori' => $request->id_kategori,
             'id_supplier' => $request->id_supplier,
         ]);
@@ -155,5 +167,22 @@ class BarangController extends Controller
         $barang->delete();
 
         return redirect()->route('barang.index')->with('success', 'Barang berhasil dihapus');
+    }
+
+    public function toggleActive(Request $request, $id)
+    {
+        $request->validate([
+            'is_active' => 'required|boolean',
+        ]);
+
+        try {
+            $item = Barang::findOrFail($id);
+            $item->is_active = $request->is_active;
+            $item->save();
+
+            return response()->json(['success' => true, 'message' => 'Status berhasil diperbarui']);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'message' => 'Gagal memperbarui status: '.$e->getMessage()], 500);
+        }
     }
 }

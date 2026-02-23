@@ -6,7 +6,21 @@
             <!-- LEFT SECTION -->
             <div class="flex flex-col sm:flex-row sm:items-end gap-4 w-full">
 
-
+                @if (auth()->user()->id_role !== 1)
+                    <a href="{{ route('supplier.create') }}"
+                        class="inline-flex items-center justify-center px-4 py-2.5
+                       bg-green-600 hover:bg-green-700
+                       text-white text-sm font-semibold
+                       rounded-lg shadow-sm transition-all
+                       focus:outline-none focus:ring-2 focus:ring-green-500">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 6v6m0 0v6m0-6h6m-6 0H6">
+                            </path>
+                        </svg>
+                        Tambah Supplier
+                    </a>
+                @endif
 
                 <!-- SEARCH -->
                 <div class="w-full sm:w-80">
@@ -32,7 +46,32 @@
                         </div>
                     </form>
                 </div>
-                <div class="flex items-center">
+
+                <!-- RIGHT SECTION -->
+                @if (auth()->user()->id_role == 1)
+                    <div class="w-full lg:w-80">
+                        <form action="{{ route('supplier.index') }}" method="GET" id="filterForm">
+                            <label for="id_sekolah"
+                                class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2 ml-1">
+                                Pilih Unit Sekolah (Tenant)
+                            </label>
+                            <select name="id_sekolah" id="id_sekolah_supplier" class="select2-input" style="width: 100%;">
+                                <option value=""></option>
+                                <option value="{{ route('supplier.index') }}"
+                                    {{ !request('id_sekolah') ? 'selected' : '' }}>
+                                    Semua Sekolah
+                                </option>
+                                @foreach ($sekolah as $item)
+                                    <option value="{{ route('supplier.index', ['id_sekolah' => $item->id_sekolah]) }}"
+                                        {{ request('id_sekolah') == $item->id_sekolah ? 'selected' : '' }}>
+                                        {{ $item->nama_sekolah }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </form>
+                    </div>
+                @endif
+                <div class=" w-24">
                     <label for="paginate" class="mr-2 text-sm text-slate-500 font-medium">Tampilkan:</label>
                     <select name="paginate" id="paginate"
                         onchange="window.location.href='{{ route('supplier.index') }}?paginate=' + this.value + '&search={{ request('search') }}&id_sekolah={{ request('id_sekolah') }}'"
@@ -42,27 +81,6 @@
                         <option value="50" {{ request('paginate') == 50 ? 'selected' : '' }}>50</option>
                         <option value="100" {{ request('paginate') == 100 ? 'selected' : '' }}>100</option>
                     </select>
-                </div>
-                <!-- RIGHT SECTION -->
-                <div class="w-full lg:w-80">
-                    <form action="{{ route('supplier.index') }}" method="GET" id="filterForm">
-                        <label for="id_sekolah"
-                            class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2 ml-1">
-                            Pilih Unit Sekolah (Tenant)
-                        </label>
-                        <select name="id_sekolah" id="id_sekolah_supplier" class="select2-input" style="width: 100%;">
-                            <option value=""></option>
-                            <option value="{{ route('supplier.index') }}" {{ !request('id_sekolah') ? 'selected' : '' }}>
-                                Semua Sekolah
-                            </option>
-                            @foreach ($sekolah as $item)
-                                <option value="{{ route('supplier.index', ['id_sekolah' => $item->id_sekolah]) }}"
-                                    {{ request('id_sekolah') == $item->id_sekolah ? 'selected' : '' }}>
-                                    {{ $item->nama_sekolah }}
-                                </option>
-                            @endforeach
-                        </select>
-                    </form>
                 </div>
 
 
@@ -77,13 +95,16 @@
             {{ session('success') }}
         </div>
     @endif
-    <div class="overflow-x-auto rounded-xl dark:border border-slate-700 dark:bg-slate-900 shadow">
+    <div class="bg-white overflow-x-auto rounded-xl dark:border border-slate-700 dark:bg-slate-900 shadow">
         <table class="min-w-full text-sm text-left dark:text-slate-300">
 
             <thead class="dark:bg-slate-800 text-xs uppercase tracking-wider dark:text-slate-400">
                 <tr>
                     <th class="px-6 py-3">No</th>
-                    <th class="px-6 py-3">Sekolah</th>
+                    @if (auth()->user()->id_role == 1)
+                        <th class="px-6 py-3">Sekolah</th>
+                    @endif
+                    {{-- <th class="px-6 py-3">Sekolah</th> --}}
                     <th class="px-6 py-3">Nama</th>
                     <th class="px-6 py-3">No Telepon</th>
                     <th class="px-6 py-3">Alamat</th>
@@ -100,9 +121,11 @@
                         <td class="px-6 py-4 font-medium dark:text-white">
                             {{ $no++ }}
                         </td>
-                        <td class="px-6 py-4">
-                            {{ $item->sekolah ? $item->sekolah->nama_sekolah : '-' }}
-                        </td>
+                        @if (auth()->user()->id_role == 1)
+                            <td class="px-6 py-4">
+                                {{ $item->sekolah ? $item->sekolah->nama_sekolah : '-' }}
+                            </td>
+                        @endif
                         <td class="px-6 py-4">
                             {{ $item->nama }}
                         </td>

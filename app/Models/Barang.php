@@ -23,6 +23,8 @@ class Barang extends Model
         'id_kategori',
         'barcode',
         'nama_barang',
+        'id_supplier',
+        'id_sekolah',
         'harga_beli',
         'harga_jual',
         'stok',

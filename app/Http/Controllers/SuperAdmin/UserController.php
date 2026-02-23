@@ -17,26 +17,33 @@ class UserController extends Controller
         $search = $request->input('search');
         $paginate = $request->input('paginate', 10);
         $id_sekolah = $request->input('id_sekolah');
+        $roles = \App\Models\Role::all();
 
-        $user = User::with(['sekolah', 'role'])
+        $query = User::with(['sekolah', 'role']);
 
-            ->when($id_sekolah, function ($query) use ($id_sekolah) {
-                return $query->where('id_sekolah', $id_sekolah);
-            })
+        // 🔥 Jika bukan super admin, paksa hanya lihat sekolahnya sendiri
+        if (auth()->user()->id_role != 1) {
+            $query->where('id_sekolah', auth()->user()->id_sekolah)->where('id_role', '!=', 1); // pastikan juga tidak bisa lihat super admin
+        } else {
+            // Jika super admin, boleh filter sekolah
+            $query->when($id_sekolah, function ($q) use ($id_sekolah) {
+                $q->where('id_sekolah', $id_sekolah);
+            });
+        }
 
-            ->when($search, function ($query) use ($search) {
-                return $query->where(function ($q) use ($search) {
-                    $q->where('name', 'like', "%{$search}%")
-                        ->orWhere('username', 'like', "%{$search}%");
+        // Search
+        $query->when($search, function ($q) use ($search) {
+            $q->where(function ($sub) use ($search) {
+                $sub->where('nama_lengkap', 'like', "%{$search}%")
+                    ->orWhere('username', 'like', "%{$search}%");
+            });
+        });
 
-                });
-            })
-            ->paginate($paginate)
-            ->withQueryString(); // Penting biar filter nggak hilang pas pindah halaman pagination
-
+        $user = $query->paginate($paginate)->withQueryString();
+        $users = User::where('id', auth()->id())->first();
         $sekolah = \App\Models\Sekolah::all();
 
-        return view('super.user.index', compact('user', 'sekolah'));
+        return view('super.user.index', compact('user', 'sekolah', 'roles', 'users'));
     }
 
     /**
@@ -51,21 +58,18 @@ class UserController extends Controller
         // return view('super.user.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        // dd($request->all());
-        // exit;
         $request->validate([
             'nama_lengkap' => ['required', 'string', 'max:255'],
-            'username' => ['required', 'string', 'max:255', Rule::unique('users', 'username')->whereNull('deleted_at')],
-            'email' => ['required', 'string', 'lowercase', 'max:255', Rule::unique('users', 'email')->whereNull('deleted_at')],
+            'username' => ['required', 'string', 'max:255', 'unique:users,username,NULL,id,deleted_at,NULL'],
+            'email' => ['required', 'string', 'lowercase', 'max:255', 'unique:users,email,NULL,id,deleted_at,NULL'],
             'password' => ['required', 'confirmed'],
             'id_role' => ['required', 'exists:roles,id_role'],
             'id_sekolah' => ['nullable', 'exists:tb_sekolah,id_sekolah'],
         ]);
+
+        // 🔍 Cek email termasuk yang sudah di-soft delete
         $existing = User::withTrashed()
             ->where('email', $request->email)
             ->first();
@@ -76,10 +80,13 @@ class UserController extends Controller
 
                 return redirect()->route('users.index')
                     ->with('success', 'User lama berhasil dipulihkan.');
-            } else {
-                return back()->withErrors(['email' => 'Email sudah digunakan.'])->withInput();
             }
+
+            return back()
+                ->withErrors(['email' => 'Email sudah digunakan.'])
+                ->withInput();
         }
+
         User::create([
             'name' => $request->nama_lengkap,
             'username' => $request->username,
@@ -91,10 +98,9 @@ class UserController extends Controller
             'created_by' => auth()->id(),
         ]);
 
-        // dd(user::all());
-        // exit;
-        return redirect()->route('users.index')->with('success', 'User berhasil dibuat.');
-        // return redirect()->route('users.index')->with('success', 'User berhasil dibuat.');
+        return redirect()
+            ->route('users.index')
+            ->with('success', 'User berhasil dibuat.');
     }
 
     /**
@@ -123,13 +129,11 @@ class UserController extends Controller
     public function update(Request $request, string $id)
     {
         $user = User::findOrFail($id);
-
         $request->validate([
             'nama_lengkap' => ['required', 'string', 'max:255'],
-            'username' => ['required', 'string', 'max:255', Rule::unique('users', 'username')->whereNull('deleted_at')->ignore($user->id)],
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', Rule::unique('users', 'email')->whereNull('deleted_at')->ignore($user->id)],
+            'username' => ['required', 'string', 'max:255', Rule::unique('users', 'username')->ignore($user->id)->whereNull('deleted_at')],
+            'email' => ['required', 'string', 'lowercase', 'max:255', Rule::unique('users', 'email')->ignore($user->id)->whereNull('deleted_at')],
             'password' => ['nullable', 'confirmed'],
-
             'id_role' => ['required', 'exists:roles,id_role'],
             'id_sekolah' => ['nullable', 'exists:tb_sekolah,id_sekolah'],
         ]);

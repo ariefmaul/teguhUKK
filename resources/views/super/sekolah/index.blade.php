@@ -44,7 +44,7 @@
                         </div>
                     </form>
                 </div>
-                <div class="flex items-center">
+                <div class=" w-24">
                     <label for="paginate" class="mr-2 text-sm text-slate-500 font-medium">Tampilkan:</label>
                     <select name="paginate" id="paginate"
                         onchange="window.location.href='{{ route('sekolah.index') }}?paginate=' + this.value + '&search={{ request('search') }}&id_sekolah={{ request('id_sekolah') }}'"
@@ -68,7 +68,7 @@
             {{ session('success') }}
         </div>
     @endif
-    <div class="overflow-x-auto rounded-xl dark:border border-slate-700 dark:bg-slate-900 shadow">
+    <div class="bg-white overflow-x-auto rounded-xl dark:border border-slate-700 dark:bg-slate-900 shadow">
         <table class="min-w-full text-sm text-left text-slate-300">
 
             <thead class="dark:bg-slate-800 text-xs uppercase tracking-wider dark:text-slate-400 text-black">
@@ -84,7 +84,7 @@
                 </tr>
             </thead>
 
-            <tbody class="divide-y divide-slate-700">
+            <tbody class="divide-y dark:divide-slate-700">
                 @php
 
                     $no = 1;

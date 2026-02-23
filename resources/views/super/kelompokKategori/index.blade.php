@@ -44,17 +44,7 @@
                         </div>
                     </form>
                 </div>
-                <div class="flex items-center">
-                    <label for="paginate" class="mr-2 text-sm text-slate-500 font-medium">Tampilkan:</label>
-                    <select name="paginate" id="paginate"
-                        onchange="window.location.href='{{ route('kelompokKategori.index') }}?paginate=' + this.value + '&search={{ request('search') }}&id_sekolah={{ request('id_sekolah') }}'"
-                        class="px-3 py-2 bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full transition">
-                        <option value="10" {{ request('paginate') == 10 ? 'selected' : '' }}>10</option>
-                        <option value="25" {{ request('paginate') == 25 ? 'selected' : '' }}>25</option>
-                        <option value="50" {{ request('paginate') == 50 ? 'selected' : '' }}>50</option>
-                        <option value="100" {{ request('paginate') == 100 ? 'selected' : '' }}>100</option>
-                    </select>
-                </div>
+
 
             </div>
 
@@ -80,6 +70,17 @@
                     </select>
                 </form>
             </div>
+            <div class=" w-24">
+                <label for="paginate" class="mr-2 text-sm text-slate-500 font-medium">Tampilkan:</label>
+                <select name="paginate" id="paginate"
+                    onchange="window.location.href='{{ route('kelompokKategori.index') }}?paginate=' + this.value + '&search={{ request('search') }}&id_sekolah={{ request('id_sekolah') }}'"
+                    class="px-3 py-2 bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full transition">
+                    <option value="10" {{ request('paginate') == 10 ? 'selected' : '' }}>10</option>
+                    <option value="25" {{ request('paginate') == 25 ? 'selected' : '' }}>25</option>
+                    <option value="50" {{ request('paginate') == 50 ? 'selected' : '' }}>50</option>
+                    <option value="100" {{ request('paginate') == 100 ? 'selected' : '' }}>100</option>
+                </select>
+            </div>
 
         </div>
     </div>
@@ -93,7 +94,7 @@
             {{ session('success') }}
         </div>
     @endif
-    <div class="overflow-x-auto rounded-xl dark:border border-slate-700 dark:bg-slate-900 shadow">
+    <div class="bg-white overflow-x-auto rounded-xl dark:border border-slate-700 dark:bg-slate-900 shadow">
         <table class="min-w-full text-sm text-left text-slate-300">
             <thead class="dark:bg-slate-800 text-xs uppercase tracking-wider dark:text-slate-400 text-black">
                 <tr>
@@ -105,7 +106,7 @@
                 </tr>
             </thead>
 
-            <tbody class="divide-y divide-slate-700">
+            <tbody class="divide-y dark:divide-slate-700">
                 @php
                     $no = 1;
                 @endphp

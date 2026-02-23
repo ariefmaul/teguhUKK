@@ -14,16 +14,31 @@ class SupplierController extends Controller
     public function index(Request $request)
     {
         $sekolah = \App\Models\Sekolah::all();
-
-        $suppliers = Supplier::with('sekolah')
-            ->when(request('id_sekolah'), function ($query) {
-                return $query->where('id_sekolah', request('id_sekolah'));
+        $search = $request->input('search');
+        $id_sekolah = $request->input('id_sekolah');
+        $paginate = $request->input('paginate');
+        if (auth()->user()->id_role != 1) {
+            $id_sekolah = auth()->user()->id_sekolah; // pastikan hanya bisa lihat supplier di sekolahnya sendiri
+            $suppliers = Supplier::where('id_sekolah', $id_sekolah)
+                ->when($search, function ($query) use ($search) {
+                    return $query->where('nama', 'like', '%'.$search.'%')
+                        ->orWhere('no_telepon', 'like', '%'.$search.'%')
+                        ->orWhere('alamat_supplier', 'like', '%'.$search.'%');
+                })
+                ->orderBy('created_at', 'desc')
+                ->paginate($paginate ?? 10);
+        } else {
+            $suppliers = Supplier::when($id_sekolah, function ($query) use ($id_sekolah) {
+                return $query->where('id_sekolah', $id_sekolah);
             })
-            ->when(request('search'), function ($query) {
-                return $query->where('nama', 'like', '%'.request('search').'%')
-                    ->orWhere('no_telepon', 'like', '%'.request('search').'%');
-            })
-            ->paginate(10);
+                ->when($search, function ($query) use ($search) {
+                    return $query->where('nama', 'like', '%'.$search.'%')
+                        ->orWhere('no_telepon', 'like', '%'.$search.'%')
+                        ->orWhere('alamat_supplier', 'like', '%'.$search.'%');
+                })
+                ->orderBy('created_at', 'desc')
+                ->paginate($paginate ?? 10);
+        }
 
         return view('super.supplier.index', compact('suppliers', 'sekolah'));
     }
