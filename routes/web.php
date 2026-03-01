@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SuperAdmin\BarangController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -19,10 +20,23 @@ Route::middleware(['auth', 'role:super_admin'])->group(function () {
     Route::resource('/sekolah', \App\Http\Controllers\SuperAdmin\SekolahController::class);
     Route::resource('/kelompokKategori', \App\Http\Controllers\SuperAdmin\kelompokKategoriController::class);
     Route::resource('/kategori', \App\Http\Controllers\SuperAdmin\kategoriController::class);
-    Route::resource('/barang', \App\Http\Controllers\SuperAdmin\BarangController::class);
+    Route::resource('/barang', BarangController::class);
     Route::resource('/supplier', \App\Http\Controllers\SuperAdmin\SupplierController::class);
     Route::resource('/pelanggan', \App\Http\Controllers\SuperAdmin\PelangganController::class);
     Route::post('/sekolah/{id}/toggle-active', [\App\Http\Controllers\SuperAdmin\SekolahController::class, 'toggleActive'])->name('sekolah.toggleActive');
+    route::post('/users/{id}/toggle-active', [\App\Http\Controllers\SuperAdmin\UserController::class, 'toggleActive'])->name('users.toggleActive');
+    route::get('/trash/user', [\App\Http\Controllers\trashController::class, 'user'])->name('trash.user');
+    route::post('/trash/user/{id}/restore', [\App\Http\Controllers\trashController::class, 'user_restore'])->name('trash.user_restore');
+    route::delete('/trash/user/{id}/delete', [\App\Http\Controllers\trashController::class, 'user_delete'])->name('trash.user_delete');
+    route::get('/trash/barang', [\App\Http\Controllers\trashController::class, 'barang'])->name('trash.barang');
+    route::post('/trash/barang/{id}/restore', [\App\Http\Controllers\trashController::class, 'barang_restore'])->name('trash.barang_restore');
+    route::delete('/trash/barang/{id}/delete', [\App\Http\Controllers\trashController::class, 'barang_delete'])->name('trash.barang_delete');
+    route::get('/trash/kategori', [\App\Http\Controllers\trashController::class, 'kategori'])->name('trash.kategori');
+    route::post('/trash/kategori/{id}/restore', [\App\Http\Controllers\trashController::class, 'kategori_restore'])->name('trash.kategori_restore');
+    route::delete('/trash/kategori/{id}/delete', [\App\Http\Controllers\trashController::class, 'kategori_delete'])->name('trash.kategori_delete');
+    route::get('/trash/pelanggan', [\App\Http\Controllers\trashController::class, 'pelanggan'])->name('trash.pelanggan');
+    route::post('/trash/pelanggan/{id}/restore', [\App\Http\Controllers\trashController::class, 'pelanggan_restore'])->name('trash.pelanggan_restore');
+    route::delete('/trash/pelanggan/{id}/delete', [\App\Http\Controllers\trashController::class, 'pelanggan_delete'])->name('trash.pelanggan_delete');
 });
 
 Route::middleware(['auth', 'role:admin_sekolah,super_admin'])->group(function () {
@@ -33,6 +47,8 @@ Route::middleware(['auth', 'role:admin_sekolah,super_admin'])->group(function ()
     Route::resource('/barang', \App\Http\Controllers\SuperAdmin\BarangController::class);
     Route::post('/barang/{id}/toggle-active', [\App\Http\Controllers\SuperAdmin\BarangController::class, 'toggleActive'])->name('barang.toggleActive');
     Route::resource('/supplier', \App\Http\Controllers\SuperAdmin\SupplierController::class);
+    Route::resource('/kelompokKategori', \App\Http\Controllers\SuperAdmin\kelompokKategoriController::class);
+    Route::resource('/kategori', \App\Http\Controllers\SuperAdmin\kategoriController::class);
 });
 
 Route::middleware(['auth', 'role:kasir'])->group(function () {

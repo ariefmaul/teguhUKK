@@ -2,17 +2,20 @@
 
 namespace App\Models;
 
+use App\Traits\TenantScope;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use App\Traits\TenantScope;
 
 class Pelanggan extends Model
 {
     use SoftDeletes, TenantScope;
 
     protected $table = 'tb_pelanggan';
+
     protected $primaryKey = 'id_pelanggan';
+
     public $incrementing = true;
+
     protected $keyType = 'int';
 
     protected $fillable = [
@@ -45,5 +48,10 @@ class Pelanggan extends Model
     public function penjualans()
     {
         return $this->hasMany(Penjualan::class, 'id_pelanggan', 'id_pelanggan');
+    }
+
+    public function deletedBy()
+    {
+        return $this->belongsTo(User::class, 'deleted_by', 'id');
     }
 }

@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
@@ -11,6 +11,7 @@ class User extends Authenticatable
     use Notifiable, SoftDeletes;
 
     protected $table = 'users';
+
     protected $primaryKey = 'id';
 
     protected $fillable = [
@@ -49,10 +50,12 @@ class User extends Authenticatable
     {
         return $this->belongsTo(Role::class, 'id_role', 'id_role');
     }
-public function hasRole($role)
-{
-    return $this->role && $this->role->nama_role === $role;
-}
+
+    public function hasRole($role)
+    {
+        return $this->role && $this->role->nama_role === $role;
+    }
+
     public function pembelians()
     {
         return $this->hasMany(Pembelian::class, 'id_user', 'id_user');
@@ -61,5 +64,10 @@ public function hasRole($role)
     public function penjualans()
     {
         return $this->hasMany(Penjualan::class, 'id_user', 'id_user');
+    }
+
+    public function deletedBy()
+    {
+        return $this->belongsTo(User::class, 'deleted_by');
     }
 }

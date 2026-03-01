@@ -89,65 +89,96 @@
 
                     $no = 1;
                 @endphp
-                @foreach ($sekolah as $item)
-                    <tr class="dark:hover:bg-slate-800 transition text-black dark:text-slate-400">
-                        <td class="px-6 py-4 font-medium dark:text-white">
-                            {{ $no++ }}
-                        </td>
+                @if ($sekolah->count() == 0)
+                    <tr>
+                        <td colspan="7" class="px-6 py-10 text-center">
+                            <div class="flex flex-col items-center justify-center space-y-3">
 
-                        <td class="px-6 py-4">
-                            {{ $item->kode_sekolah }}
-                        </td>
-                        <td class="px-6 py-4">
-                            {{ $item->nama_sekolah }}
-                        </td>
-
-                        <td class="px-6 py-4">
-                            {{ $item->alamat_sekolah }}
-                        </td>
-                        <td class="px-6 py-4">
-                            {{ $item->website }}
-                        </td>
-                        <td class="px-6 py-4">
-                            {{-- <span class="text-xs text-gray-500">{{ $item->is_active ? 'Aktif' : 'Tidak Aktif' }}</span><br> --}}
-                            <label class="relative inline-flex items-center cursor-pointer toggle-label"
-                                data-id="{{ $item->id_sekolah }}">
-                                <input type="checkbox" class="sr-only toggle-active" data-id="{{ $item->id_sekolah }}"
-                                    {{ $item->is_active ? 'checked' : '' }}>
+                                <!-- Icon -->
                                 <div
-                                    class="toggle-bg w-14 h-7 rounded-full transition-colors {{ $item->is_active == 1 ? 'bg-green-500' : 'bg-red-500' }}">
+                                    class="w-16 h-16 flex items-center justify-center rounded-full bg-slate-100 dark:bg-slate-700">
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                        class="w-8 h-8 text-slate-400 dark:text-slate-300" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M9 12h6m-6 4h6M7 4h10a2 2 0 012 2v12a2 2 0 01-2 2H7a2 2 0 01-2-2V6a2 2 0 012-2z" />
+                                    </svg>
                                 </div>
-                                <span
-                                    class="toggle-circle absolute left-1 top-1 w-5 h-5 bg-white rounded-full shadow-md transform transition-transform {{ $item->is_active ? 'translate-x-7' : '' }}"></span>
-                                <span
-                                    class="toggle-text-off absolute left-4 top-1 text-white font-bold text-xs pointer-events-none {{ $item->is_active ? 'hidden' : '' }}">OFF</span>
-                                <span
-                                    class="toggle-text-on absolute left-4 top-1 text-white font-bold text-xs pointer-events-none {{ $item->is_active ? '' : 'hidden' }}">ON</span>
-                            </label>
-                        </td>
 
+                                <!-- Title -->
+                                <h3 class="text-base font-semibold text-slate-700 dark:text-slate-200">
+                                    Tidak Ada Data
+                                </h3>
 
-                        <td class="px-6 py-4 text-center">
-                            <a href="{{ route('sekolah.edit', $item->id_sekolah) }}"
-                                class="inline-flex items-center px-3 py-1 bg-yellow-500 hover:bg-yellow-600
-                       text-white text-xs font-medium rounded-lg transition">
-                                Edit
-                            </a>
+                                <!-- Description -->
+                                <p class="text-sm text-slate-500 dark:text-slate-400">
+                                    Belum ada data yang tersedia pada halaman ini.
+                                </p>
 
-                            <form action="{{ route('sekolah.destroy', $item->id_sekolah) }}" method="POST"
-                                class="inline-block" id="delete-form-{{ $item->id_sekolah }}"
-                                onclick="event.preventDefault(); confirmDelete3('{{ $item->id_sekolah }}')">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit"
-                                    class="inline-flex items-center px-3 py-1 bg-red-600 hover:bg-red-700
-                                text-white text-xs font-medium rounded-lg transition">
-                                    Hapus
-                                </button>
-                            </form>
+                            </div>
                         </td>
                     </tr>
-                @endforeach
+                @else
+                    @foreach ($sekolah as $item)
+                        <tr class="dark:hover:bg-slate-800 transition text-black dark:text-slate-400">
+                            <td class="px-6 py-4 font-medium dark:text-white">
+                                {{ $no++ }}
+                            </td>
+
+                            <td class="px-6 py-4">
+                                {{ $item->kode_sekolah }}
+                            </td>
+                            <td class="px-6 py-4">
+                                {{ $item->nama_sekolah }}
+                            </td>
+
+                            <td class="px-6 py-4">
+                                {{ $item->alamat_sekolah }}
+                            </td>
+                            <td class="px-6 py-4">
+                                {{ $item->website }}
+                            </td>
+                            <td class="px-6 py-4">
+                                {{-- <span class="text-xs text-gray-500">{{ $item->is_active ? 'Aktif' : 'Tidak Aktif' }}</span><br> --}}
+                                <label class="relative inline-flex items-center cursor-pointer toggle-label"
+                                    data-id="{{ $item->id_sekolah }}">
+                                    <input type="checkbox" class="sr-only toggle-active" data-id="{{ $item->id_sekolah }}"
+                                        {{ $item->is_active ? 'checked' : '' }}>
+                                    <div
+                                        class="toggle-bg w-14 h-7 rounded-full transition-colors {{ $item->is_active == 1 ? 'bg-green-500' : 'bg-red-500' }}">
+                                    </div>
+                                    <span
+                                        class="toggle-circle absolute left-1 top-1 w-5 h-5 bg-white rounded-full shadow-md transform transition-transform {{ $item->is_active ? 'translate-x-7' : '' }}"></span>
+                                    <span
+                                        class="toggle-text-off absolute left-4 top-1 text-white font-bold text-xs pointer-events-none {{ $item->is_active ? 'hidden' : '' }}">OFF</span>
+                                    <span
+                                        class="toggle-text-on absolute left-4 top-1 text-white font-bold text-xs pointer-events-none {{ $item->is_active ? '' : 'hidden' }}">ON</span>
+                                </label>
+                            </td>
+
+
+                            <td class="px-6 py-4 text-center">
+                                <a href="{{ route('sekolah.edit', $item->id_sekolah) }}"
+                                    class="inline-flex items-center px-3 py-1 bg-yellow-500 hover:bg-yellow-600
+                       text-white text-xs font-medium rounded-lg transition">
+                                    Edit
+                                </a>
+
+                                <form action="{{ route('sekolah.destroy', $item->id_sekolah) }}" method="POST"
+                                    class="inline-block" id="delete-form-{{ $item->id_sekolah }}"
+                                    onclick="event.preventDefault(); confirmDelete3('{{ $item->id_sekolah }}')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit"
+                                        class="inline-flex items-center px-3 py-1 bg-red-600 hover:bg-red-700
+                                text-white text-xs font-medium rounded-lg transition">
+                                        Hapus
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    @endforeach
+                @endif
             </tbody>
         </table>
     </div>

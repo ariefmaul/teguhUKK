@@ -9,26 +9,30 @@
             <form action="{{ route('kelompokKategori.store') }}" method="POST" class="space-y-4">
                 @csrf
                 @method('POST')
-                <div>
-                    <label for="id_sekolah_kelompok_kategori" class="block text-sm font-medium dark:text-slate-400">Nama
-                        Sekolah</label>
-                    <select name="sekolah" id="id_sekolah_kelompok_kategori" class="select2-input" style="width: 100%;"
-                        required>
-                        <option value=""></option>
-                        <option value="" {{ !request('id_sekolah') ? 'selected' : '' }}>
-                            Semua Sekolah
-                        </option>
-                        @foreach ($sekolah as $item)
-                            <option value="{{ $item->id_sekolah }}"
-                                {{ old('id_sekolah') == $item->id_sekolah ? 'selected' : '' }}>
-                                {{ $item->nama_sekolah }}
+                @if (auth()->user()->id_role !== 1)
+                    <input type="hidden" name="id_sekolah" value="{{ auth()->user()->id_sekolah }}">
+                @else
+                    <div>
+                        <label for="id_sekolah_kelompok_kategori" class="block text-sm font-medium dark:text-slate-400">Nama
+                            Sekolah</label>
+                        <select name="id_sekolah" id="id_sekolah_kelompok_kategori" class="select2-input"
+                            style="width: 100%;" required>
+                            <option value=""></option>
+                            <option value="" {{ !request('id_sekolah') ? 'selected' : '' }}>
+                                Semua Sekolah
                             </option>
-                        @endforeach
-                    </select>
-                    @error('sekolah')
-                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                    @enderror
-                </div>
+                            @foreach ($sekolah as $item)
+                                <option value="{{ $item->id_sekolah }}"
+                                    {{ old('id_sekolah') == $item->id_sekolah ? 'selected' : '' }}>
+                                    {{ $item->nama_sekolah }}
+                                </option>
+                            @endforeach
+                        </select>
+                        @error('id_sekolah')
+                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+                @endif
                 <div>
                     <label for="nama" class="block text-sm font-medium dark:text-slate-400">Nama Kelompok
                         Kategori</label>

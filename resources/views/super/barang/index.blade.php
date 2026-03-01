@@ -147,75 +147,106 @@
 
                     $no = 1;
                 @endphp
-                @foreach ($barang as $item)
-                    <tr class="dark:hover:bg-slate-800 transition text-black dark:text-slate-400">
-                        <td class="px-6 py-4 font-medium dark:text-white">
-                            {{ $no++ }}
-                        </td>
+                @if ($barang->count() == 0)
+                    <tr>
+                        <td colspan="7" class="px-6 py-10 text-center">
+                            <div class="flex flex-col items-center justify-center space-y-3">
 
-                        <td class="px-6 py-4">
-                            {{ $item->sekolah ? $item->sekolah->nama_sekolah : '-' }}
-                        </td>
-                        <td class="px-6 py-4">
-                            {{ $item->kategori ? $item->kategori->nama_kategori : '-' }}
-                        </td>
-                        <td class="px-6 py-4">
-                            {{ $item->supplier->nama }}
-                        </td>
-                        <td class="px-6 py-4">
-                            {{ $item->barcode }}
-                        </td>
-                        <td class="px-6 py-4">
-                            {{ $item->nama_barang }}
-                        </td>
-                        <td class="px-6 py-4">
-                            {{ $item->stok }}
-                        </td>
-                        <td class="px-6 py-4">
-                            {{ $item->harga_beli }}
-                        </td>
-                        <td class="px-6 py-4">
-                            {{ $item->harga_jual }}
-                        </td>
-                        <td class="px-6 py-4">
-                            {{ $item->satuan }}
-                        </td>
-                        <td class="px-6 py-4">
-                            {{-- <span class="text-xs text-gray-500">{{ $item->is_active ? 'Aktif' : 'Tidak Aktif' }}</span><br> --}}
-                            <label class="relative inline-flex items-center cursor-pointer toggle-label"
-                                data-id="{{ $item->id_barang }}">
-                                <input type="checkbox" class="sr-only toggle-active-barang"
-                                    data-id="{{ $item->id_barang }}" {{ $item->is_active ? 'checked' : '' }}>
+                                <!-- Icon -->
                                 <div
-                                    class="toggle-bg w-14 h-7 rounded-full transition-colors {{ $item->is_active == 1 ? 'bg-green-500' : 'bg-red-500' }}">
+                                    class="w-16 h-16 flex items-center justify-center rounded-full bg-slate-100 dark:bg-slate-700">
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                        class="w-8 h-8 text-slate-400 dark:text-slate-300" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M9 12h6m-6 4h6M7 4h10a2 2 0 012 2v12a2 2 0 01-2 2H7a2 2 0 01-2-2V6a2 2 0 012-2z" />
+                                    </svg>
                                 </div>
-                                <span
-                                    class="toggle-circle absolute left-1 top-1 w-5 h-5 bg-white rounded-full shadow-md transform transition-transform {{ $item->is_active ? 'translate-x-7' : '' }}"></span>
-                                <span
-                                    class="toggle-text-off absolute left-4 top-1 text-white font-bold text-xs pointer-events-none {{ $item->is_active ? 'hidden' : '' }}">OFF</span>
-                                <span
-                                    class="toggle-text-on absolute left-4 top-1 text-white font-bold text-xs pointer-events-none {{ $item->is_active ? '' : 'hidden' }}">ON</span>
-                            </label>
+
+                                <!-- Title -->
+                                <h3 class="text-base font-semibold text-slate-700 dark:text-slate-200">
+                                    Tidak Ada Data
+                                </h3>
+
+                                <!-- Description -->
+                                <p class="text-sm text-slate-500 dark:text-slate-400">
+                                    Belum ada data yang tersedia pada halaman ini.
+                                </p>
+
+                            </div>
                         </td>
-                        @if (auth()->user()->id_role !== 1)
-                            <td class="px-6 py-4 text-center space-x-3">
-                                <a href="{{ route('barang.edit', $item->id_barang) }}"
-                                    class="inline-flex items-center px-3 py-1 bg-yellow-500 hover:bg-yellow-600
-                       text-white text-xs font-medium rounded-lg transition">
-                                    Edit
-                                </a>
-
-                                <button type="button" onclick="confirmDeleteBarang({{ $item->id_barang }})"
-                                    class="inline-flex items-center px-3 py-1 bg-red-600 hover:bg-red-700
-                                text-white text-xs font-medium rounded-lg transition">
-                                    Hapus
-                                </button>
-                            </td>
-                        @endif
-
-
                     </tr>
-                @endforeach
+                @else
+                    @foreach ($barang as $item)
+                        <tr class="dark:hover:bg-slate-800 transition text-black dark:text-slate-400">
+                            <td class="px-6 py-4 font-medium dark:text-white">
+                                {{ $no++ }}
+                            </td>
+
+                            <td class="px-6 py-4">
+                                {{ $item->sekolah ? $item->sekolah->nama_sekolah : '-' }}
+                            </td>
+                            <td class="px-6 py-4">
+                                {{ $item->kategori ? $item->kategori->nama_kategori : '-' }}
+                            </td>
+                            <td class="px-6 py-4">
+                                {{ $item->supplier->nama }}
+                            </td>
+                            <td class="px-6 py-4">
+                                {{ $item->barcode }}
+                            </td>
+                            <td class="px-6 py-4">
+                                {{ $item->nama_barang }}
+                            </td>
+                            <td class="px-6 py-4">
+                                {{ $item->stok }}
+                            </td>
+                            <td class="px-6 py-4">
+                                {{ $item->harga_beli }}
+                            </td>
+                            <td class="px-6 py-4">
+                                {{ $item->harga_jual }}
+                            </td>
+                            <td class="px-6 py-4">
+                                {{ $item->satuan }}
+                            </td>
+                            <td class="px-6 py-4">
+                                {{-- <span class="text-xs text-gray-500">{{ $item->is_active ? 'Aktif' : 'Tidak Aktif' }}</span><br> --}}
+                                <label class="relative inline-flex items-center cursor-pointer toggle-label"
+                                    data-id="{{ $item->id_barang }}">
+                                    <input type="checkbox" class="sr-only toggle-active-barang"
+                                        data-id="{{ $item->id_barang }}" {{ $item->is_active ? 'checked' : '' }}>
+                                    <div
+                                        class="toggle-bg w-14 h-7 rounded-full transition-colors {{ $item->is_active == 1 ? 'bg-green-500' : 'bg-red-500' }}">
+                                    </div>
+                                    <span
+                                        class="toggle-circle absolute left-1 top-1 w-5 h-5 bg-white rounded-full shadow-md transform transition-transform {{ $item->is_active ? 'translate-x-7' : '' }}"></span>
+                                    <span
+                                        class="toggle-text-off absolute left-4 top-1 text-white font-bold text-xs pointer-events-none {{ $item->is_active ? 'hidden' : '' }}">OFF</span>
+                                    <span
+                                        class="toggle-text-on absolute left-4 top-1 text-white font-bold text-xs pointer-events-none {{ $item->is_active ? '' : 'hidden' }}">ON</span>
+                                </label>
+                            </td>
+                            @if (auth()->user()->id_role !== 1)
+                                <td class="px-6 py-4 text-center space-x-3">
+                                    <a href="{{ route('barang.edit', $item->id_barang) }}"
+                                        class="inline-flex items-center px-3 py-1 bg-yellow-500 hover:bg-yellow-600
+                       text-white text-xs font-medium rounded-lg transition">
+                                        Edit
+                                    </a>
+
+                                    <button type="button" onclick="confirmDeleteBarang({{ $item->id_barang }})"
+                                        class="inline-flex items-center px-3 py-1 bg-red-600 hover:bg-red-700
+                                text-white text-xs font-medium rounded-lg transition">
+                                        Hapus
+                                    </button>
+                                </td>
+                            @endif
+
+
+                        </tr>
+                    @endforeach
+                @endif
             </tbody>
         </table>
         {{-- paginate --}}

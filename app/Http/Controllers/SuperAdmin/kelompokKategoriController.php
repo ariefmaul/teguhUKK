@@ -17,12 +17,16 @@ class kelompokKategoriController extends Controller
         $id_sekolah = $request->input('id_sekolah');
         $paginate = $request->input('paginate');
         $sekolah = \App\Models\sekolah::all();
-        $kelompokKategori = \App\Models\kelompokKategori::with('sekolah')
-            ->when(request('id_sekolah'), function ($query) {
-                return $query->where('id_sekolah', request('id_sekolah'));
+        if (auth()->user()->id_role !== 1) {
+            $id_sekolah = auth()->user()->id_sekolah;
+        }
+
+        $kelompokKategori = \App\Models\KelompokKategori::with('sekolah')
+            ->when($id_sekolah, function ($query) use ($id_sekolah) {
+                return $query->where('id_sekolah', $id_sekolah);
             })
-            ->when(request('search'), function ($query) {
-                return $query->where('nama', 'like', '%'.request('search').'%');
+            ->when($search, function ($query) use ($search) {
+                return $query->where('nama', 'like', '%'.$search.'%');
             })
             ->paginate($paginate ?? 10);
 
@@ -46,13 +50,13 @@ class kelompokKategoriController extends Controller
     {
         $request->validate([
             'nama' => 'required ',
-            'sekolah' => 'required',
+            'id_sekolah' => 'required',
 
         ]);
 
         KelompokKategori::create([
             'nama' => $request->nama,
-            'id_sekolah' => $request->sekolah,
+            'id_sekolah' => $request->id_sekolah,
 
             'created_by' => auth()->id(),
         ]);

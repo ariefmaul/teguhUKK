@@ -117,6 +117,66 @@
 
                 <span>Manajemen Supplier</span>
             </a>
+
+
+            {{-- Dropdown Trash --}}
+            <div x-data="{ open: {{ request()->routeIs('trash.*') ? 'true' : 'false' }} }" class="space-y-1">
+
+                {{-- Trigger --}}
+                <button @click="open = !open"
+                    class="w-full flex items-center justify-between px-4 py-2.5 rounded-lg text-sm font-medium transition
+        {{ request()->routeIs('trash.*')
+            ? 'dark:bg-slate-800 dark:text-white bg-blue-600 text-sky-50'
+            : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-blue-400 hover:text-sky-50' }}">
+
+                    <span>Trash</span>
+                    <svg class="w-4 h-4 transition-transform" :class="open ? 'rotate-90' : ''" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                </button>
+
+                {{-- Dropdown Item --}}
+                <div x-show="open" x-collapse class="ml-4 space-y-1">
+
+                    {{-- User --}}
+                    <a href="{{ route('trash.user') }}"
+                        class="flex items-center px-4 py-2 rounded-lg text-sm transition relative
+            {{ request()->routeIs('trash.user')
+                ? 'dark:bg-slate-800 dark:text-white bg-blue-500 text-sky-50'
+                : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-blue-400 hover:text-sky-50' }}">
+                        User
+                    </a>
+
+                    {{-- Barang --}}
+                    <a href="{{ route('trash.barang') }}"
+                        class="flex items-center px-4 py-2 rounded-lg text-sm transition relative
+            {{ request()->routeIs('trash.barang')
+                ? 'dark:bg-slate-800 dark:text-white bg-blue-500 text-sky-50'
+                : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-blue-400 hover:text-sky-50' }}">
+                        Barang
+                    </a>
+
+                    {{-- Kategori --}}
+                    <a href="{{ route('trash.kategori') }}"
+                        class="flex items-center px-4 py-2 rounded-lg text-sm transition relative
+            {{ request()->routeIs('trash.kategori')
+                ? 'dark:bg-slate-800 dark:text-white bg-blue-500 text-sky-50'
+                : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-blue-400 hover:text-sky-50' }}">
+                        Kategori
+                    </a>
+
+                    {{-- Pelanggan --}}
+                    <a href="{{ route('trash.pelanggan') }}"
+                        class="flex items-center px-4 py-2 rounded-lg text-sm transition relative
+            {{ request()->routeIs('trash.pelanggan')
+                ? 'dark:bg-slate-800 dark:text-white bg-blue-500 text-sky-50'
+                : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-blue-400 hover:text-sky-50' }}">
+                        Pelanggan
+                    </a>
+
+                </div>
+            </div>
         @endif
 
         @if ($role === 'admin_sekolah')
@@ -172,6 +232,31 @@
                 @endif
 
                 <span>Management Supplier</span>
+            </a>
+            <a href="{{ route('kelompokKategori.index') }}"
+                class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
+               {{ request()->routeIs('kelompokKategori.*')
+                   ? 'dark:bg-slate-800 dark:text-white bg-blue-600 text-sky-50'
+                   : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-blue-400 hover:text-sky-50' }}">
+
+                @if (request()->routeIs('kelompokKategori.*'))
+                    <span class="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r"></span>
+                @endif
+
+                <span>Management Kelompok Kategori</span>
+            </a>
+
+            <a href="{{ route('kategori.index') }}"
+                class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
+               {{ request()->routeIs('kategori.*')
+                   ? 'dark:bg-slate-800 dark:text-white bg-blue-600 text-sky-50'
+                   : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-blue-400 hover:text-sky-50' }}">
+
+                @if (request()->routeIs('kategori.*'))
+                    <span class="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r"></span>
+                @endif
+
+                <span>Management Kategori</span>
             </a>
         @endif
 

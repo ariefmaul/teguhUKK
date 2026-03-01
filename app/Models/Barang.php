@@ -67,4 +67,9 @@ class Barang extends Model
     {
         return $this->hasMany(DetailPenjualan::class, 'id_barang', 'id_barang');
     }
+
+    public function deletedBy()
+    {
+        return $this->belongsTo(User::class, 'deleted_by', 'id');
+    }
 }

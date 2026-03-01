@@ -108,7 +108,9 @@
                     <th class="px-6 py-3">Nama</th>
                     <th class="px-6 py-3">No Telepon</th>
                     <th class="px-6 py-3">Alamat</th>
-
+                    @if (auth()->user()->id_role !== 1)
+                        <th class="px-6 py-3">Aksi</th>
+                    @endif
                 </tr>
             </thead>
 
@@ -116,31 +118,86 @@
                 @php
                     $no = 1;
                 @endphp
-                @foreach ($suppliers as $item)
-                    <tr class="dark:hover:bg-slate-800 transition">
-                        <td class="px-6 py-4 font-medium dark:text-white">
-                            {{ $no++ }}
-                        </td>
-                        @if (auth()->user()->id_role == 1)
-                            <td class="px-6 py-4">
-                                {{ $item->sekolah ? $item->sekolah->nama_sekolah : '-' }}
-                            </td>
-                        @endif
-                        <td class="px-6 py-4">
-                            {{ $item->nama }}
-                        </td>
+                @if ($suppliers->count() == 0)
+                    <tr>
+                        <td colspan="7" class="px-6 py-10 text-center">
+                            <div class="flex flex-col items-center justify-center space-y-3">
 
-                        <td class="px-6 py-4">
-                            {{ $item->no_telepon }}
-                        </td>
-                        <td class="px-6 py-4">
-                            {{ $item->alamat_supplier }}
+                                <!-- Icon -->
+                                <div
+                                    class="w-16 h-16 flex items-center justify-center rounded-full bg-slate-100 dark:bg-slate-700">
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                        class="w-8 h-8 text-slate-400 dark:text-slate-300" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M9 12h6m-6 4h6M7 4h10a2 2 0 012 2v12a2 2 0 01-2 2H7a2 2 0 01-2-2V6a2 2 0 012-2z" />
+                                    </svg>
+                                </div>
+
+                                <!-- Title -->
+                                <h3 class="text-base font-semibold text-slate-700 dark:text-slate-200">
+                                    Tidak Ada Data
+                                </h3>
+
+                                <!-- Description -->
+                                <p class="text-sm text-slate-500 dark:text-slate-400">
+                                    Belum ada data yang tersedia pada halaman ini.
+                                </p>
+
+                            </div>
                         </td>
                     </tr>
-                @endforeach
+                @else
+                    @foreach ($suppliers as $item)
+                        <tr class="dark:hover:bg-slate-800 transition">
+                            <td class="px-6 py-4 font-medium dark:text-white">
+                                {{ $no++ }}
+                            </td>
+                            @if (auth()->user()->id_role == 1)
+                                <td class="px-6 py-4">
+                                    {{ $item->sekolah ? $item->sekolah->nama_sekolah : '-' }}
+                                </td>
+                            @endif
+                            <td class="px-6 py-4">
+                                {{ $item->nama }}
+                            </td>
+
+                            <td class="px-6 py-4">
+                                {{ $item->no_telepon }}
+                            </td>
+                            <td class="px-6 py-4">
+                                {{ $item->alamat_supplier }}
+                            </td>
+                            @if (auth()->user()->id_role !== 1)
+                                <td class="px-6 py-4 text-center">
+                                    <a href="{{ route('supplier.edit', $item->id_supplier) }}"
+                                        class="inline-flex items-center px-3 py-1 bg-yellow-500 hover:bg-yellow-600
+                       text-white text-xs font-medium rounded-lg transition">
+                                        Edit
+                                    </a>
+
+                                    <form action="{{ route('supplier.destroy', $item->id_supplier) }}" method="POST"
+                                        class="inline-block" id="delete-form-{{ $item->id_supplier }}"
+                                        onclick="event.preventDefault(); confirmDeleteSupplier('{{ $item->id_supplier }}')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit"
+                                            class="inline-flex items-center px-3 py-1 bg-red-600 hover:bg-red-700
+                                text-white text-xs font-medium rounded-lg transition">
+                                            Hapus
+                                        </button>
+                                    </form>
+                                </td>
+                            @endif
+                        </tr>
+                    @endforeach
+                @endif
             </tbody>
 
         </table>
+        <div class="px-6 py-3">
+            {{ $suppliers->withQueryString()->links() }}
+        </div>
         <form id="delete-form" method="POST" class="hidden">
             @csrf
             @method('DELETE')
@@ -150,18 +207,10 @@
 @endsection
 @section('scripts')
     <script>
-        function confirmDelete(id) {
-            if (confirm('Yakin ingin menghapus user ini?')) {
-                const form = document.getElementById('delete-form');
-                form.action = `/users/${id}`;
-                form.submit();
-            }
-        }
-
-        function confirmDelete(id) {
+        function confirmDeleteSupplier(id) {
             Swal.fire({
                 title: 'Yakin?',
-                text: "User yang dihapus tidak bisa dikembalikan!",
+                text: "Supplier yang dihapus tidak bisa dikembalikan!",
                 icon: 'warning',
                 background: 'dark:#0f172a',
                 color: 'dark:#e2e8f0',
@@ -173,30 +222,10 @@
             }).then((result) => {
                 if (result.isConfirmed) {
                     const form = document.getElementById('delete-form');
-                    form.action = `/users/${id}`;
+                    form.action = `/supplier/${id}`;
                     form.submit();
                 }
             })
         }
-
-        $(document).ready(function() {
-            $('#id_sekolah_supplier').select2({
-                placeholder: "🔍 Cari Nama Sekolah...",
-                allowClear: true,
-                // Opsional: Tambahkan class CSS tambahan untuk styling Select2 agar senada dengan Tailwind
-                containerCssClass: "custom-select2-container"
-            });
-
-            // Trigger redirect saat pilihan berubah
-            $('#id_sekolah_supplier').on('change', function() {
-                const url = $(this).val();
-                if (url) {
-                    window.location.href = url;
-                } else {
-                    // Jika di-clear (tombol x), balik ke halaman index tanpa filter
-                    window.location.href = "{{ route('supplier.index') }}";
-                }
-            });
-        });
     </script>
 @endsection

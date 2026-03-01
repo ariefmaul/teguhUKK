@@ -73,7 +73,7 @@ class BarangController extends Controller
     {
         $request->validate([
             'nama_barang' => 'required|string|max:255',
-            'barcode' => 'required|string|unique:tb_barang,barcode',
+            'barcode' => 'required|string|unique:tb_barang,barcode,NULL,id_barang,id_sekolah,'.auth()->user()->id_sekolah, // pastikan barcode unik hanya di sekolah user yang membuat barang
             'harga_beli' => 'required|numeric|min:0',
             'harga_jual' => 'required|numeric|min:0',
             'stok' => 'required|integer|min:0',
@@ -84,6 +84,24 @@ class BarangController extends Controller
         ]);
         // dd($request->all());
         // exit;
+        $existing = Barang::withTrashed()
+            ->where('barcode', $request->barcode)
+            ->where('id_sekolah', auth()->user()->id_sekolah) // pastikan pengecekan duplikat hanya di sekolah user yang membuat barang
+            ->first();
+
+        if ($existing) {
+            if ($existing->trashed()) {
+                $existing->restore();
+
+                return redirect()->route('barang.index')
+                    ->with('success', 'Barang lama berhasil dipulihkan.');
+            }
+
+            return back()
+                ->withErrors(['barcode' => 'Barcode sudah digunakan.'])
+                ->withInput();
+        }
+
         Barang::create([
             'nama_barang' => $request->nama_barang,
             'barcode' => $request->barcode,
@@ -164,6 +182,9 @@ class BarangController extends Controller
     public function destroy(string $id)
     {
         $barang = Barang::findOrFail($id);
+        $barang->deleted_by = auth()->id();
+        $barang->is_delete = true;
+        $barang->save();
         $barang->delete();
 
         return redirect()->route('barang.index')->with('success', 'Barang berhasil dihapus');
@@ -176,8 +197,10 @@ class BarangController extends Controller
         ]);
 
         try {
+
             $item = Barang::findOrFail($id);
             $item->is_active = $request->is_active;
+
             $item->save();
 
             return response()->json(['success' => true, 'message' => 'Status berhasil diperbarui']);

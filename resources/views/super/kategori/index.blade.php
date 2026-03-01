@@ -49,30 +49,32 @@
             </div>
 
             <!-- RIGHT SECTION -->
-            <div class="">
-                <form action="{{ route('kategori.index') }}" method="GET" id="filterForm" class="space-y-2">
-                    <label for="id_sekolah"
-                        class="block text-xs font-bold uppercase tracking-wider
+            @if (auth()->user()->id_role == 1)
+                <div class="">
+                    <form action="{{ route('kategori.index') }}" method="GET" id="filterForm" class="space-y-2">
+                        <label for="id_sekolah"
+                            class="block text-xs font-bold uppercase tracking-wider
                            text-slate-500 dark:text-slate-400">
-                        Pilih Unit Sekolah (Tenant)
-                    </label>
+                            Pilih Unit Sekolah (Tenant)
+                        </label>
 
-                    <select name="id_sekolah" id="id_sekolah" class="select2-input w-full">
-                        <option value=""></option>
+                        <select name="id_sekolah" id="id_sekolah" class="select2-input w-full">
+                            <option value=""></option>
 
-                        <option value="{{ route('kategori.index') }}" {{ !request('id_sekolah') ? 'selected' : '' }}>
-                            Semua Sekolah
-                        </option>
-
-                        @foreach ($sekolah as $item)
-                            <option value="{{ route('kategori.index', ['id_sekolah' => $item->id_sekolah]) }}"
-                                {{ request('id_sekolah') == $item->id_sekolah ? 'selected' : '' }}>
-                                {{ $item->nama_sekolah }}
+                            <option value="{{ route('kategori.index') }}" {{ !request('id_sekolah') ? 'selected' : '' }}>
+                                Semua Sekolah
                             </option>
-                        @endforeach
-                    </select>
-                </form>
-            </div>
+
+                            @foreach ($sekolah as $item)
+                                <option value="{{ route('kategori.index', ['id_sekolah' => $item->id_sekolah]) }}"
+                                    {{ request('id_sekolah') == $item->id_sekolah ? 'selected' : '' }}>
+                                    {{ $item->nama_sekolah }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </form>
+                </div>
+            @endif
             <div class=" w-24">
                 <label for="paginate" class="mr-2 text-sm text-slate-500 font-medium">Tampilkan:</label>
                 <select name="paginate" id="paginate"
@@ -113,42 +115,72 @@
 
                     $no = 1;
                 @endphp
-                @foreach ($kategori as $item)
-                    <tr class="dark:hover:bg-slate-800 transition text-black dark:text-slate-400">
-                        <td class="px-6 py-4 font-medium dark:text-white">
-                            {{ $no++ }}
-                        </td>
+                @if ($kategori->count() == 0)
+                    <tr>
+                        <td colspan="5" class="px-6 py-10 text-center">
+                            <div class="flex flex-col items-center justify-center space-y-3">
 
-                        <td class="px-6 py-4">
-                            {{ $item->kelompokKategori ? $item->kelompokKategori->nama : '-' }}
-                        </td>
-                        <td class="px-6 py-4">
-                            {{ $item->nama_kategori }}
-                        </td>
-                        <td class="px-6 py-4">
-                            {{ $item->kelompokKategori && $item->kelompokKategori->sekolah ? $item->kelompokKategori->sekolah->nama_sekolah : '-' }}
-                        </td>
+                                <!-- Icon -->
+                                <div
+                                    class="w-16 h-16 flex items-center justify-center rounded-full bg-slate-100 dark:bg-slate-700">
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                        class="w-8 h-8 text-slate-400 dark:text-slate-300" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M9 12h6m-6 4h6M7 4h10a2 2 0 012 2v12a2 2 0 01-2 2H7a2 2 0 01-2-2V6a2 2 0 012-2z" />
+                                    </svg>
+                                </div>
 
+                                <!-- Title -->
+                                <h3 class="text-base font-semibold text-slate-700 dark:text-slate-200">
+                                    Tidak Ada Data
+                                </h3>
 
-
-                        <td class="px-6 py-4 text-center space-x-3">
-                            <a href="{{ route('kategori.edit', $item->id_kategori) }}"
-                                class="inline-flex items-center px-3 py-1 bg-yellow-500 hover:bg-yellow-600 text-white text-sm font-medium rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 transition">
-                                Edit
-                            </a>
-                            <form action="{{ route('kategori.destroy', $item->id_kategori) }}" method="POST"
-                                id="delete-form-{{ $item->id_kategori }}" class="inline">
-                                @csrf
-                                @method('DELETE')
-                                <button type="button" onclick="confirmDelete1('{{ $item->id_kategori }}')"
-                                    class="inline-flex items-center px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white text-xs font-semibold rounded-lg shadow-sm transition-all">
-
-                                    Hapus
-                                </button>
-                            </form>
+                                <!-- Description -->
+                                <p class="text-sm text-slate-500 dark:text-slate-400">
+                                    Belum ada data yang tersedia pada halaman ini.
+                                </p>
+                            </div>
                         </td>
                     </tr>
-                @endforeach
+                @else
+                    @foreach ($kategori as $item)
+                        <tr class="dark:hover:bg-slate-800 transition text-black dark:text-slate-400">
+                            <td class="px-6 py-4 font-medium dark:text-white">
+                                {{ $no++ }}
+                            </td>
+
+                            <td class="px-6 py-4">
+                                {{ $item->kelompokKategori ? $item->kelompokKategori->nama : '-' }}
+                            </td>
+                            <td class="px-6 py-4">
+                                {{ $item->nama_kategori }}
+                            </td>
+                            <td class="px-6 py-4">
+                                {{ $item->kelompokKategori && $item->kelompokKategori->sekolah ? $item->kelompokKategori->sekolah->nama_sekolah : '-' }}
+                            </td>
+
+
+
+                            <td class="px-6 py-4 text-center space-x-3">
+                                <a href="{{ route('kategori.edit', $item->id_kategori) }}"
+                                    class="inline-flex items-center px-3 py-1 bg-yellow-500 hover:bg-yellow-600 text-white text-sm font-medium rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 transition">
+                                    Edit
+                                </a>
+                                <form action="{{ route('kategori.destroy', $item->id_kategori) }}" method="POST"
+                                    id="delete-form-{{ $item->id_kategori }}" class="inline">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="button" onclick="confirmDelete1('{{ $item->id_kategori }}')"
+                                        class="inline-flex items-center px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white text-xs font-semibold rounded-lg shadow-sm transition-all">
+
+                                        Hapus
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    @endforeach
+                @endif
             </tbody>
         </table>
         {{-- paginate --}}

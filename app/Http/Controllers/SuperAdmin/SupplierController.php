@@ -62,14 +62,14 @@ class SupplierController extends Controller
             'nama' => 'required|string|max:255',
             'no_telepon' => 'nullable|string|max:20',
             'alamat_supplier' => 'nullable|string',
-            'id_sekolah' => 'required|exists:tb_sekolah,id_sekolah',
+
         ]);
 
         Supplier::create([
             'nama' => $request->nama,
             'no_telepon' => $request->no_telepon,
             'alamat_supplier' => $request->alamat_supplier,
-            'id_sekolah' => $request->id_sekolah,
+            'id_sekolah' => auth()->user()->id_sekolah, // pastikan supplier yang dibuat hanya untuk sekolah tempat user berada
             'created_by' => auth()->id(),
         ]);
 
@@ -106,14 +106,14 @@ class SupplierController extends Controller
             'nama' => 'required|string|max:255',
             'no_telepon' => 'nullable|string|max:20',
             'alamat_supplier' => 'nullable|string',
-            'id_sekolah' => 'required|exists:tb_sekolah,id_sekolah',
+
         ]);
 
         $supplier->update([
             'nama' => $request->nama,
             'no_telepon' => $request->no_telepon,
             'alamat_supplier' => $request->alamat_supplier,
-            'id_sekolah' => $request->id_sekolah,
+            'id_sekolah' => auth()->user()->id_sekolah,
         ]);
 
         return redirect()->route('supplier.index')->with('success', 'Supplier berhasil diperbarui');

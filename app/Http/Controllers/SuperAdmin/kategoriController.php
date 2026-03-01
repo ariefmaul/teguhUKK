@@ -17,14 +17,17 @@ class kategoriController extends Controller
         $id_sekolah = $request->input('id_sekolah');
         $paginate = $request->input('paginate');
         $sekolah = \App\Models\Sekolah::all();
-        $kategori = \App\Models\Kategori::with('kelompokKategori', 'kelompokKategori.sekolah')
-            ->when(request('id_sekolah'), function ($query) {
-                return $query->whereHas('kelompokKategori', function ($q) {
-                    $q->where('id_sekolah', request('id_sekolah'));
+        if (auth()->user()->id_role !== 1) {
+            $id_sekolah = auth()->user()->id_sekolah;
+        }
+        $kategori = \App\Models\Kategori::with('kelompokKategori.sekolah')
+            ->when($id_sekolah, function ($query) use ($id_sekolah) {
+                return $query->whereHas('kelompokKategori', function ($q) use ($id_sekolah) {
+                    $q->where('id_sekolah', $id_sekolah);
                 });
             })
-            ->when(request('search'), function ($query) {
-                return $query->where('nama_kategori', 'like', '%'.request('search').'%');
+            ->when($search, function ($query) use ($search) {
+                return $query->where('nama_kategori', 'like', '%'.$search.'%');
             })
             ->paginate($paginate ?? 10);
 
@@ -36,7 +39,12 @@ class kategoriController extends Controller
      */
     public function create()
     {
-        $kelompokKategori = \App\Models\KelompokKategori::all();
+        if (auth()->user()->id_role !== 1) {
+            $id_sekolah = auth()->user()->id_sekolah;
+            $kelompokKategori = \App\Models\KelompokKategori::where('id_sekolah', $id_sekolah)->get();
+        } else {
+            $kelompokKategori = \App\Models\KelompokKategori::all();
+        }
 
         return view('super.kategori.create', compact('kelompokKategori'));
     }
@@ -76,7 +84,12 @@ class kategoriController extends Controller
     public function edit(string $id)
     {
         $kategori = \App\Models\Kategori::findOrFail($id);
-        $kelompokKategori = \App\Models\KelompokKategori::all();
+        if (auth()->user()->id_role !== 1) {
+            $id_sekolah = auth()->user()->id_sekolah;
+            $kelompokKategori = \App\Models\KelompokKategori::where('id_sekolah', $id_sekolah)->get();
+        } else {
+            $kelompokKategori = \App\Models\KelompokKategori::all();
+        }
 
         return view('super.kategori.edit', compact('kategori', 'kelompokKategori'));
     }
