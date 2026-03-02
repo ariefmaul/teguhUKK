@@ -16,8 +16,8 @@ return new class extends Migration
             $table->foreignId('id_sekolah')->nullable()->constrained('tb_sekolah', 'id_sekolah')->onUpdate('cascade')->onDelete('restrict')->nullable();
             $table->foreignId('id_role')->nullable()->constrained('roles', 'id_role')->onUpdate('cascade')->onDelete('restrict');
             $table->string('name')->nullable();
-            $table->string('email')->nullable()->unique();
-            $table->string('username')->nullable()->unique();
+            $table->string('email')->unique();
+            $table->string('username')->nullable();
             $table->string('nama_lengkap')->nullable();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
