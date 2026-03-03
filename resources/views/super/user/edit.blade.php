@@ -4,9 +4,9 @@
     <div class="py-12">
 
 
-        <div class="max-w-2xl bg-slate-900 border border-slate-700 rounded-2xl shadow p-6 mx-auto">
+        <div class="max-w-2xl dark:bg-slate-900 dark:border border-slate-700 rounded-2xl shadow p-6 mx-auto">
 
-            <h2 class="text-lg font-semibold text-white mb-6">
+            <h2 class="text-lg font-semibold dark:text-white mb-6">
                 Edit User
             </h2>
 
@@ -17,12 +17,12 @@
 
                 <!-- Nama -->
                 <div>
-                    <label class="block text-sm font-medium text-slate-300 mb-1">
+                    <label class="block text-sm font-medium dark:text-slate-300 mb-1">
                         Nama
                     </label>
                     <input type="text" name="nama_lengkap"
-                        class="w-full rounded-lg bg-slate-800 border border-slate-700
-                       text-white px-4 py-2
+                        class="w-full rounded-lg dark:bg-slate-800 border border-slate-700
+                       dark:text-white px-4 py-2
                        focus:outline-none focus:ring-2 focus:ring-blue-500
                        focus:border-blue-500 transition"
                         placeholder="Masukkan nama" value="{{ old('nama_lengkap', $user->name) }}">
@@ -32,12 +32,12 @@
                 </div>
                 {{-- username --}}
                 <div>
-                    <label class="block text-sm font-medium text-slate-300 mb-1">
+                    <label class="block text-sm font-medium dark:text-slate-300 mb-1">
                         Username
                     </label>
                     <input type="text" name="username"
-                        class="w-full rounded-lg bg-slate-800 border border-slate-700
-                       text-white px-4 py-2
+                        class="w-full rounded-lg dark:bg-slate-800 border border-slate-700
+                       dark:text-white px-4 py-2
                        focus:outline-none focus:ring-2 focus:ring-blue-500
                        focus:border-blue-500 transition"
                         placeholder="Masukkan username" value="{{ old('username', $user->username) }}">
@@ -48,12 +48,12 @@
 
                 <!-- Email -->
                 <div>
-                    <label class="block text-sm font-medium text-slate-300 mb-1">
+                    <label class="block text-sm font-medium dark:text-slate-300 mb-1">
                         Email
                     </label>
                     <input type="email" name="email"
-                        class="w-full rounded-lg bg-slate-800 border border-slate-700
-                       text-white px-4 py-2
+                        class="w-full rounded-lg dark:bg-slate-800 border border-slate-700
+                       dark:text-white px-4 py-2
                        focus:outline-none focus:ring-2 focus:ring-blue-500
                        focus:border-blue-500 transition"
                         placeholder="Masukkan email" value="{{ old('email', $user->email) }}">
@@ -62,12 +62,12 @@
                     @enderror
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-slate-300 mb-1">
+                    <label class="block text-sm font-medium dark:text-slate-300 mb-1">
                         Password (Kosongkan jika tidak ingin mengubah)
                     </label>
                     <input type="password" name="password"
-                        class="w-full rounded-lg bg-slate-800 border border-slate-700
-                       text-white px-4 py-2
+                        class="w-full rounded-lg dark:bg-slate-800 border border-slate-700
+                       dark:text-white px-4 py-2
                        focus:outline-none focus:ring-2 focus:ring-blue-500
                        focus:border-blue-500 transition"
                         placeholder="Masukkan password">
@@ -76,12 +76,12 @@
                     @enderror
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-slate-300 mb-1">
+                    <label class="block text-sm font-medium dark:text-slate-300 mb-1">
                         Konfirmasi Password (Kosongkan jika tidak ingin mengubah)
                     </label>
                     <input type="password" name="password_confirmation"
-                        class="w-full rounded-lg bg-slate-800 border border-slate-700
-                       text-white px-4 py-2
+                        class="w-full rounded-lg dark:bg-slate-800 border border-slate-700
+                       dark:text-white px-4 py-2
                        focus:outline-none focus:ring-2 focus:ring-blue-500
                        focus:border-blue-500 transition"
                         placeholder="Masukkan konfirmasi password" value="{{ old('password_confirmation') }}">
@@ -90,12 +90,12 @@
                     @enderror
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-slate-300 mb-1">
+                    <label class="block text-sm font-medium dark:text-slate-300 mb-1">
                         Role
                     </label>
                     <select name="id_role" id="id_role"
-                        class="w-full rounded-lg bg-slate-800 border border-slate-700
-                       text-white px-4 py-2
+                        class="w-full rounded-lg dark:bg-slate-800 border border-slate-700
+                       dark:text-white px-4 py-2
                        focus:outline-none focus:ring-2 focus:ring-blue-500
                        focus:border-blue-500 transition">
                         <option value="">-- Pilih Role --</option>
@@ -113,15 +113,15 @@
 
 
                 <div id="sekolahField">
-                    <label class="block text-sm font-medium text-slate-300 mb-1">
-                        Sekolah
-                    </label>
-
                     @if (auth()->user()->id_role == 1)
+                        <label class="block text-sm font-medium dark:text-slate-300 mb-1">
+                            Sekolah
+                        </label>
+
                         {{-- Super Admin bisa pilih --}}
                         <select name="id_sekolah"
-                            class="w-full rounded-lg bg-slate-800 border border-slate-700
-                   text-white px-4 py-2
+                            class="w-full rounded-lg dark:bg-slate-800 border border-slate-700
+                   dark:text-white px-4 py-2
                    focus:outline-none focus:ring-2 focus:ring-blue-500
                    transition">
 
@@ -135,15 +135,6 @@
                             @endforeach
                         </select>
                     @else
-                        {{-- Admin Sekolah otomatis --}}
-                        <select disabled
-                            class="w-full rounded-lg bg-slate-700 border border-slate-600
-                   text-slate-300 px-4 py-2 cursor-not-allowed">
-                            <option>
-                                {{ auth()->user()->sekolah->nama_sekolah ?? '-' }}
-                            </option>
-                        </select>
-
                         {{-- Hidden input supaya tetap terkirim --}}
                         <input type="hidden" name="id_sekolah" value="{{ auth()->user()->id_sekolah }}">
                     @endif

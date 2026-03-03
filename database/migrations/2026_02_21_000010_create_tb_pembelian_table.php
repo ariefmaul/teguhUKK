@@ -12,7 +12,7 @@ return new class extends Migration
             $table->id('id_pembelian');
             $table->foreignId('id_sekolah')->constrained('tb_sekolah', 'id_sekolah')->onUpdate('cascade')->onDelete('restrict');
             $table->foreignId('id_supplier')->constrained('tb_supplier', 'id_supplier')->onUpdate('cascade')->onDelete('restrict');
-            $table->foreignId('id_user')->constrained('tb_user', 'id_user')->onUpdate('cascade')->onDelete('restrict');
+            $table->foreignId('id_user')->constrained('users', 'id')->onUpdate('cascade')->onDelete('restrict');
             $table->string('nomor_faktur')->unique();
             $table->date('tanggal_pembelian');
             $table->decimal('total_pembelian', 14, 2)->default(0);

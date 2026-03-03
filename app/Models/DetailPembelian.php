@@ -10,15 +10,19 @@ class DetailPembelian extends Model
     use SoftDeletes;
 
     protected $table = 'tb_detail_pembelian';
+
     protected $primaryKey = 'id_detail_pembelian';
+
     public $incrementing = true;
+
     protected $keyType = 'int';
 
     protected $fillable = [
         'id_pembelian',
         'id_barang',
+        'satuan',
         'jumlah',
-        'harga_satuan',
+        'harga_beli',
         'subtotal',
         'created_by',
         'deleted_by',
@@ -26,7 +30,7 @@ class DetailPembelian extends Model
     ];
 
     protected $casts = [
-        'harga_satuan' => 'decimal:2',
+        'harga_beli' => 'decimal:2',
         'subtotal' => 'decimal:2',
         'is_delete' => 'boolean',
         'deleted_at' => 'datetime',

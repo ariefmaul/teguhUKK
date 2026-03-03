@@ -41,6 +41,9 @@
             <tr>
                 <th>No</th>
                 <th>Tanggal</th>
+                <th>Cara Bayar</th>
+                <th>Jenis Transaksi</th>
+
                 <th>Pelanggan</th>
                 <th>Total</th>
             </tr>
@@ -49,7 +52,9 @@
             @foreach ($penjualans as $p)
                 <tr>
                     <td>{{ $p->id_penjualan }}</td>
-                    <td>{{ $p->tanggal_penjualan }}</td>
+                    <td>{{ $p->created_at }}</td>
+                    <td>{{ $p->cara_bayar }}</td>
+                    <td>{{ $p->jenis_transaksi }}</td>
                     <td>{{ $p->pelanggan->nama_pelanggan ?? 'Umum' }}</td>
                     <td align="right">
                         Rp {{ number_format($p->total_faktur, 0, ',', '.') }}

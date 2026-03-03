@@ -51,13 +51,13 @@
                 @forelse ($penjualans as $p)
                     <tr>
                         <td class="p-2 border">{{ $p->id_penjualan }}</td>
-                        <td class="p-2 border">{{ $p->tanggal_penjualan }}</td>
+                        <td class="p-2 border">{{ $p->created_at }}</td>
                         <td class="p-2 border">{{ $p->pelanggan->nama_pelanggan ?? 'Umum' }}</td>
+                        <td class="p-2 border">{{ strtoupper($p->jenis_transaksi) }}</td>
+                        <td class="p-2 border">{{ strtoupper($p->cara_bayar) }}</td>
                         <td class="p-2 border text-right">
                             Rp {{ number_format($p->total_faktur, 0, ',', '.') }}
                         </td>
-                        <td class="p-2 border">{{ strtoupper($p->jenis_transaksi) }}</td>
-                        <td class="p-2 border">{{ strtoupper($p->cara_bayar) }}</td>
                         <td class="p-2 border">
                             <a href="{{ route('kasir.invoice', $p->id_penjualan) }}" target="_blank"
                                 class="text-blue-600 underline">

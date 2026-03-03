@@ -4,9 +4,9 @@
     <div class="py-12">
 
 
-        <div class="max-w-2xl bg-slate-900 border border-slate-700 rounded-2xl shadow p-6 mx-auto">
+        <div class="max-w-2xl dark:bg-slate-900 dark:border border-slate-700 rounded-2xl shadow p-6 mx-auto">
 
-            <h2 class="text-lg font-semibold text-white mb-6">
+            <h2 class="text-lg font-semibold dark:text-white mb-6">
                 Tambah Supplier
             </h2>
 
@@ -19,8 +19,8 @@
                         Nama Supplier
                     </label>
                     <input type="text" name="nama"
-                        class="w-full rounded-lg bg-slate-800 border border-slate-700
-                       text-white px-4 py-2
+                        class="w-full rounded-lg dark:bg-slate-800 border border-slate-700
+                       dark:text-white px-4 py-2
                        focus:outline-none focus:ring-2 focus:ring-blue-500
                        focus:border-blue-500 transition"
                         placeholder="Masukkan nama supplier" value="{{ old('nama') }}" required>
@@ -33,8 +33,8 @@
                         Alamat
                     </label>
                     <textarea name="alamat" id="supplier" rows="3"
-                        class="w-full rounded-lg bg-slate-800 border border-slate-700
-                       text-white px-4 py-2
+                        class="w-full rounded-lg dark:bg-slate-800 border border-slate-700
+                       dark:text-white px-4 py-2
                        focus:outline-none focus:ring-2 focus:ring-blue-500
                        focus:border-blue-500 transition"
                         placeholder="Masukkan alamat supplier" required>{{ old('alamat') }}</textarea>
@@ -47,8 +47,8 @@
                         No. Telepon
                     </label>
                     <input type="text" name="no_telepon" id="supplier"
-                        class="w-full rounded-lg bg-slate-800 border border-slate-700
-                        text-white px-4 py-2
+                        class="w-full rounded-lg dark:bg-slate-800 border border-slate-700
+                        dark:text-white px-4 py-2
                         focus:outline-none focus:ring-2 focus:ring-blue-500
                         focus:border-blue-500 transition"
                         placeholder="Masukkan no. telepon supplier" value="{{ old('no_telepon') }}" required>

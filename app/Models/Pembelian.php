@@ -2,17 +2,20 @@
 
 namespace App\Models;
 
+use App\Traits\TenantScope;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use App\Traits\TenantScope;
 
 class Pembelian extends Model
 {
     use SoftDeletes, TenantScope;
 
     protected $table = 'tb_pembelian';
+
     protected $primaryKey = 'id_pembelian';
+
     public $incrementing = true;
+
     protected $keyType = 'int';
 
     protected $fillable = [
@@ -22,7 +25,10 @@ class Pembelian extends Model
         'nomor_faktur',
         'tanggal_pembelian',
         'total_pembelian',
-        'keterangan',
+        'status',
+        'jenis_transaksi',
+        'cara_bayar',
+        'note',
         'created_by',
         'deleted_by',
         'is_delete',
@@ -47,11 +53,11 @@ class Pembelian extends Model
 
     public function user()
     {
-        return $this->belongsTo(User::class, 'id_user', 'id_user');
+        return $this->belongsTo(User::class, 'id_user', 'id');
     }
 
-    public function detailPembelians()
+    public function details()
     {
-        return $this->hasMany(DetailPembelian::class, 'id_pembelian', 'id_pembelian');
+        return $this->hasMany(DetailPembelian::class, 'id_pembelian');
     }
 }

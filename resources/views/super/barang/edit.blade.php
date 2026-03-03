@@ -4,9 +4,9 @@
     <div class="py-12">
 
 
-        <div class="max-w-2xl bg-slate-900 border border-slate-700 rounded-2xl shadow p-6 mx-auto">
+        <div class="max-w-2xl dark:bg-slate-900 dark:border border-slate-700 rounded-2xl shadow p-6 mx-auto">
 
-            <h2 class="text-lg font-semibold text-white mb-6">
+            <h2 class="text-lg font-semibold dark:text-white mb-6">
                 Edit Barang
             </h2>
 
@@ -15,12 +15,12 @@
                 @method('PUT')
                 <!-- Nama -->
                 <div>
-                    <label for="kategori" class="block text-sm font-medium text-slate-300 mb-1">
+                    <label for="kategori" class="block text-sm font-medium dark:text-slate-300 mb-1">
                         Kategori
                     </label>
                     <select name="id_kategori" id="kategori"
-                        class="w-full rounded-lg bg-slate-800 border border-slate-700
-                       text-white px-4 py-2
+                        class="w-full rounded-lg dark:bg-slate-800 border border-slate-700
+                       dark:text-white px-4 py-2
                        focus:outline-none focus:ring-2 focus:ring-blue-500
                        focus:border-blue-500 transition">
                         <option value="">Pilih Kategori</option>
@@ -36,12 +36,12 @@
                     @enderror
                 </div>
                 <div>
-                    <label for="supplier" class="block text-sm font-medium text-slate-300 mb-1">
+                    <label for="supplier" class="block text-sm font-medium dark:text-slate-300 mb-1">
                         Supplier
                     </label>
                     <select name="id_supplier" id="supplier"
-                        class="w-full rounded-lg bg-slate-800 border border-slate-700
-                       text-white px-4 py-2
+                        class="w-full rounded-lg dark:bg-slate-800 border border-slate-700
+                       dark:text-white px-4 py-2
                        focus:outline-none focus:ring-2 focus:ring-blue-500
                        focus:border-blue-500 transition">
                         <option value="">Pilih Supplier</option>
@@ -57,12 +57,12 @@
                     @enderror
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-slate-300 mb-1">
+                    <label class="block text-sm font-medium dark:text-slate-300 mb-1">
                         Nama Barang
                     </label>
                     <input type="text" name="nama_barang"
-                        class="w-full rounded-lg bg-slate-800 border border-slate-700
-                       text-white px-4 py-2
+                        class="w-full rounded-lg dark:bg-slate-800 border border-slate-700
+                       dark:text-white px-4 py-2
                        focus:outline-none focus:ring-2 focus:ring-blue-500
                        focus:border-blue-500 transition"
                         placeholder="Masukkan nama barang" value="{{ old('nama_barang', $barang->nama_barang) }}">
@@ -73,8 +73,8 @@
                 <div>
                     <label for="barcode" class="block text-sm font-medium dark:text-slite-300 mb-1">Kode Barang</label>
                     <input type="text" name="barcode" id="barcode"
-                        class="w-full rounded-lg bg-slate-800 border border-slate-700
-                       text-white px-4 py-2
+                        class="w-full rounded-lg dark:bg-slate-800 border border-slate-700
+                       dark:text-white px-4 py-2
                        focus:outline-none focus:ring-2 focus:ring-blue-500
                        focus:border-blue-500 transition"
                         placeholder="Masukkan kode barang" value="{{ old('barcode', $barang->barcode) }}">
@@ -83,10 +83,10 @@
                     @enderror
                 </div>
                 <div>
-                    <label for="harga_beli" class="block text-sm font-medium text-slate-300 mb-1">Harga Beli</label>
+                    <label for="harga_beli" class="block text-sm font-medium dark:text-slate-300 mb-1">Harga Beli</label>
                     <input type="text" name="harga_beli" id="harga_beli"
-                        class="w-full rounded-lg bg-slate-800 border border-slate-700
-                       text-white px-4 py-2
+                        class="w-full rounded-lg dark:bg-slate-800 border border-slate-700
+                       dark:text-white px-4 py-2
                        focus:outline-none focus:ring-2 focus:ring-blue-500
                        focus:border-blue-500 transition"
                         placeholder="Masukkan harga beli" value="{{ old('harga_beli', $barang->harga_beli) }}">
@@ -95,10 +95,10 @@
                     @enderror
                 </div>
                 <div>
-                    <label for="harga_jual" class="block text-sm font-medium text-slate-300 mb-1">Harga Jual</label>
+                    <label for="harga_jual" class="block text-sm font-medium dark:text-slate-300 mb-1">Harga Jual</label>
                     <input type="text" name="harga_jual" id="harga_jual"
-                        class="w-full rounded-lg bg-slate-800 border border-slate-700
-                       text-white px-4 py-2
+                        class="w-full rounded-lg dark:bg-slate-800 border border-slate-700
+                       dark:text-white px-4 py-2
                        focus:outline-none focus:ring-2 focus:ring-blue-500
                        focus:border-blue-500 transition"
                         placeholder="Masukkan harga jual" value="{{ old('harga_jual', $barang->harga_jual) }}">
@@ -107,10 +107,10 @@
                     @enderror
                 </div>
                 <div>
-                    <label for="satuan" class="block text-sm font-medium text-slate-300 mb-1">Satuan</label>
+                    <label for="satuan" class="block text-sm font-medium dark:text-slate-300 mb-1">Satuan</label>
                     <input type="text" name="satuan" id="satuan"
-                        class="w-full rounded-lg bg-slate-800 border border-slate-700
-                       text-white px-4 py-2
+                        class="w-full rounded-lg dark:bg-slate-800 border border-slate-700
+                       dark:text-white px-4 py-2
                        focus:outline-none focus:ring-2 focus:ring-blue-500
                        focus:border-blue-500 transition"
                         placeholder="Masukkan satuan" value="{{ old('satuan', $barang->satuan) }}">
@@ -119,10 +119,10 @@
                     @enderror
                 </div>
                 <div>
-                    <label for="stok" class="block text-sm font-medium text-slate-300 mb-1">Stok</label>
+                    <label for="stok" class="block text-sm font-medium dark:text-slate-300 mb-1">Stok</label>
                     <input type="number" name="stok" id="stok"
-                        class="w-full rounded-lg bg-slate-800 border border-slate-700
-                       text-white px-4 py-2
+                        class="w-full rounded-lg dark:bg-slate-800 border border-slate-700
+                       dark:text-white px-4 py-2
                        focus:outline-none focus:ring-2 focus:ring-blue-500
                        focus:border-blue-500 transition"
                         placeholder="Masukkan stok" value="{{ old('stok', $barang->stok) }}">

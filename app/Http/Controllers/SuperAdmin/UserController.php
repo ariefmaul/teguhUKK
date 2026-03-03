@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\SuperAdmin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -51,7 +52,13 @@ class UserController extends Controller
      */
     public function create()
     {
-        $roles = \App\Models\Role::all();
+        if (auth()->user()->id_role !== 1) {
+            $roles = Role::whereIn('nama_role', ['admin_sekolah', 'kasir'])->get();
+
+        } else {
+            $roles = Role::all();
+
+        }
         $sekolahs = \App\Models\Sekolah::all();
 
         return view('super.user.create', compact('roles', 'sekolahs'));
@@ -117,7 +124,14 @@ class UserController extends Controller
     public function edit(string $id)
     {
         $user = User::findOrFail($id);
-        $roles = \App\Models\Role::all();
+
+        if (auth()->user()->id_role !== 1) {
+            $roles = Role::whereIn('nama_role', ['admin_sekolah', 'kasir'])->get();
+
+        } else {
+            $roles = Role::all();
+
+        }
         $sekolahs = \App\Models\Sekolah::all();
 
         return view('super.user.edit', compact('user', 'roles', 'sekolahs'));

@@ -196,7 +196,30 @@
 
                 <span>Dashboard</span>
             </a>
+            <a href="{{ route('transaksi.index') }}"
+                class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
+                {{ request()->routeIs('transaksi.index')
+                    ? 'dark:bg-slate-800 dark:text-white bg-blue-600 text-sky-50'
+                    : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-blue-400 hover:text-sky-50' }}">
 
+                @if (request()->routeIs('transaksi.index'))
+                    <span class="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r"></span>
+                @endif
+
+                <span>Transaksi</span>
+            </a>
+            <a href="{{ route('pembelian.index') }}"
+                class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
+                {{ request()->routeIs('pembelian.*')
+                    ? 'dark:bg-slate-800 dark:text-white bg-blue-600 text-sky-50'
+                    : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-blue-400 hover:text-sky-50' }}">
+
+                @if (request()->routeIs('pembelian.*'))
+                    <span class="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r"></span>
+                @endif
+
+                <span>Pembelian</span>
+            </a>
             <a href="{{ route('users.index') }}"
                 class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
                {{ request()->routeIs('users.*')
@@ -258,6 +281,7 @@
 
                 <span>Management Kategori</span>
             </a>
+
         @endif
 
         @if ($role === 'kasir')

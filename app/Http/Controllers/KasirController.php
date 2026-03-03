@@ -42,7 +42,7 @@ class KasirController extends Controller
 
         // FILTER TANGGAL
         if ($request->from && $request->to) {
-            $query->whereBetween('tanggal_penjualan', [
+            $query->whereBetween('created_at', [
                 $request->from.' 00:00:00',
                 $request->to.' 23:59:59',
             ]);
@@ -58,7 +58,7 @@ class KasirController extends Controller
             });
         }
 
-        $penjualans = $query->orderBy('tanggal_penjualan', 'desc')->paginate(10);
+        $penjualans = $query->orderBy('created_at', 'desc')->paginate(10);
         $totalPendapatan = $query->sum('total_faktur');
 
         return view('kasir.report', compact('penjualans', 'totalPendapatan'));
@@ -70,7 +70,7 @@ class KasirController extends Controller
 
         // FILTER SAMA PERSIS DENGAN INDEX
         if ($request->from && $request->to) {
-            $query->whereBetween('tanggal_penjualan', [
+            $query->whereBetween('created_at', [
                 $request->from.' 00:00:00',
                 $request->to.' 23:59:59',
             ]);
@@ -85,7 +85,7 @@ class KasirController extends Controller
             });
         }
 
-        $penjualans = $query->orderBy('tanggal_penjualan', 'desc')->get();
+        $penjualans = $query->orderBy('created_at', 'desc')->get();
         $totalPendapatan = $penjualans->sum('total_faktur');
 
         $pdf = Pdf::loadView('kasir.laporan', [
