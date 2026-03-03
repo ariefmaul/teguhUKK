@@ -61,11 +61,11 @@ class DashboardController extends Controller
             ->count();
 
         $pembelianHariIni = Pembelian::where('id_sekolah', $idSekolah)
-            ->whereDate('created_at', $today)
+            ->whereDate('tanggal_pembelian', $today)
             ->sum('total_pembelian');
 
         $penjualanHariIni = Penjualan::where('id_sekolah', $idSekolah)
-            ->whereDate('created_at', $today)
+            ->whereDate('tanggal_penjualan', $today)
             ->sum('total_faktur');
 
         // =====================
@@ -82,38 +82,49 @@ class DashboardController extends Controller
             ->get();
 
         // =====================
-        // GRAFIK PENJUALAN 7 HARI
+        // RANGE 7 HARI FIX
         // =====================
-        $grafik = Penjualan::select(
-            DB::raw('DATE(created_at) as tanggal'),
-            DB::raw('SUM(total_faktur) as total')
-        )
-            ->where('id_sekolah', $idSekolah)
-            ->where('created_at', '>=', now()->subDays(6))
-            ->groupBy('tanggal')
-            ->orderBy('tanggal')
-            ->get();
-        $grafikTransaksi = DB::table('tb_penjualan')
-            ->select(
-                DB::raw('DATE(created_at) as tanggal'),
-                DB::raw('SUM(total_faktur) as penjualan')
-            )
-            ->where('id_sekolah', $idSekolah)
-            ->where('created_at', '>=', now()->subDays(6))
-            ->groupBy('tanggal')
-            ->orderBy('tanggal')
-            ->get();
+        $startDate = Carbon::now()->subDays(6)->startOfDay();
+        $endDate = Carbon::now()->endOfDay();
 
-        $grafikPembelian = DB::table('tb_pembelian')
-            ->select(
-                DB::raw('DATE(created_at) as tanggal'),
-                DB::raw('SUM(total_pembelian) as pembelian')
-            )
+        // =====================
+        // AMBIL DATA PENJUALAN
+        // =====================
+        $penjualanRaw = DB::table('tb_penjualan')
+            ->selectRaw('DATE(tanggal_penjualan) as tanggal, SUM(total_faktur) as total')
             ->where('id_sekolah', $idSekolah)
-            ->where('created_at', '>=', now()->subDays(6))
-            ->groupBy('tanggal')
-            ->orderBy('tanggal')
-            ->get();
+            ->whereBetween('tanggal_penjualan', [$startDate, $endDate])
+            ->groupByRaw('DATE(tanggal_penjualan)')
+            ->get()
+            ->keyBy('tanggal');
+
+        // =====================
+        // AMBIL DATA PEMBELIAN
+        // =====================
+        $pembelianRaw = DB::table('tb_pembelian')
+            ->selectRaw('DATE(tanggal_pembelian) as tanggal, SUM(total_pembelian) as total')
+            ->where('id_sekolah', $idSekolah)
+            ->whereBetween('tanggal_pembelian', [$startDate, $endDate])
+            ->groupByRaw('DATE(tanggal_pembelian)')
+            ->get()
+            ->keyBy('tanggal');
+
+        // =====================
+        // GENERATE 7 HARI (PASTI MUNCUL SEMUA)
+        // =====================
+        $labels = [];
+        $dataPenjualan = [];
+        $dataPembelian = [];
+
+        for ($i = 0; $i < 7; $i++) {
+
+            $tanggal = Carbon::now()->subDays(6 - $i)->format('Y-m-d');
+
+            $labels[] = $tanggal;
+
+            $dataPenjualan[] = $penjualanRaw[$tanggal]->total ?? 0;
+            $dataPembelian[] = $pembelianRaw[$tanggal]->total ?? 0;
+        }
 
         return view('admin.dashboard', compact(
             'totalBarang',
@@ -122,9 +133,9 @@ class DashboardController extends Controller
             'penjualanHariIni',
             'pembelianTerbaru',
             'penjualanTerbaru',
-            'grafik',
-            'grafikTransaksi',
-            'grafikPembelian'
+            'labels',
+            'dataPenjualan',
+            'dataPembelian'
         ));
     }
 }

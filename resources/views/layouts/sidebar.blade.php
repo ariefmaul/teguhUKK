@@ -286,7 +286,7 @@
 
         @if ($role === 'kasir')
             <p class="px-3 text-xs text-slate-500 uppercase tracking-wider mb-2 mt-6">
-                Penjualan
+                Penjualan {{ auth()->user()->sekolah->nama_sekolah }}
             </p>
 
             <a href="{{ route('kasir.index') }}"

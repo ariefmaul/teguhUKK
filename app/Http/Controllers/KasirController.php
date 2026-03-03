@@ -15,7 +15,7 @@ class KasirController extends Controller
     {
         $id_sekolah = auth()->user()->id_sekolah;
         $barangs = Barang::where('id_sekolah', $id_sekolah)
-            ->where('is_delete', 1)
+            ->where('is_delete', 0)
             ->get();
         $pelanggans = Pelanggan::whereHas('kelompokPelanggan', function ($query) use ($id_sekolah) {
             $query->where('id_sekolah', $id_sekolah)

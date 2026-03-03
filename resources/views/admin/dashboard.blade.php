@@ -80,10 +80,9 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <script>
-        const labels = {!! json_encode($grafikTransaksi->pluck('tanggal')) !!};
-
-        const dataPenjualan = {!! json_encode($grafikTransaksi->pluck('penjualan')) !!};
-        const dataPembelian = {!! json_encode($grafikPembelian->pluck('pembelian')) !!};
+        const labels = {!! json_encode($labels) !!};
+        const dataPenjualan = {!! json_encode($dataPenjualan) !!};
+        const dataPembelian = {!! json_encode($dataPembelian) !!};
 
         new Chart(document.getElementById('transaksiChart'), {
             type: 'line',
@@ -104,26 +103,7 @@
                 ]
             },
             options: {
-                responsive: true,
-                plugins: {
-                    legend: {
-                        labels: {
-                            color: '#9ca3af'
-                        }
-                    }
-                },
-                scales: {
-                    y: {
-                        ticks: {
-                            color: '#9ca3af'
-                        }
-                    },
-                    x: {
-                        ticks: {
-                            color: '#9ca3af'
-                        }
-                    }
-                }
+                responsive: true
             }
         });
     </script>
