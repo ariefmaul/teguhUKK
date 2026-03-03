@@ -265,26 +265,26 @@
                 Penjualan
             </p>
 
-            <a href="{{ route('dashboard.kasir') }}"
+            <a href="{{ route('kasir.index') }}"
                 class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
-               {{ request()->routeIs('dashboard.kasir')
+               {{ request()->routeIs('kasir.index')
                    ? 'dark:bg-slate-800 dark:text-white bg-blue-600 text-sky-50'
                    : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-blue-400 hover:text-sky-50' }}">
 
-                @if (request()->routeIs('dashboard.kasir'))
+                @if (request()->routeIs('kasir.*'))
                     <span class="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r"></span>
                 @endif
 
-                <span>Dashboard</span>
+                <span>Kasir</span>
             </a>
 
-            <a href="{{ route('penjualan.index') }}"
+            <a href="{{ route('kasir.report') }}"
                 class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
-               {{ request()->routeIs('penjualan.*')
+               {{ request()->routeIs('kasir.report')
                    ? 'dark:bg-slate-800 dark:text-white bg-blue-600 text-sky-50'
                    : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-blue-400 hover:text-sky-50' }}">
 
-                @if (request()->routeIs('penjualan.*'))
+                @if (request()->routeIs('kasir.report'))
                     <span class="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r"></span>
                 @endif
 

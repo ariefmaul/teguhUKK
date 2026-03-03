@@ -12,8 +12,6 @@ class User extends Authenticatable
 
     protected $table = 'users';
 
-    protected $primaryKey = 'id';
-
     protected $fillable = [
         'id_sekolah',
         'id_role',
@@ -63,7 +61,8 @@ class User extends Authenticatable
 
     public function penjualans()
     {
-        return $this->hasMany(Penjualan::class, 'id_user', 'id_user');
+        // foreign key on penjualan is id_user, local key on users table is id
+        return $this->hasMany(Penjualan::class, 'id_user', 'id');
     }
 
     public function deletedBy()

@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('tb_penjualan', function (Blueprint $table) {
             $table->id('id_penjualan');
             $table->foreignId('id_sekolah')->constrained('tb_sekolah', 'id_sekolah')->onUpdate('cascade')->onDelete('restrict')->nullable();
-            $table->foreignId('id_user')->constrained('tb_user', 'id_user')->onUpdate('cascade')->onDelete('restrict')->nullable();
+            $table->foreignId('id_user')->constrained('users', 'id')->onUpdate('cascade')->onDelete('restrict');
             $table->foreignId('id_pelanggan')->nullable()->constrained('tb_pelanggan', 'id_pelanggan')->onUpdate('cascade')->onDelete('restrict')->nullable();
 
             $table->decimal('total_faktur', 14, 2)->default(0)->nullable();
@@ -19,8 +19,8 @@ return new class extends Migration
             $table->decimal('kembalian', 14, 2)->default(0);
             $table->enum('status_pembayaran', ['draft', 'selesai']);
             $table->enum('jenis_transaksi', ['tunai', 'transfer', 'kartu_kredit', 'cek']);
-           $table->string('cara_bayar')->nullable();
-           $table->string('note')->nullable();
+            $table->string('cara_bayar')->nullable();
+            $table->string('note')->nullable();
             $table->date('tanggal_penjualan');
 
             $table->unsignedBigInteger('created_by')->nullable();
@@ -30,7 +30,7 @@ return new class extends Migration
             $table->timestamps();
 
             $table->index('id_sekolah');
-           
+
         });
     }
 

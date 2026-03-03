@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\KasirController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SuperAdmin\BarangController;
 use Illuminate\Support\Facades\Route;
@@ -52,9 +53,14 @@ Route::middleware(['auth', 'role:admin_sekolah,super_admin'])->group(function ()
 });
 
 Route::middleware(['auth', 'role:kasir'])->group(function () {
-    Route::get('/dashboard-kasir', function () {
-        return view('dashboard.kasir');
-    })->name('dashboard.kasir');
+    // only index and store are used by the cashier UI; exclude show/create/edit/other
+    Route::resource('/kasir', KasirController::class)->only(['index', 'store']);
+
+    // custom endpoints for printing and reports
+    Route::get('/kasir/invoice/{id}', [KasirController::class, 'invoice'])->name('kasir.invoice');
+    Route::get('/kasir/report', [KasirController::class, 'report'])->name('kasir.report');
+
+    Route::get('/kasir/laporan/download', [KasirController::class, 'download'])->name('kasir.laporan.download');
 });
 
 Route::middleware('auth')->group(function () {

@@ -39,10 +39,10 @@ class AuthenticatedSessionController extends Controller
         $user = auth()->user();
         $role = $user->role->nama_role;
 
-        return match($role) {
+        return match ($role) {
             'super_admin' => route('dashboard.super', absolute: false),
             'admin_sekolah' => route('dashboard.admin', absolute: false),
-            'kasir' => route('dashboard.kasir', absolute: false),
+            'kasir' => route('kasir.index', absolute: false),
             default => route('dashboard', absolute: false),
         };
     }

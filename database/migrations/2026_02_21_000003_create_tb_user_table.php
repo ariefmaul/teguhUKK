@@ -13,9 +13,9 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('id_sekolah')->nullable()->constrained('tb_sekolah', 'id_sekolah')->onUpdate('cascade')->onDelete('restrict')->nullable();
-            $table->foreignId('id_role')->nullable()->constrained('roles', 'id_role')->onUpdate('cascade')->onDelete('restrict');
-            $table->string('name')->nullable();
+            $table->foreignId('id_sekolah')->nullable()->constrained('tb_sekolah', 'id_sekolah')->onUpdate('cascade')->onDelete('restrict');
+            $table->foreignId('id_role')->constrained('roles', 'id_role')->onUpdate('cascade')->onDelete('restrict');
+            $table->string('name');
             $table->string('email')->unique();
             $table->string('username')->nullable();
             $table->string('nama_lengkap')->nullable();
