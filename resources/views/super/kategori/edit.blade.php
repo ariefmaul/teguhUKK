@@ -18,7 +18,13 @@
                         @foreach ($kelompokKategori as $item)
                             <option value="{{ $item->id_kelompok_kategori }}"
                                 {{ old('id_kelompok_kategori', $kategori->id_kelompok_kategori) == $item->id_kelompok_kategori ? 'selected' : '' }}>
-                                {{ $item->nama }} ({{ $item->sekolah ? $item->sekolah->nama_sekolah : 'Semua Sekolah' }})
+                                @if (auth()->user()->role->id_role == 1)
+                                    <th class="px-6 py-3">Sekolah</th>
+                                    {{ $item->nama }}
+                                    ({{ $item->sekolah ? $item->sekolah->nama_sekolah : 'Semua Sekolah' }})
+                                @else
+                                    {{ $item->nama }}
+                                @endif
                             </option>
                         @endforeach
                     </select>

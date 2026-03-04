@@ -14,11 +14,13 @@
 
             <div class="grid grid-cols-4 gap-4" id="product-list">
                 @foreach ($barangs as $barang)
-                    <div class="p-4 border rounded-xl hover:shadow cursor-pointer product-card"
+                    <div class="p-4 border rounded-xl hover:shadow cursor-pointer product-card "
                         data-id="{{ $barang->id_barang }}" data-nama="{{ strtolower($barang->nama_barang) }}"
-                        data-barcode="{{ $barang->barcode }}" data-harga="{{ $barang->harga_jual }}">
+                        data-barcode="{{ $barang->barcode }}" data-harga="{{ $barang->harga_jual }}"
+                        data-stok="{{ $barang->stok }}>
 
-                        <h4 class="font-semibold">{{ $barang->nama_barang }}</h4>
+                        <h4 class="font-semibold">
+                        {{ $barang->nama_barang }}</h4>
                         <p class="text-sm text-gray-500">
                             Rp {{ number_format($barang->harga_jual) }}
                         </p>
@@ -129,7 +131,6 @@
             const $search = $('#search-product');
             const $cards = $('.product-card');
 
-            // 🔍 FILTER PRODUK
             $search.on('keyup', function(e) {
                 const keyword = $(this).val().toLowerCase().trim();
                 let visibleCards = [];
@@ -146,21 +147,14 @@
                     }
                 });
 
-                // ⏎ ENTER → langsung masuk keranjang jika hanya 1 hasil
+
                 if (e.key === 'Enter' && visibleCards.length === 1) {
                     $(visibleCards[0]).trigger('click');
                     $search.val('').focus();
                 }
             });
 
-            // 🛒 KLIK PRODUK → TAMBAH KE KERANJANG
-            $('.product-card').on('click', function() {
-                const id = $(this).data('id');
-                const nama = $(this).data('nama');
-                const harga = $(this).data('harga');
 
-                tambahKeKeranjang(id, nama, harga);
-            });
 
         });
     </script>
@@ -185,8 +179,16 @@
         let cart = [];
         let total = 0;
 
-        /* ================= PRODUK ================= */
+
         $('.product-card').click(function() {
+
+            let stok = parseInt($(this).data('stok')) || 0;
+
+            if (stok < 1) {
+                alert('Stok barang ini sedang kosong!');
+                return;
+            }
+
             const beep = document.getElementById('beep-sound');
             beep.currentTime = 0;
             beep.play();
@@ -196,15 +198,25 @@
             let harga = parseFloat($(this).data('harga'));
 
             let item = cart.find(i => i.id == id);
-            item ? item.qty++ : cart.push({
-                id,
-                nama,
-                harga,
-                qty: 1
-            });
+
+            if (item) {
+                if (item.qty >= stok) {
+                    alert('Jumlah melebihi stok!');
+                    return;
+                }
+                item.qty++;
+            } else {
+                cart.push({
+                    id,
+                    nama,
+                    harga,
+                    qty: 1
+                });
+            }
 
             renderCart();
         });
+
 
         /* ================= CART ================= */
         function renderCart() {

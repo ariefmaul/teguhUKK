@@ -102,8 +102,10 @@
                 <tr>
                     <th class="px-6 py-3">No</th>
                     <th class="px-6 py-3">Nama Kelompok Kategori</th>
+                    @if (auth()->user()->role->id_role == 1)
+                        <th class="px-6 py-3">Sekolah</th>
+                    @endif
 
-                    <th class="px-6 py-3">Sekolah</th>
                     <th class="px-6 py-3 text-center">Aksi</th>
                 </tr>
             </thead>
@@ -151,10 +153,11 @@
                             <td class="px-6 py-4">
                                 {{ $item->nama }}
                             </td>
-
-                            <td class="px-6 py-4">
-                                {{ $item->sekolah ? $item->sekolah->nama_sekolah : 'N/A' }}
-                            </td>
+                            @if (auth()->user()->role->id_role == 1)
+                                <td class="px-6 py-4">
+                                    {{ $item->sekolah ? $item->sekolah->nama_sekolah : 'N/A' }}
+                                </td>
+                            @endif
 
                             <td class="px-6 py-4 text-center">
                                 <a href="{{ route('kelompokKategori.edit', $item->id_kelompok_kategori) }}"

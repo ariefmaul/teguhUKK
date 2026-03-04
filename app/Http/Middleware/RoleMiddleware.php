@@ -15,13 +15,6 @@ class RoleMiddleware
         }
 
         $userRole = auth()->user()->role->nama_role;
-        if ($userRole == 'super_admin') {
-            return redirect()->route('dashboard.super');
-        } elseif ($userRole == 'admin') {
-            return redirect()->route('dashboard.admin');
-        } elseif ($userRole == 'kasir') {
-            return redirect()->route('kasir.index');
-        }
 
         if (! in_array($userRole, $roles)) {
             abort(403, 'Unauthorized access');

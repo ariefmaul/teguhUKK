@@ -50,72 +50,105 @@
                         </tr>
                     </thead>
                     <tbody class="divide-y">
-                        @forelse ($pembelian as $row)
-                            <tr class="hover:bg-gray-50 transition">
-                                <td class="px-4 py-3 text-center font-medium">
-                                    {{ $loop->iteration }}
-                                </td>
-
-                                <td class="px-4 py-3 font-semibold text-indigo-600">
-                                    {{ $row->nomor_faktur }}
-                                </td>
-
-                                <td class="px-4 py-3 text-center">
-                                    {{ \Carbon\Carbon::parse($row->tanggal_pembelian)->format('d M Y') }}
-                                </td>
-
-                                <td class="px-4 py-3">
-                                    {{ $row->supplier->nama ?? '-' }}
-                                </td>
-
-                                <td class="px-4 py-3 text-center">
-                                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-700">
-                                        {{ strtoupper($row->jenis_transaksi) }}
-                                    </span>
-                                </td>
-
-                                <td class="px-4 py-3 text-center">
-                                    @if (($row->status ?? $row->status_pembelian) === 'selesai')
-                                        <span
-                                            class="px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">
-                                            SELESAI
-                                        </span>
-                                    @else
-                                        <span
-                                            class="px-3 py-1 rounded-full text-xs font-semibold bg-yellow-100 text-yellow-700">
-                                            DRAFT
-                                        </span>
-                                    @endif
-                                </td>
-
-                                <td class="px-4 py-3 text-right font-semibold">
-                                    Rp {{ number_format($row->total_pembelian ?? $row->total_bayar, 0, ',', '.') }}
-                                </td>
-
-                                <td class="px-4 py-3 text-center space-x-2">
-                                    <a href="{{ route('pembelian.show', $row->id_pembelian) }}"
-                                        class="inline-flex items-center justify-center w-8 h-8 rounded-lg border text-indigo-600 hover:bg-indigo-50">
-                                        👁️
-                                    </a>
-
-                                    <form action="{{ route('pembelian.destroy', $row->id_pembelian) }}" method="POST"
-                                        class="inline" onsubmit="return confirm('Yakin ingin menghapus pembelian ini?')">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button
-                                            class="inline-flex items-center justify-center w-8 h-8 rounded-lg border text-red-600 hover:bg-red-50">
-                                            🗑️
-                                        </button>
-                                    </form>
-                                </td>
-                            </tr>
-                        @empty
+                        @if ($pembelian->count() == 0)
                             <tr>
-                                <td colspan="8" class="px-4 py-10 text-center text-gray-500">
-                                    📭 Belum ada data pembelian
+                                <td colspan="17" class="px-6 py-10 text-center">
+                                    <div class="flex flex-col items-center justify-center space-y-3">
+
+                                        <!-- Icon -->
+                                        <div
+                                            class="w-16 h-16 flex items-center justify-center rounded-full bg-slate-100 dark:bg-slate-700">
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                class="w-8 h-8 text-slate-400 dark:text-slate-300" fill="none"
+                                                viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M9 12h6m-6 4h6M7 4h10a2 2 0 012 2v12a2 2 0 01-2 2H7a2 2 0 01-2-2V6a2 2 0 012-2z" />
+                                            </svg>
+                                        </div>
+
+                                        <!-- Title -->
+                                        <h3 class="text-base font-semibold text-slate-700 dark:text-slate-200">
+                                            Tidak Ada Data
+                                        </h3>
+
+                                        <!-- Description -->
+                                        <p class="text-sm text-slate-500 dark:text-slate-400">
+                                            Belum ada data yang tersedia pada halaman ini.
+                                        </p>
+
+                                    </div>
                                 </td>
                             </tr>
-                        @endforelse
+                        @else
+                            @forelse ($pembelian as $row)
+                                <tr class="hover:bg-gray-50 transition">
+                                    <td class="px-4 py-3 text-center font-medium">
+                                        {{ $loop->iteration }}
+                                    </td>
+
+                                    <td class="px-4 py-3 font-semibold text-indigo-600">
+                                        {{ $row->nomor_faktur }}
+                                    </td>
+
+                                    <td class="px-4 py-3 text-center">
+                                        {{ \Carbon\Carbon::parse($row->tanggal_pembelian)->format('d M Y') }}
+                                    </td>
+
+                                    <td class="px-4 py-3">
+                                        {{ $row->supplier->nama ?? '-' }}
+                                    </td>
+
+                                    <td class="px-4 py-3 text-center">
+                                        <span
+                                            class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-700">
+                                            {{ strtoupper($row->jenis_transaksi) }}
+                                        </span>
+                                    </td>
+
+                                    <td class="px-4 py-3 text-center">
+                                        @if (($row->status ?? $row->status_pembelian) === 'selesai')
+                                            <span
+                                                class="px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">
+                                                SELESAI
+                                            </span>
+                                        @else
+                                            <span
+                                                class="px-3 py-1 rounded-full text-xs font-semibold bg-yellow-100 text-yellow-700">
+                                                DRAFT
+                                            </span>
+                                        @endif
+                                    </td>
+
+                                    <td class="px-4 py-3 text-right font-semibold">
+                                        Rp {{ number_format($row->total_pembelian ?? $row->total_bayar, 0, ',', '.') }}
+                                    </td>
+
+                                    <td class="px-4 py-3 text-center space-x-2">
+                                        <a href="{{ route('pembelian.show', $row->id_pembelian) }}"
+                                            class="inline-flex items-center justify-center w-8 h-8 rounded-lg border text-indigo-600 hover:bg-indigo-50">
+                                            👁️
+                                        </a>
+
+                                        <form action="{{ route('pembelian.destroy', $row->id_pembelian) }}" method="POST"
+                                            class="inline"
+                                            onsubmit="return confirm('Yakin ingin menghapus pembelian ini?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button
+                                                class="inline-flex items-center justify-center w-8 h-8 rounded-lg border text-red-600 hover:bg-red-50">
+                                                🗑️
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="8" class="px-4 py-10 text-center text-gray-500">
+                                        📭 Belum ada data pembelian
+                                    </td>
+                                </tr>
+                            @endforelse
+                        @endif
                     </tbody>
                 </table>
             </div>

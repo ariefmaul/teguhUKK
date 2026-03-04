@@ -13,24 +13,8 @@ class kelompokKategoriController extends Controller
      */
     public function index(Request $request)
     {
-        $search = $request->input('search');
-        $id_sekolah = $request->input('id_sekolah');
-        $paginate = $request->input('paginate');
-        $sekolah = \App\Models\sekolah::all();
-        if (auth()->user()->id_role !== 1) {
-            $id_sekolah = auth()->user()->id_sekolah;
-        }
-
-        $kelompokKategori = \App\Models\KelompokKategori::with('sekolah')
-            ->when($id_sekolah, function ($query) use ($id_sekolah) {
-                return $query->where('id_sekolah', $id_sekolah);
-            })
-            ->when($search, function ($query) use ($search) {
-                return $query->where('nama', 'like', '%'.$search.'%');
-            })
-            ->paginate($paginate ?? 10);
-
-        return view('super.kelompokKategori.index', compact('kelompokKategori', 'sekolah'));
+        // redirect to unified master kategori page, preserving any querystring
+        return redirect()->route('masterKategori.index', $request->query());
     }
 
     /**
@@ -61,7 +45,7 @@ class kelompokKategoriController extends Controller
             'created_by' => auth()->id(),
         ]);
 
-        return redirect()->route('kelompokKategori.index')->with('success', 'Data berhasil ditambahkan');
+        return redirect()->route('masterKategori.index')->with('success', 'Data berhasil ditambahkan');
     }
 
     /**
@@ -101,7 +85,7 @@ class kelompokKategoriController extends Controller
 
         ]);
 
-        return redirect()->route('kelompokKategori.index')->with('success', 'Data berhasil diupdate');
+        return redirect()->route('masterKategori.index')->with('success', 'Data berhasil diupdate');
     }
 
     /**
@@ -113,7 +97,7 @@ class kelompokKategoriController extends Controller
             $kelompok = \App\Models\KelompokKategori::findOrFail($id);
             $kelompok->delete();
 
-            return redirect()->back()->with('success', 'Kelompok kategori berhasil dihapus!');
+            return redirect()->route('masterKategori.index')->with('success', 'Kelompok kategori berhasil dihapus!');
         } catch (\Illuminate\Database\QueryException $e) {
             // SQLSTATE 23000 adalah kode error untuk Integrity Constraint (Foreign Key)
             if ($e->getCode() == '23000') {

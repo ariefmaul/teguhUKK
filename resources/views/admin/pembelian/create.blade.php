@@ -14,6 +14,20 @@
         <form action="{{ route('pembelian.store') }}" method="POST">
             @csrf
 
+            {{-- ERROR GLOBAL --}}
+            @if ($errors->any())
+                <div class="mb-6 rounded-lg bg-red-50 border border-red-200 p-4">
+                    <div class="text-sm font-semibold text-red-700 mb-2">
+                        Terjadi kesalahan:
+                    </div>
+                    <ul class="list-disc list-inside text-sm text-red-600 space-y-1">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
             {{-- HEADER PEMBELIAN --}}
             <div class="bg-white rounded-xl shadow p-6 mb-6">
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -21,39 +35,59 @@
                     <div>
                         <label class="block text-sm font-semibold mb-1">Supplier</label>
                         <select name="id_supplier" required
-                            class="w-full rounded-lg border-gray-300 focus:ring-indigo-500 focus:border-indigo-500">
+                            class="w-full rounded-lg {{ $errors->has('id_supplier') ? 'border-red-500' : 'border-gray-300' }} focus:ring-indigo-500 focus:border-indigo-500">
                             <option value="">-- Pilih Supplier --</option>
                             @foreach ($supplier as $s)
-                                <option value="{{ $s->id_supplier }}">{{ $s->nama }}</option>
+                                <option value="{{ $s->id_supplier }}"
+                                    {{ old('id_supplier') == $s->id_supplier ? 'selected' : '' }}>
+                                    {{ $s->nama }}
+                                </option>
                             @endforeach
                         </select>
+                        @error('id_supplier')
+                            <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
+                        @enderror
                     </div>
 
                     <div>
                         <label class="block text-sm font-semibold mb-1">Tanggal Pembelian</label>
-                        <input type="date" name="tanggal_pembelian" required
-                            class="w-full rounded-lg border-gray-300 focus:ring-indigo-500 focus:border-indigo-500">
+                        <input type="date" name="tanggal_pembelian" required value="{{ old('tanggal_pembelian') }}"
+                            class="w-full rounded-lg {{ $errors->has('tanggal_pembelian') ? 'border-red-500' : 'border-gray-300' }} focus:ring-indigo-500 focus:border-indigo-500">
+                        @error('tanggal_pembelian')
+                            <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
+                        @enderror
                     </div>
 
                     <div>
                         <label class="block text-sm font-semibold mb-1">Jenis Transaksi</label>
                         <select name="jenis_transaksi" required
-                            class="w-full rounded-lg border-gray-300 focus:ring-indigo-500 focus:border-indigo-500">
-                            <option value="tunai">Tunai</option>
-                            <option value="kredit">Kredit</option>
+                            class="w-full rounded-lg {{ $errors->has('jenis_transaksi') ? 'border-red-500' : 'border-gray-300' }} focus:ring-indigo-500 focus:border-indigo-500">
+                            <option value="tunai" {{ old('jenis_transaksi') == 'tunai' ? 'selected' : '' }}>Tunai</option>
+                            <option value="kredit" {{ old('jenis_transaksi') == 'kredit' ? 'selected' : '' }}>Kredit
+                            </option>
                         </select>
+                        @error('jenis_transaksi')
+                            <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
+                        @enderror
                     </div>
 
                     <div>
                         <label class="block text-sm font-semibold mb-1">Cara Bayar</label>
-                        <input type="text" name="cara_bayar" placeholder="Cash / Transfer"
-                            class="w-full rounded-lg border-gray-300 focus:ring-indigo-500 focus:border-indigo-500">
+                        <input type="text" name="cara_bayar" value="{{ old('cara_bayar') }}"
+                            placeholder="Cash / Transfer"
+                            class="w-full rounded-lg {{ $errors->has('cara_bayar') ? 'border-red-500' : 'border-gray-300' }} focus:ring-indigo-500 focus:border-indigo-500">
+                        @error('cara_bayar')
+                            <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
+                        @enderror
                     </div>
 
                     <div class="md:col-span-2">
                         <label class="block text-sm font-semibold mb-1">Catatan</label>
                         <textarea name="note" rows="2"
-                            class="w-full rounded-lg border-gray-300 focus:ring-indigo-500 focus:border-indigo-500"></textarea>
+                            class="w-full rounded-lg {{ $errors->has('note') ? 'border-red-500' : 'border-gray-300' }} focus:ring-indigo-500 focus:border-indigo-500">{{ old('note') }}</textarea>
+                        @error('note')
+                            <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
+                        @enderror
                     </div>
 
                 </div>
@@ -76,43 +110,82 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr class="border-t">
-                                <td class="px-3 py-2">
-                                    <select name="barang[]" required class="w-full rounded-lg border-gray-300">
-                                        <option value="">-- Pilih Barang --</option>
-                                        @foreach ($barang as $b)
-                                            <option value="{{ $b->id_barang }}">{{ $b->nama_barang }}</option>
-                                        @endforeach
-                                    </select>
-                                </td>
+                            @php
+                                $oldNamaBarang = old('nama_barang', []);
+                                $rowCount = count($oldNamaBarang) > 0 ? count($oldNamaBarang) : 1;
+                            @endphp
 
-                                <td class="px-3 py-2">
-                                    <input type="number" name="jumlah[]" value="1" min="1"
-                                        class="w-full rounded-lg border-gray-300 jumlah">
-                                </td>
+                            @for ($i = 0; $i < $rowCount; $i++)
+                                <tr class="border-t barang-row">
+                                    <td class="px-3 py-2">
+                                        <input type="text" name="nama_barang[]" value="{{ old('nama_barang.' . $i) }}"
+                                            class="barang-name w-full rounded-lg border-gray-300" list="barang-list">
 
-                                <td class="px-3 py-2">
-                                    <input type="text" name="satuan[]" value="pcs"
-                                        class="w-full rounded-lg border-gray-300">
-                                </td>
+                                        <input type="hidden" name="id_barang[]" value="{{ old('id_barang.' . $i) }}"
+                                            class="id-barang">
 
-                                <td class="px-3 py-2">
-                                    <input type="number" name="harga_beli[]" value="0"
-                                        class="w-full rounded-lg border-gray-300 harga">
-                                </td>
+                                        <div
+                                            class="new-barang-fields mt-2
+            {{ old('id_barang.' . $i) ? 'hidden' : '' }}">
 
-                                <td class="px-3 py-2">
-                                    <input type="number" readonly
-                                        class="w-full rounded-lg bg-gray-100 border-gray-300 subtotal">
-                                </td>
+                                            <select name="id_kategori_new[]" class="w-full rounded-lg border-gray-300 mb-1">
+                                                <option value="">-- Pilih Kategori --</option>
+                                                @foreach ($kategori as $k)
+                                                    <option value="{{ $k->id_kategori }}"
+                                                        {{ old('id_kategori_new.' . $i) == $k->id_kategori ? 'selected' : '' }}>
+                                                        {{ $k->nama_kategori }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
 
-                                <td class="px-3 py-2 text-center">
-                                    <button type="button"
-                                        class="remove px-2 py-1 bg-red-500 text-white rounded hover:bg-red-600">
-                                        ✕
-                                    </button>
-                                </td>
-                            </tr>
+                                            <input type="text" name="barcode_new[]" placeholder="Barcode"
+                                                value="{{ old('barcode_new.' . $i) }}"
+                                                class="w-full rounded-lg border-gray-300 mb-1">
+
+                                            @error('barcode_new.' . $i)
+                                                <p class="text-xs text-red-500 mb-1">{{ $message }}</p>
+                                            @enderror
+
+                                            <input type="number" step="0.01" name="harga_jual_new[]"
+                                                placeholder="Harga jual" value="{{ old('harga_jual_new.' . $i) }}"
+                                                class="w-full rounded-lg border-gray-300">
+
+                                            @error('harga_jual_new.' . $i)
+                                                <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
+                                            @enderror
+
+                                        </div>
+                                    </td>
+
+                                    <td class="px-3 py-2">
+                                        <input type="number" name="jumlah[]" value="{{ old('jumlah.' . $i, 1) }}"
+                                            min="1" class="w-full rounded-lg border-gray-300 jumlah">
+                                    </td>
+
+                                    <td class="px-3 py-2">
+                                        <input type="text" name="satuan[]" value="{{ old('satuan.' . $i, 'pcs') }}"
+                                            class="w-full rounded-lg border-gray-300">
+                                    </td>
+
+                                    <td class="px-3 py-2">
+                                        <input type="number" name="harga_beli[]" value="{{ old('harga_beli.' . $i, 0) }}"
+                                            class="w-full rounded-lg border-gray-300 harga">
+                                    </td>
+
+                                    <td class="px-3 py-2">
+                                        <input type="number" readonly
+                                            value="{{ old('jumlah.' . $i, 1) * old('harga_beli.' . $i, 0) }}"
+                                            class="w-full rounded-lg bg-gray-100 border-gray-300 subtotal">
+                                    </td>
+
+                                    <td class="px-3 py-2 text-center">
+                                        <button type="button"
+                                            class="remove px-2 py-1 bg-red-500 text-white rounded hover:bg-red-600">
+                                            ✕
+                                        </button>
+                                    </td>
+                                </tr>
+                            @endfor
                         </tbody>
                     </table>
                 </div>
@@ -121,6 +194,12 @@
                     class="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-gray-200 rounded-lg hover:bg-gray-300">
                     ➕ Tambah Barang
                 </button>
+
+                <datalist id="barang-list">
+                    @foreach ($barang as $b)
+                        <option data-id="{{ $b->id_barang }}" value="{{ $b->nama_barang }}"></option>
+                    @endforeach
+                </datalist>
             </div>
 
             {{-- ACTION --}}
@@ -139,15 +218,50 @@
 
 @section('scripts')
     <script>
+        // helper to show/hide new fields based on whether barang already exists
+        function toggleNewFields(row) {
+            const nameInput = row.querySelector('.barang-name');
+            const idInput = row.querySelector('.id-barang');
+            const container = row.querySelector('.new-barang-fields');
+            if (nameInput && container && idInput) {
+                const value = nameInput.value.trim();
+                if (value === '') {
+                    idInput.value = '';
+                    container.classList.add('hidden');
+                    return;
+                }
+                // check against datalist map
+                if (existingMap[value]) {
+                    idInput.value = existingMap[value];
+                    container.classList.add('hidden');
+                } else {
+                    idInput.value = '';
+                    container.classList.remove('hidden');
+                }
+            }
+        }
+
+        // build map of existing barang name -> id
+        const existingMap = {};
+        document.querySelectorAll('#barang-list option').forEach(opt => {
+            existingMap[opt.value] = opt.dataset.id;
+        });
+
         // tambah baris
         document.getElementById('add-row').addEventListener('click', function() {
             let table = document.querySelector('#tabel-barang tbody');
             let row = table.rows[0].cloneNode(true);
 
+            // reset inputs
             row.querySelectorAll('input').forEach(input => input.value = '');
+            row.querySelectorAll('select').forEach(sel => sel.selectedIndex = 0);
             row.querySelector('.jumlah').value = 1;
             row.querySelector('.harga').value = 0;
             row.querySelector('.subtotal').value = 0;
+
+            // hide new-field container by default
+            const container = row.querySelector('.new-barang-fields');
+            if (container) container.classList.add('hidden');
 
             table.appendChild(row);
         });
@@ -159,6 +273,13 @@
                 if (rows.length > 1) {
                     e.target.closest('tr').remove();
                 }
+            }
+        });
+
+        // toggle new fields when user types or changes barang name
+        document.addEventListener('input', function(e) {
+            if (e.target.classList.contains('barang-name')) {
+                toggleNewFields(e.target.closest('tr'));
             }
         });
 

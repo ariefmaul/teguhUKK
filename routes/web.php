@@ -5,6 +5,8 @@ use App\Http\Controllers\DetailPembelianController;
 use App\Http\Controllers\KasirController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SuperAdmin\BarangController;
+use App\Http\Controllers\SuperAdmin\KelompokPelangganController;
+use App\Http\Controllers\SuperAdmin\PelangganController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -14,6 +16,14 @@ Route::get('/', function () {
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
+
+// unified master kategori page accessible by both super_admin and admin_sekolah
+Route::middleware(['auth'])->group(function () {
+    Route::get('/master-kategori', [\App\Http\Controllers\SuperAdmin\MasterKategoriController::class, 'index'])
+        ->name('masterKategori.index');
+    Route::get('/master-pelanggan', [\App\Http\Controllers\SuperAdmin\MasterPelangganController::class, 'index'])
+        ->name('masterPelanggan.index');
+});
 
 Route::middleware(['auth', 'role:super_admin'])->group(function () {
     // arahkan ke dashboard controller untuk super admin
@@ -40,6 +50,22 @@ Route::middleware(['auth', 'role:super_admin'])->group(function () {
     route::get('/trash/pelanggan', [\App\Http\Controllers\trashController::class, 'pelanggan'])->name('trash.pelanggan');
     route::post('/trash/pelanggan/{id}/restore', [\App\Http\Controllers\trashController::class, 'pelanggan_restore'])->name('trash.pelanggan_restore');
     route::delete('/trash/pelanggan/{id}/delete', [\App\Http\Controllers\trashController::class, 'pelanggan_delete'])->name('trash.pelanggan_delete');
+
+    // (moved) laporan pendapatan awalnya di super_admin, sekarang dialihkan ke admin_sekolah
+});
+
+// khusus admin sekolah: akses laporan pendapatan
+Route::middleware(['auth', 'role:admin_sekolah'])->group(function () {
+    Route::get('/laporan/pendapatan', [\App\Http\Controllers\LaporanController::class, 'pendapatan'])
+        ->name('laporan.pendapatan');
+    Route::get('/laporan/pendapatan/pdf', [\App\Http\Controllers\LaporanController::class, 'pendapatanPdf'])
+        ->name('laporan.pendapatan.pdf');
+    // detail per hari
+    Route::get('/laporan/pendapatan/detail', [\App\Http\Controllers\LaporanController::class, 'pendapatanDetail'])
+        ->name('laporan.pendapatan.detail');
+    Route::get('/laporan/pendapatan/detail/pdf', [\App\Http\Controllers\LaporanController::class, 'pendapatanDetailPdf'])
+        ->name('laporan.pendapatan.detail.pdf');
+    route::resource('/kelompok-pelanggan', KelompokPelangganController::class);
 });
 
 Route::middleware(['auth', 'role:admin_sekolah,super_admin'])->group(function () {
@@ -68,6 +94,10 @@ Route::middleware(['auth', 'role:kasir'])->group(function () {
     Route::get('/kasir/report', [KasirController::class, 'report'])->name('kasir.report');
 
     Route::get('/kasir/laporan/download', [KasirController::class, 'download'])->name('kasir.laporan.download');
+});
+
+Route::middleware(['auth', 'role:kasir,admin_sekolah'])->group(function () {
+    route::resource('/pelanggan', PelangganController::class);
 });
 
 Route::middleware('auth')->group(function () {

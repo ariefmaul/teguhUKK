@@ -125,7 +125,10 @@
             <thead class="dark:bg-slate-800 text-xs uppercase tracking-wider dark:text-slate-400 text-black">
                 <tr>
                     <th class="px-6 py-3">No</th>
-                    <th class="px-6 py-3">Sekolah</th>
+                    @if (auth()->user()->id_role == 1)
+                        <th class="px-6 py-3">Sekolah</th>
+                    @endif
+
                     <th class="px-6 py-3">Kategori</th>
                     <th class="px-6 py-3">Suplier</th>
                     <th class="px-6 py-3">No Produk</th>
@@ -149,7 +152,7 @@
                 @endphp
                 @if ($barang->count() == 0)
                     <tr>
-                        <td colspan="7" class="px-6 py-10 text-center">
+                        <td colspan="17" class="px-6 py-10 text-center">
                             <div class="flex flex-col items-center justify-center space-y-3">
 
                                 <!-- Icon -->
@@ -182,10 +185,12 @@
                             <td class="px-6 py-4 font-medium dark:text-white">
                                 {{ $no++ }}
                             </td>
+                            @if (auth()->user()->id_role == 1)
+                                <td class="px-6 py-4">
+                                    {{ $item->sekolah ? $item->sekolah->nama_sekolah : '-' }}
+                                </td>
+                            @endif
 
-                            <td class="px-6 py-4">
-                                {{ $item->sekolah ? $item->sekolah->nama_sekolah : '-' }}
-                            </td>
                             <td class="px-6 py-4">
                                 {{ $item->kategori ? $item->kategori->nama_kategori : '-' }}
                             </td>

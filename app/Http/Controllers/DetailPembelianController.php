@@ -39,7 +39,13 @@ class DetailPembelianController extends Controller
             ->where('deleted_at', null)
             ->get();
 
-        return view('admin.pembelian.create', compact('supplier', 'barang'));
+        // load kategori for possible new barang entries (kategori table not scoped by sekolah)
+        $kategori = \App\Models\Kategori::where('is_delete', 0)
+            ->whereHas('kelompokKategori', function ($p0) {
+                $p0->where('id_sekolah', auth()->user()->id_sekolah);
+            })->get();
+
+        return view('admin.pembelian.create', compact('supplier', 'barang', 'kategori'));
     }
 
     /**
@@ -47,17 +53,55 @@ class DetailPembelianController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
+        // validate basic header and detail arrays
+        $rules = [
             'id_supplier' => 'required',
             'tanggal_pembelian' => 'required|date',
             'harga_beli' => 'required|array',
             'jenis_transaksi' => 'required|in:tunai,kredit',
             'cara_bayar' => 'required',
-            'barang' => 'required|array',
-            'barang.*' => 'required',
+            'id_barang' => 'required|array',
+            'nama_barang' => 'required|array',
+            'nama_barang.*' => 'required|string',
             'jumlah.*' => 'required|numeric|min:1',
             'harga_beli.*' => 'required|numeric|min:0',
-        ]);
+        ];
+
+        $validator = \Validator::make($request->all(), $rules);
+
+        // ensure either existing barang or new name provided per row
+        $validator->after(function ($v) use ($request) {
+            foreach ($request->id_barang as $i => $id) {
+                $namaBarang = $request->nama_barang[$i] ?? null;
+
+                if (empty($namaBarang)) {
+                    $v->errors()->add("nama_barang.$i", 'Nama barang harus diisi');
+                }
+
+                if (empty($id)) {
+                    // user is adding new barang, we require some extra details
+                    if (empty($request->id_kategori_new[$i])) {
+                        $v->errors()->add("id_kategori_new.$i", 'Kategori wajib diisi untuk barang baru');
+                    }
+                    if (empty($request->harga_jual_new[$i])) {
+                        $v->errors()->add("harga_jual_new.$i", 'Harga jual wajib diisi untuk barang baru');
+                    }
+
+                    // barcode cannot already belong to another item in same sekolah
+                    $barcode = $request->barcode_new[$i] ?? null;
+                    if ($barcode) {
+                        $exists = \App\Models\Barang::where('id_sekolah', Auth::user()->id_sekolah)
+                            ->where('barcode', $barcode)
+                            ->exists();
+                        if ($exists) {
+                            $v->errors()->add("barcode_new.$i", 'Barcode sudah digunakan oleh barang lain');
+                        }
+                    }
+                }
+            }
+        });
+
+        $validator->validate();
 
         DB::transaction(function () use ($request) {
 
@@ -81,7 +125,39 @@ class DetailPembelianController extends Controller
             $total = 0;
 
             // =====================
-            foreach ($request->barang as $i => $id_barang) {
+            foreach ($request->id_barang as $i => $id_barang) {
+
+                // if user didn't select an existing barang, maybe the barcode matches an existing record
+                if (empty($id_barang)) {
+                    $barcode = $request->barcode_new[$i] ?? null;
+                    if (!empty($barcode)) {
+                        $existing = Barang::where('id_sekolah', Auth::user()->id_sekolah)
+                            ->where('barcode', $barcode)
+                            ->first();
+                        if ($existing) {
+                            $id_barang = $existing->id_barang;
+                        }
+                    }
+                }
+
+                if (empty($id_barang)) {
+                    $newBarangData = [
+                        'id_supplier' => $request->id_supplier,
+                        'id_sekolah' => Auth::user()->id_sekolah,
+                        'id_kategori' => $request->id_kategori_new[$i] ?? null,
+                        'nama_barang' => $request->nama_barang[$i] ?? 'Unknown',
+                        'barcode' => $request->barcode_new[$i] ?? null,
+                        'harga_jual' => $request->harga_jual_new[$i] ?? 0,
+                        'harga_beli' => $request->harga_beli[$i] ?? 0,
+                        'stok' => 0,
+                        'satuan' => $request->satuan[$i] ?? 'pcs',
+                        'is_active' => 1,
+                        'created_by' => Auth::id(),
+                    ];
+
+                    $barangModel = Barang::create($newBarangData);
+                    $id_barang = $barangModel->id_barang;
+                }
 
                 $subtotal = $request->jumlah[$i] * $request->harga_beli[$i];
 

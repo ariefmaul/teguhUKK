@@ -61,7 +61,7 @@ class SupplierController extends Controller
         $request->validate([
             'nama' => 'required|string|max:255',
             'no_telepon' => 'nullable|string|max:20',
-            'alamat_supplier' => 'nullable|string',
+            'alamat_supplier' => 'string',
 
         ]);
 
@@ -105,7 +105,7 @@ class SupplierController extends Controller
         $request->validate([
             'nama' => 'required|string|max:255',
             'no_telepon' => 'nullable|string|max:20',
-            'alamat_supplier' => 'nullable|string',
+            'alamat_supplier' => 'string',
 
         ]);
 

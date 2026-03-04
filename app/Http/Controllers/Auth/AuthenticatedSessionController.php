@@ -43,7 +43,7 @@ class AuthenticatedSessionController extends Controller
             'super_admin' => route('dashboard.super', absolute: false),
             'admin_sekolah' => route('dashboard.admin', absolute: false),
             'kasir' => route('kasir.index', absolute: false),
-            default => route('dashboard', absolute: false),
+            // default => route('dashboard', absolute: false),
         };
     }
 

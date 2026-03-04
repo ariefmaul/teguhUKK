@@ -104,7 +104,10 @@
                     <th class="px-6 py-3">No</th>
                     <th class="px-6 py-3">Kelompok Kategori</th>
                     <th class="px-6 py-3">Kategori</th>
-                    <th class="px-6 py-3">Sekolah</th>
+                    @if (auth()->user()->role->id_role == 1)
+                        <th class="px-6 py-3">Sekolah</th>
+                    @endif
+
 
                     <th class="px-6 py-3 text-center">Aksi</th>
                 </tr>
@@ -156,9 +159,11 @@
                             <td class="px-6 py-4">
                                 {{ $item->nama_kategori }}
                             </td>
-                            <td class="px-6 py-4">
-                                {{ $item->kelompokKategori && $item->kelompokKategori->sekolah ? $item->kelompokKategori->sekolah->nama_sekolah : '-' }}
-                            </td>
+                            @if (auth()->user()->role->id_role == 1)
+                                <td class="px-6 py-4">
+                                    {{ $item->kelompokKategori && $item->kelompokKategori->sekolah ? $item->kelompokKategori->sekolah->nama_sekolah : '-' }}
+                                </td>
+                            @endif
 
 
 

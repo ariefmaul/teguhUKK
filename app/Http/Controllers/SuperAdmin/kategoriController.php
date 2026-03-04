@@ -13,25 +13,8 @@ class kategoriController extends Controller
      */
     public function index(request $request)
     {
-        $search = $request->input('search');
-        $id_sekolah = $request->input('id_sekolah');
-        $paginate = $request->input('paginate');
-        $sekolah = \App\Models\Sekolah::all();
-        if (auth()->user()->id_role !== 1) {
-            $id_sekolah = auth()->user()->id_sekolah;
-        }
-        $kategori = \App\Models\Kategori::with('kelompokKategori.sekolah')
-            ->when($id_sekolah, function ($query) use ($id_sekolah) {
-                return $query->whereHas('kelompokKategori', function ($q) use ($id_sekolah) {
-                    $q->where('id_sekolah', $id_sekolah);
-                });
-            })
-            ->when($search, function ($query) use ($search) {
-                return $query->where('nama_kategori', 'like', '%'.$search.'%');
-            })
-            ->paginate($paginate ?? 10);
-
-        return view('super.kategori.index', compact('kategori', 'sekolah'));
+        // redirect to unified master kategori page, preserving any querystring
+        return redirect()->route('masterKategori.index', $request->query());
     }
 
     /**
@@ -67,7 +50,7 @@ class kategoriController extends Controller
             'created_by' => auth()->id(),
         ]);
 
-        return redirect()->route('kategori.index')->with('success', 'Data berhasil ditambahkan');
+        return redirect()->route('masterKategori.index')->with('success', 'Data berhasil ditambahkan');
     }
 
     /**
@@ -112,7 +95,7 @@ class kategoriController extends Controller
 
         ]);
 
-        return redirect()->route('kategori.index')->with('success', 'Data berhasil diupdate');
+        return redirect()->route('masterKategori.index')->with('success', 'Data berhasil diupdate');
     }
 
     /**
@@ -123,6 +106,6 @@ class kategoriController extends Controller
         $kategori = \App\Models\Kategori::findOrFail($id);
         $kategori->delete();
 
-        return redirect()->route('kategori.index')->with('success', 'Data berhasil dihapus');
+        return redirect()->route('masterKategori.index')->with('success', 'Data berhasil dihapus');
     }
 }

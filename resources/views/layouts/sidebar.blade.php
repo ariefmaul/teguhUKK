@@ -19,7 +19,7 @@
                 POS Koperasi
             </h1>
             <p class="text-xs dark:text-slate-400 mt-1">
-                Sistem Penjualan
+                {{ auth()->user()->sekolah->nama_sekolah }}
             </p>
         </div>
     </div>
@@ -69,41 +69,37 @@
 
                 <span>Manajemen Sekolah</span>
             </a>
-            <a href="{{ route('kelompokKategori.index') }}"
+            <a href="{{ route('masterKategori.index') }}"
                 class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
-               {{ request()->routeIs('kelompokKategori.*')
+               {{ request()->routeIs('masterKategori.*') ||
+               request()->routeIs('kategori.*') ||
+               request()->routeIs('kelompokKategori.*')
                    ? 'dark:bg-slate-800 dark:text-white bg-blue-600 text-sky-50'
                    : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-blue-400 hover:text-sky-50' }}">
 
-                @if (request()->routeIs('kelompokKategori.*'))
+                @if (request()->routeIs('masterKategori.*') ||
+                        request()->routeIs('kategori.*') ||
+                        request()->routeIs('kelompokKategori.*'))
                     <span class="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r"></span>
                 @endif
 
-                <span>Manajemen Kelompok Kategori</span>
+                <span>Master Kategori</span>
             </a>
-            <a href="{{ route('kategori.index') }}"
+            <a href="{{ route('masterPelanggan.index') }}"
                 class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
-               {{ request()->routeIs('kategori.*')
+               {{ request()->routeIs('masterPelanggan.*') ||
+               request()->routeIs('pelanggan.*') ||
+               request()->routeIs('kelompok-pelanggan.*')
                    ? 'dark:bg-slate-800 dark:text-white bg-blue-600 text-sky-50'
                    : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-blue-400 hover:text-sky-50' }}">
 
-                @if (request()->routeIs('kategori.*'))
+                @if (request()->routeIs('masterPelanggan.*') ||
+                        request()->routeIs('pelanggan.*') ||
+                        request()->routeIs('kelompok-pelanggan.*'))
                     <span class="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r"></span>
                 @endif
 
-                <span>Manajemen Kategori</span>
-            </a>
-            <a href="{{ route('barang.index') }}"
-                class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
-               {{ request()->routeIs('barang.*')
-                   ? 'dark:bg-slate-800 dark:text-white bg-blue-600 text-sky-50'
-                   : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-blue-400 hover:text-sky-50' }}">
-
-                @if (request()->routeIs('barang.*'))
-                    <span class="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r"></span>
-                @endif
-
-                <span>Manajemen Barang</span>
+                <span>Master Pelanggan</span>
             </a>
             <a href="{{ route('supplier.index') }}"
                 class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
@@ -224,7 +220,7 @@
                 class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
                {{ request()->routeIs('users.*')
                    ? 'dark:bg-slate-800 dark:text-white bg-blue-600 text-sky-50'
-                   : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-blue-400 hover:text-sky-50' }}">
+                   : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover=text-white hover:bg-blue-400 hover:text-sky-50' }}">
 
                 @if (request()->routeIs('users.*'))
                     <span class="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r"></span>
@@ -232,17 +228,17 @@
 
                 <span>Management User</span>
             </a>
-            <a href="{{ route('barang.index') }}"
+            <a href="{{ route('laporan.pendapatan') }}"
                 class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
-               {{ request()->routeIs('barang.*')
+               {{ request()->routeIs('laporan.*')
                    ? 'dark:bg-slate-800 dark:text-white bg-blue-600 text-sky-50'
-                   : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-blue-400 hover:text-sky-50' }}">
+                   : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover=text-white hover:bg-blue-400 hover:text-sky-50' }}">
 
-                @if (request()->routeIs('barang.*'))
+                @if (request()->routeIs('laporan.*'))
                     <span class="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r"></span>
                 @endif
 
-                <span>Management Barang</span>
+                <span>Laporan Pendapatan</span>
             </a>
             <a href="{{ route('supplier.index') }}"
                 class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
@@ -256,37 +252,61 @@
 
                 <span>Management Supplier</span>
             </a>
-            <a href="{{ route('kelompokKategori.index') }}"
+            <a href="{{ route('masterKategori.index') }}"
                 class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
-               {{ request()->routeIs('kelompokKategori.*')
+               {{ request()->routeIs('masterKategori.*') ||
+               request()->routeIs('kategori.*') ||
+               request()->routeIs('kelompokKategori.*')
                    ? 'dark:bg-slate-800 dark:text-white bg-blue-600 text-sky-50'
                    : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-blue-400 hover:text-sky-50' }}">
 
-                @if (request()->routeIs('kelompokKategori.*'))
+                @if (request()->routeIs('masterKategori.*') ||
+                        request()->routeIs('kategori.*') ||
+                        request()->routeIs('kelompokKategori.*'))
                     <span class="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r"></span>
                 @endif
 
-                <span>Management Kelompok Kategori</span>
+                <span>Master Kategori</span>
             </a>
-
-            <a href="{{ route('kategori.index') }}"
+            <a href="{{ route('barang.index') }}"
                 class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
-               {{ request()->routeIs('kategori.*')
+               {{ request()->routeIs('barang.*')
                    ? 'dark:bg-slate-800 dark:text-white bg-blue-600 text-sky-50'
                    : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-blue-400 hover:text-sky-50' }}">
 
-                @if (request()->routeIs('kategori.*'))
+                @if (request()->routeIs('barang.*'))
                     <span class="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r"></span>
                 @endif
 
-                <span>Management Kategori</span>
+                <span>Management Barang</span>
             </a>
+
+            <a href="{{ route('masterPelanggan.index') }}"
+                class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
+               {{ request()->routeIs('masterPelanggan.*') ||
+               request()->routeIs('pelanggan.*') ||
+               request()->routeIs('kelompok-pelanggan.*')
+                   ? 'dark:bg-slate-800 dark:text-white bg-blue-600 text-sky-50'
+                   : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-blue-400 hover:text-sky-50' }}">
+
+                @if (request()->routeIs('masterPelanggan.*') ||
+                        request()->routeIs('pelanggan.*') ||
+                        request()->routeIs('kelompok-pelanggan.*'))
+                    <span class="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r"></span>
+                @endif
+
+                <span>Master Pelanggan</span>
+            </a>
+
+
+
+
 
         @endif
 
         @if ($role === 'kasir')
             <p class="px-3 text-xs text-slate-500 uppercase tracking-wider mb-2 mt-6">
-                Penjualan {{ auth()->user()->sekolah->nama_sekolah }}
+                Penjualan
             </p>
 
             <a href="{{ route('kasir.index') }}"
@@ -313,6 +333,18 @@
                 @endif
 
                 <span>Transaksi</span>
+            </a>
+            <a href="{{ route('pelanggan.index') }}"
+                class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
+               {{ request()->routeIs('pelanggan.*')
+                   ? 'dark:bg-slate-800 dark:text-white bg-blue-600 text-sky-50'
+                   : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-blue-400 hover:text-sky-50' }}">
+
+                @if (request()->routeIs('pelanggan.*'))
+                    <span class="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r"></span>
+                @endif
+
+                <span>Pelanggan</span>
             </a>
         @endif
 

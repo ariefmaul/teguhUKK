@@ -18,7 +18,13 @@
                         @foreach ($kelompokKategori as $item)
                             <option value="{{ $item->id_kelompok_kategori }}"
                                 {{ old('id_kelompok_kategori') == $item->id_kelompok_kategori ? 'selected' : '' }}>
-                                {{ $item->nama }} ({{ $item->sekolah ? $item->sekolah->nama_sekolah : 'Semua Sekolah' }})
+                                @if (auth()->user()->role->id_role == 1)
+                                    <th class="px-6 py-3">Sekolah</th>
+                                    {{ $item->nama }}
+                                    ({{ $item->sekolah ? $item->sekolah->nama_sekolah : 'Semua Sekolah' }})
+                                @else
+                                    {{ $item->nama }}
+                                @endif
                             </option>
                         @endforeach
                     </select>
@@ -37,26 +43,26 @@
                         <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
                     @enderror
                 </div>
-             
 
 
-            <div class="flex items-center justify-end">
-                <button type="submit"
-                    class="inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
-                    Simpan
-                </button>
-            </div>
-        </form>
-    </div>
-@endsection
 
-@section('scripts')
-    <script>
-        $(document).ready(function() {
-            $('#id_kelompok_kategori').select2({
-                placeholder: 'Pilih Kelompok Kategori',
-                allowClear: true
+                <div class="flex items-center justify-end">
+                    <button type="submit"
+                        class="inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                        Simpan
+                    </button>
+                </div>
+            </form>
+        </div>
+    @endsection
+
+    @section('scripts')
+        <script>
+            $(document).ready(function() {
+                $('#id_kelompok_kategori').select2({
+                    placeholder: 'Pilih Kelompok Kategori',
+                    allowClear: true
+                });
             });
-        });
-    </script>
-@endsection
+        </script>
+    @endsection

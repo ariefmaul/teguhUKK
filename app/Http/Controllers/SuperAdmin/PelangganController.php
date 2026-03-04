@@ -11,21 +11,10 @@ class PelangganController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request)
+    public function index(request $request)
     {
-        $kelompokPelanggan = \App\Models\KelompokPelanggan::all();
-
-        $pelanggan = Pelanggan::with('kelompokPelanggan')
-            ->when(request('id_kelompok_pelanggan'), function ($query) {
-                return $query->where('id_kelompok_pelanggan', request('id_kelompok_pelanggan'));
-            })
-            ->when(request('search'), function ($query) {
-                return $query->where('nama_pelanggan', 'like', '%'.request('search').'%')
-                    ->orWhere('no_telepon', 'like', '%'.request('search').'%');
-            })
-            ->paginate(10);
-
-        return view('super.pelanggan.index', compact('pelanggan', 'kelompokPelanggan'));
+        // redirect to unified master pelanggan page
+        return redirect()->route('masterPelanggan.index', $request->query());
     }
 
     /**
@@ -33,7 +22,12 @@ class PelangganController extends Controller
      */
     public function create()
     {
-        $kelompokPelanggan = \App\Models\KelompokPelanggan::all();
+        if (auth()->user()->id_role !== 1) {
+            $id_sekolah = auth()->user()->id_sekolah;
+            $kelompokPelanggan = \App\Models\KelompokPelanggan::where('id_sekolah', $id_sekolah)->get();
+        } else {
+            $kelompokPelanggan = \App\Models\KelompokPelanggan::all();
+        }
 
         return view('super.pelanggan.create', compact('kelompokPelanggan'));
     }
@@ -45,20 +39,18 @@ class PelangganController extends Controller
     {
         $request->validate([
             'nama_pelanggan' => 'required|string|max:255',
-            'no_telepon' => 'nullable|string|max:20',
-            'alamat_pelanggan' => 'nullable|string',
             'id_kelompok_pelanggan' => 'required|exists:tb_kelompok_pelanggan,id_kelompok_pelanggan',
+
         ]);
 
         Pelanggan::create([
             'nama_pelanggan' => $request->nama_pelanggan,
-            'no_telepon' => $request->no_telepon,
-            'alamat_pelanggan' => $request->alamat_pelanggan,
             'id_kelompok_pelanggan' => $request->id_kelompok_pelanggan,
+
             'created_by' => auth()->id(),
         ]);
 
-        return redirect()->route('pelanggan.index')->with('success', 'Pelanggan berhasil ditambahkan');
+        return redirect()->route('masterPelanggan.index')->with('success', 'Data berhasil ditambahkan');
     }
 
     /**
@@ -74,8 +66,13 @@ class PelangganController extends Controller
      */
     public function edit(string $id)
     {
-        $pelanggan = Pelanggan::findOrFail($id);
-        $kelompokPelanggan = \App\Models\KelompokPelanggan::all();
+        $pelanggan = \App\Models\pelanggan::findOrFail($id);
+        if (auth()->user()->id_role !== 1) {
+            $id_sekolah = auth()->user()->id_sekolah;
+            $kelompokPelanggan = \App\Models\KelompokPelanggan::where('id_sekolah', $id_sekolah)->get();
+        } else {
+            $kelompokPelanggan = \App\Models\KelompokPelanggan::all();
+        }
 
         return view('super.pelanggan.edit', compact('pelanggan', 'kelompokPelanggan'));
     }
@@ -85,23 +82,20 @@ class PelangganController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        $pelanggan = Pelanggan::findOrFail($id);
-
         $request->validate([
             'nama_pelanggan' => 'required|string|max:255',
-            'no_telepon' => 'nullable|string|max:20',
-            'alamat_pelanggan' => 'nullable|string',
             'id_kelompok_pelanggan' => 'required|exists:tb_kelompok_pelanggan,id_kelompok_pelanggan',
+
         ]);
 
-        $pelanggan->update([
+        $kategori = \App\Models\Pelanggan::findOrFail($id);
+        $kategori->update([
             'nama_pelanggan' => $request->nama_pelanggan,
-            'no_telepon' => $request->no_telepon,
-            'alamat_pelanggan' => $request->alamat_pelanggan,
             'id_kelompok_pelanggan' => $request->id_kelompok_pelanggan,
+
         ]);
 
-        return redirect()->route('pelanggan.index')->with('success', 'Pelanggan berhasil diperbarui');
+        return redirect()->route('masterPelanggan.index')->with('success', 'Data berhasil diupdate');
     }
 
     /**
@@ -109,9 +103,9 @@ class PelangganController extends Controller
      */
     public function destroy(string $id)
     {
-        $pelanggan = Pelanggan::findOrFail($id);
+        $pelanggan = \App\Models\Pelanggan::findOrFail($id);
         $pelanggan->delete();
 
-        return redirect()->route('pelanggan.index')->with('success', 'Pelanggan berhasil dihapus');
+        return redirect()->route('masterPelanggan.index')->with('success', 'Data berhasil dihapus');
     }
 }

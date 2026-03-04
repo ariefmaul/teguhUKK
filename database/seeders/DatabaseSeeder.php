@@ -25,10 +25,14 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
         // Roles
-        Role::insert([
-            ['nama_role' => 'super_admin'],
-            ['nama_role' => 'admin_sekolah'],
-            ['nama_role' => 'kasir'],
+        Role::create([
+            'nama_role' => 'super_admin',
+        ]);
+        Role::create([
+            'nama_role' => 'admin_sekolah',
+        ]);
+        Role::create([
+            'nama_role' => 'kasir',
         ]);
 
         // Sekolah

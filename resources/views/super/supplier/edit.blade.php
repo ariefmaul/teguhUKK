@@ -32,13 +32,13 @@
                     <label for="supplier" class="block text-sm font-medium dark:text-slate-300 mb-1">
                         Alamat
                     </label>
-                    <textarea name="alamat" id="supplier" rows="3"
+                    <textarea name="alamat_suplier" id="supplier" rows="3"
                         class="w-full rounded-lg dark:bg-slate-800 border border-slate-700
                        dark:text-white px-4 py-2
                        focus:outline-none focus:ring-2 focus:ring-blue-500
                        focus:border-blue-500 transition"
-                        placeholder="Masukkan alamat supplier" required>{{ old('alamat', $supplier->alamat_supplier) }}</textarea>
-                    @error('alamat')
+                        placeholder="Masukkan alamat supplier" required>{{ old('alamat_suplier', $supplier->alamat_supplier) }}</textarea>
+                    @error('alamat_suplier')
                         <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
                     @enderror
                 </div>
