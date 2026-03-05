@@ -19,6 +19,7 @@ return new class extends Migration
             $table->decimal('harga_jual', 14, 2);
             $table->bigInteger('stok')->default(0);
             $table->string('satuan')->nullable();
+            $table->string('diskon')->nullable();
             $table->boolean('is_active')->default(true);
             $table->unsignedBigInteger('created_by')->nullable();
             $table->softDeletes('deleted_at', precision: 0);

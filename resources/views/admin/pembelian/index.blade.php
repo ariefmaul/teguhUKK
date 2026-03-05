@@ -8,8 +8,8 @@
         {{-- HEADER --}}
         <div class="flex justify-between items-center mb-6">
             <div>
-                <h1 class="text-2xl font-bold text-gray-800">📦 Data Pembelian</h1>
-                <p class="text-sm text-gray-500">Daftar transaksi pembelian</p>
+                <h1 class="text-2xl font-bold text-gray-800 dark:text-gray-200">📦 Data Pembelian</h1>
+                <p class="text-sm text-gray-500 dark:text-gray-300">Daftar transaksi pembelian</p>
             </div>
             <a href="{{ route('pembelian.create') }}"
                 class="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-lg shadow hover:bg-indigo-700 transition">
@@ -34,10 +34,10 @@
         @endif
 
         {{-- TABLE --}}
-        <div class="bg-white rounded-xl shadow overflow-hidden">
+        <div class="bg-white rounded-xl shadow overflow-hidden dark:bg-slate-700">
             <div class="overflow-x-auto">
-                <table class="min-w-full text-sm">
-                    <thead class="bg-gray-100 text-gray-700">
+                <table class="min-w-full text-sm dark:text-gray-200">
+                    <thead class="bg-gray-100 text-gray-700 dark:bg-slate-800 dark:text-gray-200">
                         <tr>
                             <th class="px-4 py-3 text-center">No</th>
                             <th class="px-4 py-3 text-left">No Faktur</th>
@@ -81,12 +81,12 @@
                             </tr>
                         @else
                             @forelse ($pembelian as $row)
-                                <tr class="hover:bg-gray-50 transition">
+                                <tr class="hover:bg-gray-50 transition dark:hover:bg-slate-600">
                                     <td class="px-4 py-3 text-center font-medium">
                                         {{ $loop->iteration }}
                                     </td>
 
-                                    <td class="px-4 py-3 font-semibold text-indigo-600">
+                                    <td class="px-4 py-3 font-semibold text-indigo-600 dark:text-indigo-400">
                                         {{ $row->nomor_faktur }}
                                     </td>
 

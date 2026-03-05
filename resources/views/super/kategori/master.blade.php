@@ -44,7 +44,7 @@
                     {{-- PAGINATE --}}
                     <div class="w-32">
                         <select name="paginate" onchange="this.form.submit()"
-                            class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-slate-900 text-sm">
+                            class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-slate-900 text-sm dark:text-white">
                             <option value="10" {{ request('paginate') == 10 ? 'selected' : '' }}>10</option>
                             <option value="25" {{ request('paginate') == 25 ? 'selected' : '' }}>25</option>
                             <option value="50" {{ request('paginate') == 50 ? 'selected' : '' }}>50</option>
@@ -86,7 +86,7 @@
 
                 <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
                     <table class="min-w-full text-sm">
-                        <thead class="bg-slate-100 dark:bg-slate-700 text-xs uppercase text-slate-600 dark:text-slate-300">
+                        <thead class="bg-slate-100 dark:bg-slate-700 text-xs uppercase text-slate-600 dark:text-slate-300 ">
                             <tr>
                                 <th class="px-5 py-3 text-left">No</th>
                                 <th class="px-5 py-3 text-left">Nama</th>
@@ -96,7 +96,7 @@
                                 <th class="px-5 py-3 text-center">Aksi</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y dark:divide-slate-700">
+                        <tbody class="divide-y dark:divide-slate-700 dark:text-white">
                             @foreach ($kelompokKategori as $index => $item)
                                 <tr class="data-row hover:bg-slate-50 dark:hover:bg-slate-700 transition"
                                     data-search="{{ strtolower($item->nama) }}">
@@ -136,27 +136,27 @@
                     <table class="min-w-full text-sm">
                         <thead class="bg-slate-100 dark:bg-slate-700 text-xs uppercase text-slate-600 dark:text-slate-300">
                             <tr>
-                                <th class="px-5 py-3 text-left">No</th>
+                                <th class="px-2 py-3 text-left">No</th>
                                 <th class="px-5 py-3 text-left">Kelompok</th>
                                 <th class="px-5 py-3 text-left">Nama</th>
                                 @if (auth()->user()->role->id_role == 1)
                                     <th class="px-5 py-3 text-left">Sekolah</th>
                                 @endif
-                                <th class="px-5 py-3 text-center">Aksi</th>
+                                <th class="px-6 py-3 text-center">Aksi</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y dark:divide-slate-700">
+                        <tbody class="divide-y dark:divide-slate-700 dark:text-white">
                             @foreach ($kategori as $index => $item)
                                 <tr class="data-row hover:bg-slate-50 dark:hover:bg-slate-700 transition"
                                     data-search="{{ strtolower($item->nama_kategori . ' ' . ($item->kelompokKategori?->nama ?? '')) }}">
-                                    <td class="px-5 py-4">{{ $index + 1 }}</td>
+                                    <td class="px-2 py-4">{{ $index + 1 }}</td>
                                     <td class="px-5 py-4">{{ $item->kelompokKategori?->nama ?? '-' }}</td>
                                     <td class="px-5 py-4">{{ $item->nama_kategori }}</td>
                                     @if (auth()->user()->role->id_role == 1)
                                         <td class="px-5 py-4">{{ $item->kelompokKategori?->sekolah?->nama_sekolah ?? '-' }}
                                         </td>
                                     @endif
-                                    <td class="px-5 py-4 text-center space-x-2">
+                                    <td class="px-6 py-4 text-center space-x-2">
                                         <a href="{{ route('kategori.edit', $item->id_kategori) }}"
                                             class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white text-xs rounded-lg">
                                             Edit
@@ -166,6 +166,7 @@
                                             Hapus
                                         </button>
                                     </td>
+
                                 </tr>
                             @endforeach
                         </tbody>

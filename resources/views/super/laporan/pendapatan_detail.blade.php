@@ -2,47 +2,58 @@
 
 @section('content')
     <div class="p-6">
-        <div class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm mb-6 border border-slate-200 dark:border-slate-700">
-            <div class="">
+        <div
+            class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm mb-6 border border-slate-200 dark:border-slate-700 dark:text-white">
+            <div>
 
-                <!-- LEFT SECTION -->
-                <div class="">
+                <div class="flex justify-between items-start flex-wrap gap-4">
 
-                    <h2 class="text-xl font-semibold mb-4">Detail Pendapatan
-                        {{ \Carbon\Carbon::parse($date)->format('d-m-Y') }}</h2>
+                    <!-- LEFT SECTION -->
+                    <div>
+                        <h2 class="text-xl font-semibold mb-2">
+                            Detail Pendapatan
+                            {{ \Carbon\Carbon::parse($date)->format('d-m-Y') }}
+                        </h2>
 
-                    <div class="mb-4">
+                        <div class="mb-3 font-semibold">
+                            Total Pendapatan:
+                            <span class="text-green-600">
+                                Rp {{ number_format($totalRevenue, 0, ',', '.') }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT SECTION (BUTTON) -->
+                    <div class="flex gap-2">
                         <a href="{{ route('laporan.pendapatan.detail.pdf', ['date' => $date]) }}"
                             class="px-4 py-2 bg-green-600 text-white rounded">
                             Download PDF
                         </a>
-                        <a href="{{ route('laporan.pendapatan') }}" class="px-4 py-2 bg-gray-500 text-white rounded ml-2">
+
+                        <a href="{{ route('laporan.pendapatan') }}" class="px-4 py-2 bg-gray-500 text-white rounded">
                             Kembali
                         </a>
                     </div>
-                    <div class="mb-3 font-semibold">
-                        Total Pendapatan:
-                        <span class="text-green-600">
-                            Rp {{ number_format($totalRevenue, 0, ',', '.') }}
-                        </span>
-                    </div>
+
                 </div>
+
             </div>
         </div>
 
         <div class="bg-white overflow-x-auto rounded-xl dark:border border-slate-700 dark:bg-slate-900 shadow">
             <table class="min-w-full text-sm text-left dark:text-slate-300">
-                <thead class="bg-gray-100">
+                <thead class="bg-gray-100 dark:bg-slate-800">
                     <tr>
-                        <th class="p-2 border">No</th>
-                        <th class="p-2 border">No. Faktur</th>
-                        <th class="p-2 border">Barang</th>
-                        <th class="p-2 border text-right">Harga Kotor</th>
-                        <th class="p-2 border text-right">Pendapatan Bersih</th>
+                        <th class="p-2 ">No</th>
+                        <th class="p-2 ">No. Faktur</th>
+                        <th class="p-2 ">Pelanggan</th>
+                        <th class="p-2 ">Barang</th>
+                        <th class="p-2  text-right">Harga Kotor</th>
+                        <th class="p-2  text-right">Pendapatan Bersih</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <th class="p-2 border">Pelanggan</th>
+
                     @if ($penjualans->count() == 0)
                         <tr>
                             <td colspan="17" class="px-6 py-10 text-center">
@@ -74,21 +85,21 @@
                         </tr>
                     @else
                         @forelse ($penjualans as $penjualan)
-                            <tr>
-                                <td class="p-2 border">{{ $loop->iteration }}</td>
-                                <td class="p-2 border">{{ $penjualan->id_penjualan }}</td>
-                                <td class="p-2 border">{{ $penjualan->pelanggan->nama_pelanggan ?? '-' }}</td>
-                                <td class="p-2 border">
+                            <tr class="dark:hover:bg-slate-700">
+                                <td class="p-2 ">{{ $loop->iteration }}</td>
+                                <td class="p-2 ">{{ $penjualan->id_penjualan }}</td>
+                                <td class="p-2 ">{{ $penjualan->pelanggan->nama_pelanggan ?? 'Umum' }}</td>
+                                <td class="p-2 ">
                                     <ul class="list-disc pl-5">
                                         @foreach ($penjualan->detailPenjualans as $d)
                                             <li>{{ $d->barang->nama_barang ?? '-' }} (x{{ $d->jumlah_barang }})</li>
                                         @endforeach
                                     </ul>
                                 </td>
-                                <td class="p-2 border text-right">
+                                <td class="p-2  text-right">
                                     Rp {{ number_format($penjualan->gross, 0, ',', '.') }}
                                 </td>
-                                <td class="p-2 border text-right">
+                                <td class="p-2  text-right">
                                     Rp {{ number_format($penjualan->net, 0, ',', '.') }}
                                 </td>
                             </tr>

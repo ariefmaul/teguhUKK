@@ -29,6 +29,7 @@ class Barang extends Model
         'harga_jual',
         'stok',
         'satuan',
+        'diskon',
         'is_active',
         'created_by',
         'deleted_by',
@@ -38,6 +39,7 @@ class Barang extends Model
     protected $casts = [
         'harga_beli' => 'decimal:2',
         'harga_jual' => 'decimal:2',
+        'diskon' => 'decimal:2',
         'is_active' => 'boolean',
         'is_delete' => 'boolean',
         'deleted_at' => 'datetime',

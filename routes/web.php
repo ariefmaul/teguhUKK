@@ -90,7 +90,7 @@ Route::middleware(['auth', 'role:kasir'])->group(function () {
     Route::resource('/kasir', KasirController::class)->only(['index', 'store']);
 
     // custom endpoints for printing and reports
-    Route::get('/kasir/invoice/{id}', [KasirController::class, 'invoice'])->name('kasir.invoice');
+
     Route::get('/kasir/report', [KasirController::class, 'report'])->name('kasir.report');
 
     Route::get('/kasir/laporan/download', [KasirController::class, 'download'])->name('kasir.laporan.download');
@@ -98,6 +98,7 @@ Route::middleware(['auth', 'role:kasir'])->group(function () {
 
 Route::middleware(['auth', 'role:kasir,admin_sekolah'])->group(function () {
     route::resource('/pelanggan', PelangganController::class);
+    Route::get('/kasir/invoice/{id}', [KasirController::class, 'invoice'])->name('kasir.invoice');
 });
 
 Route::middleware('auth')->group(function () {

@@ -7,8 +7,8 @@
 
         {{-- HEADER --}}
         <div class="mb-6">
-            <h1 class="text-2xl font-bold text-gray-800">🧾 Tambah Pembelian</h1>
-            <p class="text-sm text-gray-500">Input data pembelian barang</p>
+            <h1 class="text-2xl font-bold text-gray-800 dark:text-gray-200">🧾 Tambah Pembelian</h1>
+            <p class="text-sm text-gray-500 dark:text-gray-300">Input data pembelian barang</p>
         </div>
 
         <form action="{{ route('pembelian.store') }}" method="POST">
@@ -29,13 +29,13 @@
             @endif
 
             {{-- HEADER PEMBELIAN --}}
-            <div class="bg-white rounded-xl shadow p-6 mb-6">
+            <div class="bg-white rounded-xl shadow p-6 mb-6 dark:text-gray-300 dark:bg-slate-800">
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
 
                     <div>
                         <label class="block text-sm font-semibold mb-1">Supplier</label>
                         <select name="id_supplier" required
-                            class="w-full rounded-lg {{ $errors->has('id_supplier') ? 'border-red-500' : 'border-gray-300' }} focus:ring-indigo-500 focus:border-indigo-500">
+                            class="w-full rounded-lg {{ $errors->has('id_supplier') ? 'border-red-500' : 'border-gray-300 dark:bg-slate-900 dark:border-slate-700 ' }} focus:ring-indigo-500 focus:border-indigo-500 dark:bg-slate-900 dark:border-gray-700">
                             <option value="">-- Pilih Supplier --</option>
                             @foreach ($supplier as $s)
                                 <option value="{{ $s->id_supplier }}"
@@ -52,7 +52,7 @@
                     <div>
                         <label class="block text-sm font-semibold mb-1">Tanggal Pembelian</label>
                         <input type="date" name="tanggal_pembelian" required value="{{ old('tanggal_pembelian') }}"
-                            class="w-full rounded-lg {{ $errors->has('tanggal_pembelian') ? 'border-red-500' : 'border-gray-300' }} focus:ring-indigo-500 focus:border-indigo-500">
+                            class="w-full rounded-lg {{ $errors->has('tanggal_pembelian') ? 'border-red-500' : 'border-gray-300 dark:bg-slate-900 dark:border-slate-700 ' }} focus:ring-indigo-500 focus:border-indigo-500 dark:bg-slate-900 dark:border-slate-700 ">
                         @error('tanggal_pembelian')
                             <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
                         @enderror
@@ -61,7 +61,7 @@
                     <div>
                         <label class="block text-sm font-semibold mb-1">Jenis Transaksi</label>
                         <select name="jenis_transaksi" required
-                            class="w-full rounded-lg {{ $errors->has('jenis_transaksi') ? 'border-red-500' : 'border-gray-300' }} focus:ring-indigo-500 focus:border-indigo-500">
+                            class="w-full rounded-lg {{ $errors->has('jenis_transaksi') ? 'border-red-500' : 'border-gray-300 dark:bg-slate-900 dark:border-slate-700 ' }} focus:ring-indigo-500 focus:border-indigo-500 dark:bg-slate-900 dark:border-slate-700 ">
                             <option value="tunai" {{ old('jenis_transaksi') == 'tunai' ? 'selected' : '' }}>Tunai</option>
                             <option value="kredit" {{ old('jenis_transaksi') == 'kredit' ? 'selected' : '' }}>Kredit
                             </option>
@@ -75,7 +75,7 @@
                         <label class="block text-sm font-semibold mb-1">Cara Bayar</label>
                         <input type="text" name="cara_bayar" value="{{ old('cara_bayar') }}"
                             placeholder="Cash / Transfer"
-                            class="w-full rounded-lg {{ $errors->has('cara_bayar') ? 'border-red-500' : 'border-gray-300' }} focus:ring-indigo-500 focus:border-indigo-500">
+                            class="w-full rounded-lg {{ $errors->has('cara_bayar') ? 'border-red-500' : 'border-gray-300 dark:bg-slate-900 dark:border-slate-700 ' }} focus:ring-indigo-500 focus:border-indigo-500 dark:bg-slate-900 dark:border-slate-700 ">
                         @error('cara_bayar')
                             <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
                         @enderror
@@ -84,7 +84,7 @@
                     <div class="md:col-span-2">
                         <label class="block text-sm font-semibold mb-1">Catatan</label>
                         <textarea name="note" rows="2"
-                            class="w-full rounded-lg {{ $errors->has('note') ? 'border-red-500' : 'border-gray-300' }} focus:ring-indigo-500 focus:border-indigo-500">{{ old('note') }}</textarea>
+                            class="w-full rounded-lg {{ $errors->has('note') ? 'border-red-500' : 'border-gray-300 dark:bg-slate-900 dark:border-slate-700 ' }} focus:ring-indigo-500 focus:border-indigo-500 dark:bg-slate-900 dark:border-slate-700 ">{{ old('note') }}</textarea>
                         @error('note')
                             <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
                         @enderror
@@ -94,12 +94,12 @@
             </div>
 
             {{-- DETAIL PEMBELIAN --}}
-            <div class="bg-white rounded-xl shadow p-6">
-                <h2 class="text-lg font-semibold mb-4">📦 Detail Barang</h2>
+            <div class="bg-white rounded-xl shadow p-6 dark:bg-slate-800 dark:text-gray-200">
+                <h2 class="text-lg font-semibold mb-4 dark:bg-slate-800">📦 Detail Barang</h2>
 
                 <div class="overflow-x-auto">
-                    <table class="min-w-full text-sm border" id="tabel-barang">
-                        <thead class="bg-gray-100">
+                    <table class="min-w-full text-sm border dark:border-slate-700 " id="tabel-barang">
+                        <thead class="bg-gray-100 dark:bg-slate-800">
                             <tr>
                                 <th class="px-3 py-2 text-left">Barang</th>
                                 <th class="px-3 py-2 text-center w-28">Jumlah</th>
@@ -116,10 +116,11 @@
                             @endphp
 
                             @for ($i = 0; $i < $rowCount; $i++)
-                                <tr class="border-t barang-row">
+                                <tr class="border-t dark:border-slate-700  barang-row">
                                     <td class="px-3 py-2">
                                         <input type="text" name="nama_barang[]" value="{{ old('nama_barang.' . $i) }}"
-                                            class="barang-name w-full rounded-lg border-gray-300" list="barang-list">
+                                            class="barang-name w-full rounded-lg border-gray-300 dark:bg-slate-900 dark:border-slate-700 "
+                                            list="barang-list" placeholder="Nama Barang">
 
                                         <input type="hidden" name="id_barang[]" value="{{ old('id_barang.' . $i) }}"
                                             class="id-barang">
@@ -128,7 +129,8 @@
                                             class="new-barang-fields mt-2
             {{ old('id_barang.' . $i) ? 'hidden' : '' }}">
 
-                                            <select name="id_kategori_new[]" class="w-full rounded-lg border-gray-300 mb-1">
+                                            <select name="id_kategori_new[]"
+                                                class="w-full rounded-lg border-gray-300 dark:bg-slate-900 dark:border-slate-700  mb-1">
                                                 <option value="">-- Pilih Kategori --</option>
                                                 @foreach ($kategori as $k)
                                                     <option value="{{ $k->id_kategori }}"
@@ -140,7 +142,7 @@
 
                                             <input type="text" name="barcode_new[]" placeholder="Barcode"
                                                 value="{{ old('barcode_new.' . $i) }}"
-                                                class="w-full rounded-lg border-gray-300 mb-1">
+                                                class="w-full rounded-lg border-gray-300 dark:bg-slate-900 dark:border-slate-700 dark:text-white mb-1">
 
                                             @error('barcode_new.' . $i)
                                                 <p class="text-xs text-red-500 mb-1">{{ $message }}</p>
@@ -148,7 +150,7 @@
 
                                             <input type="number" step="0.01" name="harga_jual_new[]"
                                                 placeholder="Harga jual" value="{{ old('harga_jual_new.' . $i) }}"
-                                                class="w-full rounded-lg border-gray-300">
+                                                class="w-full rounded-lg border-gray-300 dark:bg-slate-900 dark:border-slate-700 ">
 
                                             @error('harga_jual_new.' . $i)
                                                 <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
@@ -159,23 +161,24 @@
 
                                     <td class="px-3 py-2">
                                         <input type="number" name="jumlah[]" value="{{ old('jumlah.' . $i, 1) }}"
-                                            min="1" class="w-full rounded-lg border-gray-300 jumlah">
+                                            min="1"
+                                            class="w-full rounded-lg border-gray-300 dark:bg-slate-900 dark:border-slate-700  jumlah">
                                     </td>
 
                                     <td class="px-3 py-2">
                                         <input type="text" name="satuan[]" value="{{ old('satuan.' . $i, 'pcs') }}"
-                                            class="w-full rounded-lg border-gray-300">
+                                            class="w-full rounded-lg border-gray-300 dark:bg-slate-900 dark:border-slate-700 ">
                                     </td>
 
                                     <td class="px-3 py-2">
                                         <input type="number" name="harga_beli[]" value="{{ old('harga_beli.' . $i, 0) }}"
-                                            class="w-full rounded-lg border-gray-300 harga">
+                                            class="w-full rounded-lg border-gray-300 dark:bg-slate-900 dark:border-slate-700  harga">
                                     </td>
 
                                     <td class="px-3 py-2">
                                         <input type="number" readonly
                                             value="{{ old('jumlah.' . $i, 1) * old('harga_beli.' . $i, 0) }}"
-                                            class="w-full rounded-lg bg-gray-100 border-gray-300 subtotal">
+                                            class="w-full rounded-lg bg-gray-100 border-gray-300 dark:bg-slate-900 dark:border-slate-700  subtotal">
                                     </td>
 
                                     <td class="px-3 py-2 text-center">
@@ -191,7 +194,7 @@
                 </div>
 
                 <button type="button" id="add-row"
-                    class="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-gray-200 rounded-lg hover:bg-gray-300">
+                    class="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-gray-200 rounded-lg hover:bg-gray-300 dark:bg-indigo-600 dark:hover:bg-slate-700">
                     ➕ Tambah Barang
                 </button>
 

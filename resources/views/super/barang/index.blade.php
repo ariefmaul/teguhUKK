@@ -136,6 +136,7 @@
                     <th class="px-6 py-3">Stok</th>
                     <th class="px-6 py-3">Harga Beli</th>
                     <th class="px-6 py-3">Harga Jual</th>
+                    <th class="px-6 py-3">Diskon</th>
                     <th class="px-6 py-3">Satuan</th>
                     <th class="px-6 py-3">Status</th>
                     @if (auth()->user()->id_role !== 1)
@@ -211,6 +212,9 @@
                             </td>
                             <td class="px-6 py-4">
                                 {{ $item->harga_jual }}
+                            </td>
+                            <td class="px-6 py-4">
+                                {{ $item->diskon ? $item->diskon . '%' : '-' }}
                             </td>
                             <td class="px-6 py-4">
                                 {{ $item->satuan }}

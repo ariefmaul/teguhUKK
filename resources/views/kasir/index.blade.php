@@ -14,15 +14,29 @@
 
             <div class="grid grid-cols-4 gap-4" id="product-list">
                 @foreach ($barangs as $barang)
+                    @php
+                        $diskon = floatval($barang->diskon);
+                        $hargaAkhir = $barang->harga_jual;
+                        if ($diskon > 0) {
+                            $hargaAkhir = round($hargaAkhir * (1 - $diskon / 100));
+                        }
+                    @endphp
                     <div class="p-4 border rounded-xl hover:shadow cursor-pointer product-card "
                         data-id="{{ $barang->id_barang }}" data-nama="{{ strtolower($barang->nama_barang) }}"
                         data-barcode="{{ $barang->barcode }}" data-harga="{{ $barang->harga_jual }}"
-                        data-stok="{{ $barang->stok }}>
+                        data-diskon="{{ $diskon }}" data-stok="{{ $barang->stok }}">
 
                         <h4 class="font-semibold">
-                        {{ $barang->nama_barang }}</h4>
+                            {{ $barang->nama_barang }}</h4>
                         <p class="text-sm text-gray-500">
-                            Rp {{ number_format($barang->harga_jual) }}
+                            @if ($diskon > 0)
+                                <span class="line-through text-gray-400">Rp {{ number_format($barang->harga_jual) }}</span>
+                                <br>
+                            @endif
+                            Rp {{ number_format($hargaAkhir) }}
+                            @if ($diskon > 0)
+                                <span class="text-xs text-red-500">(-{{ $diskon }}%)</span>
+                            @endif
                         </p>
                         <p class="text-xs text-gray-400">
                             Stok: {{ $barang->stok }}
@@ -195,7 +209,14 @@
 
             let id = $(this).data('id');
             let nama = $(this).data('nama');
-            let harga = parseFloat($(this).data('harga'));
+            let harga = parseFloat($(this).data('harga')) || 0;
+            let diskon = parseFloat($(this).data('diskon')) || 0;
+
+            // harga setelah diskon
+            let hargaAkhir = harga;
+            if (diskon > 0) {
+                hargaAkhir = parseFloat((harga * (1 - diskon / 100)).toFixed(2));
+            }
 
             let item = cart.find(i => i.id == id);
 
@@ -209,7 +230,8 @@
                 cart.push({
                     id,
                     nama,
-                    harga,
+                    harga: hargaAkhir,
+                    diskon,
                     qty: 1
                 });
             }
@@ -231,7 +253,10 @@
         <div class="flex justify-between items-center mb-2">
             <div>
                 <div>${item.nama}</div>
-                <div class="text-xs text-gray-500">${item.qty} x Rp ${item.harga.toLocaleString()}</div>
+                <div class="text-xs text-gray-500">
+                    ${item.qty} x Rp ${item.harga.toLocaleString()}
+                    ${item.diskon && item.diskon > 0 ? `<span class="text-red-500">(-${item.diskon}%)</span>` : ''}
+                </div>
             </div>
             <div class="flex gap-1">
                 <button onclick="kurangiQty(${i})" class="px-2 bg-gray-200">-</button>
@@ -316,7 +341,7 @@
             let preview = '';
             cart.forEach(i => {
                 preview += `<div class="flex justify-between">
-            <span>${i.qty}x ${i.nama}</span>
+            <span>${i.qty}x ${i.nama}${i.diskon && i.diskon>0 ? ' (-'+i.diskon+'%)' : ''}</span>
             <span>Rp ${(i.qty*i.harga).toLocaleString()}</span>
         </div>`;
             });

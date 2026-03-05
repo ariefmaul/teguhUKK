@@ -121,52 +121,62 @@ class LaporanController extends Controller
     {
         $date = $request->date;
 
-        $penjualanQuery = \App\Models\Penjualan::with(['pelanggan', 'detailPenjualans.barang'])
-            ->when(auth()->user()->role?->nama_role === 'admin_sekolah', function ($q) {
-                $q->where('id_sekolah', auth()->user()->id_sekolah);
+        if (! $date) {
+            return back()->with('error', 'Tanggal tidak ditemukan.');
+        }
+
+        $user = auth()->user();
+
+        $penjualans = \App\Models\Penjualan::with(['pelanggan', 'detailPenjualans.barang'])
+            ->when($user->role?->nama_role === 'admin_sekolah', function ($q) use ($user) {
+                $q->where('id_sekolah', $user->id_sekolah);
             })
-            ->whereDate('tanggal_penjualan', $date);
+            ->whereDate('tanggal_penjualan', $date)
+            ->get();
 
-        $penjualans = $penjualanQuery->get();
-
-        // compute gross and net for each penjualan
         $penjualans = $penjualans->map(function ($penjualan) {
+
             $gross = $penjualan->detailPenjualans->sum(function ($d) {
                 return ($d->harga_jual ?? 0) * ($d->jumlah_barang ?? 0);
             });
+
             $net = $penjualan->detailPenjualans->sum(function ($d) {
                 $sell = $d->harga_jual ?? 0;
                 $cost = $d->barang->harga_beli ?? 0;
 
                 return ($sell - $cost) * ($d->jumlah_barang ?? 0);
             });
+
             $penjualan->gross = $gross;
             $penjualan->net = $net;
 
             return $penjualan;
         });
-        $query = DetailPenjualan::with(['barang', 'penjualan']);
-        $details = $query->get();
-        // group by tanggal penjualan (per day)
-        $grouped = $details->groupBy(function ($item) {
-            return optional($item->penjualan->tanggal_penjualan)->format('Y-m-d');
-        })->map(function ($items, $date) {
-            $revenue = $items->sum(function ($item) {
-                $sell = $item->harga_jual ?? 0;
-                $cost = $item->barang->harga_beli ?? 0;
 
-                return ($sell - $cost) * ($item->jumlah_barang ?? 0);
-            });
+        $details = \App\Models\DetailPenjualan::with(['barang', 'penjualan'])
+            ->whereHas('penjualan', function ($q) use ($date, $user) {
 
-            return (object) [
-                'date' => $date,
-                'revenue' => $revenue,
-            ];
+                $q->whereDate('tanggal_penjualan', $date);
+
+                if ($user->role?->nama_role === 'admin_sekolah') {
+                    $q->where('id_sekolah', $user->id_sekolah);
+                }
+            })
+            ->get();
+
+        $totalRevenue = $details->sum(function ($item) {
+
+            $sell = $item->harga_jual ?? 0;
+            $cost = $item->barang->harga_beli ?? 0;
+
+            return ($sell - $cost) * ($item->jumlah_barang ?? 0);
         });
 
-        $totalRevenue = $grouped->sum('revenue');
-
-        return view('super.laporan.pendapatan_detail', compact('penjualans', 'date', 'totalRevenue'));
+        return view('super.laporan.pendapatan_detail', compact(
+            'penjualans',
+            'date',
+            'totalRevenue'
+        ));
     }
 
     /**

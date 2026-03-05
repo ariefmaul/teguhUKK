@@ -2,19 +2,19 @@
 
 @section('content')
     <div class="p-6">
-        <h2 class="text-xl font-semibold mb-4">Laporan Penjualan</h2>
+        <h2 class="text-xl font-semibold mb-4  dark:text-gray-200">Laporan Penjualan</h2>
 
         <form method="get" class="mb-4 flex flex-wrap gap-3 items-end">
             <div>
-                <label class="text-sm">Dari</label>
+                <label class="text-sm dark:text-gray-200">Dari</label>
                 <input type="date" name="from" value="{{ request('from') }}" class="border px-2 py-1 rounded">
             </div>
             <div>
-                <label class="text-sm">Sampai</label>
+                <label class="text-sm dark:text-gray-200">Sampai</label>
                 <input type="date" name="to" value="{{ request('to') }}" class="border px-2 py-1 rounded">
             </div>
             <div>
-                <label class="text-sm">Cari</label>
+                <label class="text-sm dark:text-gray-200">Cari</label>
                 <input type="text" name="search" value="{{ request('search') }}" placeholder="No / Pelanggan"
                     class="border px-2 py-1 rounded">
             </div>
@@ -26,15 +26,15 @@
             </a>
         </form>
 
-        <div class="mb-3 font-semibold">
+        <div class="mb-3 font-semibold dark:text-gray-200">
             Total Pendapatan:
             <span class="text-green-600">
                 Rp {{ number_format($totalPendapatan, 0, ',', '.') }}
             </span>
         </div>
 
-        <table class="w-full text-sm border">
-            <thead class="bg-gray-100">
+        <table class="w-full text-sm border dark:bg-slate-800">
+            <thead class="bg-gray-100 dark:text-gray-200 dark:bg-slate-800">
                 <tr>
                     <th class="p-2 border">Nomor</th>
                     <th class="p-2 border">Tanggal</th>
@@ -49,7 +49,7 @@
             <tbody>
                 @if ($penjualans->count() == 0)
                     <tr>
-                        <td colspan="17" class="px-6 py-10 text-center">
+                        <td colspan="17" class="px-6 py-10 text-center dark:text-gray-200">
                             <div class="flex flex-col items-center justify-center space-y-3">
 
                                 <!-- Icon -->
@@ -78,7 +78,7 @@
                     </tr>
                 @else
                     @forelse ($penjualans as $p)
-                        <tr>
+                        <tr class="dark:text-gray-200">
                             <td class="p-2 border">{{ $p->id_penjualan }}</td>
                             <td class="p-2 border">{{ $p->created_at }}</td>
                             <td class="p-2 border">{{ $p->pelanggan->nama_pelanggan ?? 'Umum' }}</td>
@@ -87,10 +87,10 @@
                             <td class="p-2 border text-right">
                                 Rp {{ number_format($p->total_faktur, 0, ',', '.') }}
                             </td>
-                            <td class="p-2 border">
+                            <td class="p-2 border text-center">
                                 <a href="{{ route('kasir.invoice', $p->id_penjualan) }}" target="_blank"
-                                    class="text-blue-600 underline">
-                                    Cetak
+                                    class="text-blue-600 dark:text-white underline">
+                                    🖨️ Print
                                 </a>
                             </td>
                         </tr>

@@ -76,6 +76,7 @@ class BarangController extends Controller
             'barcode' => 'required|string|unique:tb_barang,barcode,NULL,id_barang,id_sekolah,'.auth()->user()->id_sekolah, // pastikan barcode unik hanya di sekolah user yang membuat barang
             'harga_beli' => 'required|numeric|min:0',
             'harga_jual' => 'required|numeric|min:0',
+            'diskon' => 'nullable|numeric|min:0|max:100',
             'stok' => 'required|integer|min:0',
             'satuan' => 'nullable|string|max:50',
 
@@ -107,6 +108,7 @@ class BarangController extends Controller
             'barcode' => $request->barcode,
             'harga_beli' => $request->harga_beli,
             'harga_jual' => $request->harga_jual,
+            'diskon' => $request->diskon ?: null,
             'stok' => $request->stok,
             'satuan' => $request->satuan,
             'id_sekolah' => auth()->user()->id_sekolah, // pastikan barang yang dibuat otomatis terkait dengan sekolah user yang membuat
@@ -154,6 +156,7 @@ class BarangController extends Controller
             'barcode' => 'required|string|unique:tb_barang,barcode,'.$barang->id_barang.',id_barang',
             'harga_beli' => 'required|numeric|min:0',
             'harga_jual' => 'required|numeric|min:0',
+            'diskon' => 'nullable|numeric|min:0|max:100',
             'stok' => 'required|integer|min:0',
             'satuan' => 'nullable|string|max:50',
 
@@ -166,6 +169,7 @@ class BarangController extends Controller
             'barcode' => $request->barcode,
             'harga_beli' => $request->harga_beli,
             'harga_jual' => $request->harga_jual,
+            'diskon' => $request->diskon ?: null,
             'stok' => $request->stok,
             'satuan' => $request->satuan,
             'id_sekolah' => auth()->user()->id_sekolah, // pastikan barang yang diupdate tetap terkait dengan sekolah user yang mengupdate

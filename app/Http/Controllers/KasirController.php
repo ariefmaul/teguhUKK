@@ -176,7 +176,19 @@ class KasirController extends Controller
                     throw new \Exception('Stok tidak cukup untuk '.$barang->nama_barang);
                 }
 
-                $subtotal = $item['qty'] * $item['harga'];
+                // determine discount percent from master barang
+                $hargaJual = $barang->harga_jual;
+                $diskon = 0;
+                if (!empty($barang->diskon)) {
+                    $diskon = floatval(str_replace('%', '', $barang->diskon));
+                }
+                // price after discount
+                $hargaSetelah = $hargaJual;
+                if ($diskon > 0) {
+                    $hargaSetelah = round($hargaJual * (1 - $diskon / 100), 2);
+                }
+
+                $subtotal = $item['qty'] * $hargaSetelah;
 
                 // Insert detail
                 DB::table('tb_detail_penjualan')->insert([
@@ -184,10 +196,10 @@ class KasirController extends Controller
                     'id_barang' => $item['id'],
                     'jumlah_barang' => $item['qty'],
                     'harga_beli' => 0,
-                    'harga_jual' => $item['harga'],
-                    'diskon_tipe' => 'nominal',
-                    'diskon_nilai' => 0,
-                    'diskon_nominal' => 0,
+                    'harga_jual' => $hargaSetelah,
+                    'diskon_tipe' => $diskon > 0 ? 'persen' : 'nominal',
+                    'diskon_nilai' => $diskon,
+                    'diskon_nominal' => $diskon > 0 ? round($hargaJual * ($diskon / 100) * $item['qty'], 2) : 0,
                     'subtotal' => $subtotal,
                     'created_at' => now(),
                     'updated_at' => now(),

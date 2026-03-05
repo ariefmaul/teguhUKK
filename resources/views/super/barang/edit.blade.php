@@ -107,6 +107,18 @@
                     @enderror
                 </div>
                 <div>
+                    <label for="diskon" class="block text-sm font-medium dark:text-slate-300 mb-1">Diskon (%)</label>
+                    <input type="number" name="diskon" id="diskon" min="0" max="100"
+                        class="w-full rounded-lg dark:bg-slate-800 border border-slate-700
+                       dark:text-white px-4 py-2
+                       focus:outline-none focus:ring-2 focus:ring-blue-500
+                       focus:border-blue-500 transition"
+                        placeholder="Masukkan diskon (persen)" value="{{ old('diskon', $barang->diskon) }}">
+                    @error('diskon')
+                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+                <div>
                     <label for="satuan" class="block text-sm font-medium dark:text-slate-300 mb-1">Satuan</label>
                     <input type="text" name="satuan" id="satuan"
                         class="w-full rounded-lg dark:bg-slate-800 border border-slate-700

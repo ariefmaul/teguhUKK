@@ -65,17 +65,27 @@
                     <th>Produk</th>
                     <th class="text-right">Qty</th>
                     <th class="text-right">Harga</th>
+                    <th class="text-right">Diskon</th>
                     <th class="text-right">Subtotal</th>
                 </tr>
             </thead>
             <tbody>
                 @foreach ($penjualan->detailPenjualans as $detail)
+                    @php
+                        $discText = '';
+                        if ($detail->diskon_tipe === 'persen' && $detail->diskon_nilai > 0) {
+                            $discText = $detail->diskon_nilai . '%';
+                        } elseif ($detail->diskon_nominal > 0) {
+                            $discText = 'Rp ' . number_format($detail->diskon_nominal, 0, ',', '.');
+                        }
+                    @endphp
                     <tr>
                         <td>{{ $detail->barang->nama_barang ?? '-' }}</td>
                         <td class="text-right">{{ $detail->jumlah_barang }}</td>
                         <td class="text-right">
                             Rp {{ number_format($detail->harga_jual, 0, ',', '.') }}
                         </td>
+                        <td class="text-right">{{ $discText }}</td>
                         <td class="text-right">
                             Rp {{ number_format($detail->subtotal, 0, ',', '.') }}
                         </td>

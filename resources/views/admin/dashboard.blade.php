@@ -7,34 +7,34 @@
 
         {{-- HEADER --}}
         <div>
-            <h1 class="text-2xl font-bold">Dashboard Admin</h1>
-            <p class="text-gray-500">
+            <h1 class="text-2xl font-bold dark:text-gray-200">Dashboard Admin</h1>
+            <p class="text-gray-500 dark:text-gray-300">
                 {{ auth()->user()->sekolah->nama_sekolah ?? '' }}
             </p>
         </div>
 
         {{-- INFO CARDS --}}
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-            <div class="bg-white p-4 rounded-xl shadow">
-                <p class="text-sm text-gray-500">Total Barang</p>
-                <h2 class="text-2xl font-bold">{{ $totalBarang }}</h2>
+            <div class="bg-white p-4 rounded-xl shadow dark:bg-slate-800">
+                <p class="text-sm text-gray-500 dark:text-gray-300">Total Barang</p>
+                <h2 class="text-2xl font-bold dark:text-gray-200">{{ $totalBarang }}</h2>
             </div>
 
-            <div class="bg-white p-4 rounded-xl shadow border-l-4 border-yellow-500">
-                <p class="text-sm text-gray-500">Stok Hampir Habis</p>
-                <h2 class="text-2xl font-bold">{{ $stokHabis }}</h2>
+            <div class="bg-white p-4 rounded-xl shadow border-l-4 border-yellow-500 dark:bg-slate-800">
+                <p class="text-sm text-gray-500 dark:text-gray-300">Stok Hampir Habis</p>
+                <h2 class="text-2xl font-bold dark:text-gray-200">{{ $stokHabis }}</h2>
             </div>
 
-            <div class="bg-white p-4 rounded-xl shadow border-l-4 border-green-500">
-                <p class="text-sm text-gray-500">Pembelian Hari Ini</p>
-                <h2 class="text-xl font-bold">
+            <div class="bg-white p-4 rounded-xl shadow border-l-4 border-green-500 dark:bg-slate-800">
+                <p class="text-sm text-gray-500 dark:text-gray-300">Pembelian Hari Ini</p>
+                <h2 class="text-xl font-bold dark:text-gray-200">
                     Rp {{ number_format($pembelianHariIni, 0, ',', '.') }}
                 </h2>
             </div>
 
-            <div class="bg-white p-4 rounded-xl shadow border-l-4 border-blue-500">
-                <p class="text-sm text-gray-500">Penjualan Hari Ini</p>
-                <h2 class="text-xl font-bold">
+            <div class="bg-white p-4 rounded-xl shadow border-l-4 border-blue-500 dark:bg-slate-800">
+                <p class="text-sm text-gray-500 dark:text-gray-300">Penjualan Hari Ini</p>
+                <h2 class="text-xl font-bold dark:text-gray-200">
                     Rp {{ number_format($penjualanHariIni, 0, ',', '.') }}
                 </h2>
             </div>
@@ -49,11 +49,11 @@
 
         {{-- TRANSAKSI TERBARU --}}
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="bg-white p-4 rounded-xl shadow">
-                <h4 class="font-semibold mb-2">Pembelian Terbaru</h4>
+            <div class="bg-white p-4 rounded-xl shadow dark:bg-slate-800">
+                <h4 class="font-semibold mb-2 dark:text-gray-200">Pembelian Terbaru</h4>
                 <ul class="text-sm space-y-1">
                     @foreach ($pembelianTerbaru as $p)
-                        <li class="flex justify-between">
+                        <li class="flex justify-between dark:text-gray-200">
                             <span>{{ $p->nomor_faktur }}</span>
                             <span>Rp {{ number_format($p->total_pembelian, 0, ',', '.') }}</span>
                         </li>
@@ -61,11 +61,11 @@
                 </ul>
             </div>
 
-            <div class="bg-white p-4 rounded-xl shadow">
-                <h4 class="font-semibold mb-2">Penjualan Terbaru</h4>
+            <div class="bg-white p-4 rounded-xl shadow dark:bg-slate-800">
+                <h4 class="font-semibold mb-2 dark:text-gray-200">Penjualan Terbaru</h4>
                 <ul class="text-sm space-y-1">
                     @foreach ($penjualanTerbaru as $p)
-                        <li class="flex justify-between">
+                        <li class="flex justify-between dark:text-gray-200">
                             <span>#{{ $p->id_penjualan }}</span>
                             <span>Rp {{ number_format($p->total_faktur, 0, ',', '.') }}</span>
                         </li>
