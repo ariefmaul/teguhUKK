@@ -43,6 +43,27 @@
                     @enderror
                 </div>
 
+                <div>
+                    <label for="no_telepon" class="block text-sm font-medium dark:text-slate-400">No. Telepon</label>
+                    <input type="text" name="no_telepon" id="no_telepon" value="{{ old('no_telepon') }}"
+                        class="mt-1 block w-full rounded-md dark:bg-slate-800 border border-slate-700 dark:text-white focus:ring-blue-500 focus:border-blue-500"
+                        placeholder="No. Telepon (opsional)">
+                    @error('no_telepon')
+                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label for="alamat_pelanggan" class="block text-sm font-medium dark:text-slate-400">Alamat
+                        Pelanggan</label>
+                    <textarea name="alamat_pelanggan" id="alamat_pelanggan" rows="3"
+                        class="mt-1 block w-full rounded-md dark:bg-slate-800 border border-slate-700 dark:text-white focus:ring-blue-500 focus:border-blue-500"
+                        placeholder="Alamat pelanggan (opsional)">{{ old('alamat_pelanggan') }}</textarea>
+                    @error('alamat_pelanggan')
+                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
 
 
                 <div class="flex items-center justify-end">

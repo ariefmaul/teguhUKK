@@ -59,7 +59,7 @@
                 <tbody>
                     @if ($grouped->count() == 0)
                         <tr>
-                            <td colspan="17" class="px-6 py-10 text-center">
+                            <td colspan="4" class="px-6 py-10 text-center">
                                 <div class="flex flex-col items-center justify-center space-y-3">
 
                                     <!-- Icon -->

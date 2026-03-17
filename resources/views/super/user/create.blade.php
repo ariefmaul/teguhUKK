@@ -126,11 +126,11 @@
 
                 <!-- Sekolah (Hidden by default) -->
                 <div id="sekolahField">
-                    <label class="block text-sm font-medium dark:text-slate-300 mb-1">
-                        Sekolah
-                    </label>
-
                     @if (auth()->user()->id_role == 1)
+                        <label class="block text-sm font-medium dark:text-slate-300 mb-1">
+                            Sekolah
+                        </label>
+
                         {{-- Super Admin bisa pilih --}}
                         <select name="id_sekolah"
                             class="w-full rounded-lg dark:bg-slate-800 border border-slate-700

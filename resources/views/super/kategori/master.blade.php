@@ -53,19 +53,21 @@
                     </div>
 
                 </div>
+                @if (auth()->user()->id_role !== 1)
+                    {{-- BUTTON TAMBAH --}}
+                    <div class="flex gap-3">
+                        <a href="{{ route('kelompokKategori.create') }}"
+                            class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow">
+                            + Kelompok
+                        </a>
 
-                {{-- BUTTON TAMBAH --}}
-                <div class="flex gap-3">
-                    <a href="{{ route('kelompokKategori.create') }}"
-                        class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow">
-                        + Kelompok
-                    </a>
+                        <a href="{{ route('kategori.create') }}"
+                            class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-xl shadow">
+                            + Kategori
+                        </a>
+                    </div>
+                @endif
 
-                    <a href="{{ route('kategori.create') }}"
-                        class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-xl shadow">
-                        + Kategori
-                    </a>
-                </div>
 
             </form>
         </div>
@@ -88,33 +90,38 @@
                     <table class="min-w-full text-sm">
                         <thead class="bg-slate-100 dark:bg-slate-700 text-xs uppercase text-slate-600 dark:text-slate-300 ">
                             <tr>
-                                <th class="px-5 py-3 text-left">No</th>
+                                <th class="px-3 py-3 text-left">No</th>
                                 <th class="px-5 py-3 text-left">Nama</th>
                                 @if (auth()->user()->role->id_role == 1)
-                                    <th class="px-5 py-3 text-left">Sekolah</th>
+                                    <th class="px-3 py-3 text-left">Sekolah</th>
+                                @elseif (auth()->user()->id_role !== 1)
+                                    <th class="px-8 py-3 text-center">Aksi</th>
                                 @endif
-                                <th class="px-5 py-3 text-center">Aksi</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y dark:divide-slate-700 dark:text-white">
                             @foreach ($kelompokKategori as $index => $item)
                                 <tr class="data-row hover:bg-slate-50 dark:hover:bg-slate-700 transition"
                                     data-search="{{ strtolower($item->nama) }}">
-                                    <td class="px-5 py-4">{{ $index + 1 }}</td>
+                                    <td class="px-3 py-4">{{ $index + 1 }}</td>
                                     <td class="px-5 py-4">{{ $item->nama }}</td>
                                     @if (auth()->user()->role->id_role == 1)
-                                        <td class="px-5 py-4">{{ $item->sekolah?->nama_sekolah ?? '-' }}</td>
+                                        <td class="px-3 py-4">{{ $item->sekolah?->nama_sekolah ?? '-' }}</td>
+                                    @elseif(auth()->user()->id_role !== 1)
+                                        <td class="px-7 py-4">
+                                            <div class="flex justify-center gap-2 flex-nowrap">
+                                                <a href="{{ route('kelompokKategori.edit', $item->id_kelompok_kategori) }}"
+                                                    class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white text-xs rounded-lg whitespace-nowrap">
+                                                    Edit
+                                                </a>
+                                                <button onclick="confirmDeleteKK('{{ $item->id_kelompok_kategori }}')"
+                                                    class="px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white text-xs rounded-lg whitespace-nowrap">
+                                                    Hapus
+                                                </button>
+                                            </div>
+                                        </td>
                                     @endif
-                                    <td class="px-5 py-4 text-center space-x-2">
-                                        <a href="{{ route('kelompokKategori.edit', $item->id_kelompok_kategori) }}"
-                                            class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white text-xs rounded-lg">
-                                            Edit
-                                        </a>
-                                        <button onclick="confirmDeleteKK('{{ $item->id_kelompok_kategori }}')"
-                                            class="px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white text-xs rounded-lg">
-                                            Hapus
-                                        </button>
-                                    </td>
+
                                 </tr>
                             @endforeach
                         </tbody>
@@ -141,8 +148,9 @@
                                 <th class="px-5 py-3 text-left">Nama</th>
                                 @if (auth()->user()->role->id_role == 1)
                                     <th class="px-5 py-3 text-left">Sekolah</th>
+                                @elseif (auth()->user()->id_role !== 1)
+                                    <th class="px-6 py-3 text-center">Aksi</th>
                                 @endif
-                                <th class="px-6 py-3 text-center">Aksi</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y dark:divide-slate-700 dark:text-white">
@@ -155,17 +163,20 @@
                                     @if (auth()->user()->role->id_role == 1)
                                         <td class="px-5 py-4">{{ $item->kelompokKategori?->sekolah?->nama_sekolah ?? '-' }}
                                         </td>
+                                    @elseif (auth()->user()->id_role !== 1)
+                                        <td class="px-6 py-4">
+                                            <div class="flex justify-center gap-2 flex-nowrap">
+                                                <a href="{{ route('kategori.edit', $item->id_kategori) }}"
+                                                    class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white text-xs rounded-lg whitespace-nowrap">
+                                                    Edit
+                                                </a>
+                                                <button onclick="confirmDeleteK('{{ $item->id_kategori }}')"
+                                                    class="px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white text-xs rounded-lg whitespace-nowrap">
+                                                    Hapus
+                                                </button>
+                                            </div>
+                                        </td>
                                     @endif
-                                    <td class="px-6 py-4 text-center space-x-2">
-                                        <a href="{{ route('kategori.edit', $item->id_kategori) }}"
-                                            class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white text-xs rounded-lg">
-                                            Edit
-                                        </a>
-                                        <button onclick="confirmDeleteK('{{ $item->id_kategori }}')"
-                                            class="px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white text-xs rounded-lg">
-                                            Hapus
-                                        </button>
-                                    </td>
 
                                 </tr>
                             @endforeach

@@ -112,7 +112,7 @@ class DetailPembelianController extends Controller
                 'id_sekolah' => Auth::user()->id_sekolah,
                 'id_supplier' => $request->id_supplier,
                 'id_user' => Auth::id(),
-                'nomor_faktur' => 'PB-'.date('YmdHis'),
+                'nomor_faktur' => Auth::user()->sekolah->kode_sekolah.'-'.date('YmdHis'),
                 'tanggal_pembelian' => $request->tanggal_pembelian,
                 'jenis_transaksi' => $request->jenis_transaksi,
                 'cara_bayar' => $request->cara_bayar,
@@ -130,7 +130,7 @@ class DetailPembelianController extends Controller
                 // if user didn't select an existing barang, maybe the barcode matches an existing record
                 if (empty($id_barang)) {
                     $barcode = $request->barcode_new[$i] ?? null;
-                    if (!empty($barcode)) {
+                    if (! empty($barcode)) {
                         $existing = Barang::where('id_sekolah', Auth::user()->id_sekolah)
                             ->where('barcode', $barcode)
                             ->first();

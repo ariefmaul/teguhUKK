@@ -5,20 +5,23 @@
 
             <!-- LEFT SECTION -->
             <div class="flex flex-col sm:flex-row sm:items-end gap-4 w-full">
-
-                <!-- BUTTON TAMBAH -->
-                <a href="{{ route('pelanggan.create') }}"
-                    class="inline-flex items-center justify-center px-4 py-2.5
+                @if (auth()->user()->id_role !== 1)
+                    <!-- BUTTON TAMBAH -->
+                    <a href="{{ route('pelanggan.create') }}"
+                        class="inline-flex items-center justify-center px-4 py-2.5
                        bg-green-600 hover:bg-green-700
                        text-white text-sm font-semibold
                        rounded-lg shadow-sm transition-all
                        focus:outline-none focus:ring-2 focus:ring-green-500">
-                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6">
-                        </path>
-                    </svg>
-                    Tambah Pelanggan
-                </a>
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 6v6m0 0v6m0-6h6m-6 0H6">
+                            </path>
+                        </svg>
+                        Tambah Pelanggan
+                    </a>
+                @endif
+
 
                 <!-- SEARCH -->
                 <div class="w-full sm:w-80">
@@ -104,6 +107,8 @@
                     <th class="px-6 py-3">No</th>
                     <th class="px-6 py-3">Kelompok Pelanggan</th>
                     <th class="px-6 py-3">Nama</th>
+                    <th class="px-6 py-3">No Telepon</th>
+                    <th class="px-6 py-3">Alamat</th>
                     @if (auth()->user()->role->id_role == 1)
                         <th class="px-6 py-3">Sekolah</th>
                     @endif
@@ -120,7 +125,7 @@
                 @endphp
                 @if ($pelanggan->count() == 0)
                     <tr>
-                        <td colspan="5" class="px-6 py-10 text-center">
+                        <td colspan="6" class="px-6 py-10 text-center">
                             <div class="flex flex-col items-center justify-center space-y-3">
 
                                 <!-- Icon -->
@@ -158,6 +163,12 @@
                             </td>
                             <td class="px-6 py-4">
                                 {{ $item->nama_pelanggan }}
+                            </td>
+                            <td class="px-6 py-4">
+                                {{ $item->no_telepon ?? '-' }}
+                            </td>
+                            <td class="px-6 py-4">
+                                {{ $item->alamat_pelanggan ?? '-' }}
                             </td>
                             @if (auth()->user()->role->id_role == 1)
                                 <td class="px-6 py-4">

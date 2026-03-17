@@ -281,7 +281,7 @@
                 <span>Management Barang</span>
             </a>
 
-            <a href="{{ route('masterPelanggan.index') }}"
+            {{-- <a href="{{ route('masterPelanggan.index') }}"
                 class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
                {{ request()->routeIs('masterPelanggan.*') ||
                request()->routeIs('pelanggan.*') ||
@@ -289,13 +289,35 @@
                    ? 'dark:bg-slate-800 dark:text-white bg-blue-600 text-sky-50'
                    : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-blue-400 hover:text-sky-50' }}">
 
-                @if (request()->routeIs('masterPelanggan.*') ||
-                        request()->routeIs('pelanggan.*') ||
-                        request()->routeIs('kelompok-pelanggan.*'))
+                @if (request()->routeIs('masterPelanggan.*') || request()->routeIs('pelanggan.*') || request()->routeIs('kelompok-pelanggan.*'))
                     <span class="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r"></span>
                 @endif
 
                 <span>Master Pelanggan</span>
+            </a> --}}
+            <a href="{{ route('kelompok-pelanggan.index') }}"
+                class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
+               {{ request()->routeIs('kelompok-pelanggan.*')
+                   ? 'dark:bg-slate-800 dark:text-white bg-blue-600 text-sky-50'
+                   : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-blue-400 hover:text-sky-50' }}">
+
+                @if (request()->routeIs('kelompok-pelanggan.*'))
+                    <span class="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r"></span>
+                @endif
+
+                <span>Kelompok Pelanggan</span>
+            </a>
+            <a href="{{ route('pelanggan.index') }}"
+                class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
+               {{ request()->routeIs('pelanggan.*')
+                   ? 'dark:bg-slate-800 dark:text-white bg-blue-600 text-sky-50'
+                   : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-blue-400 hover:text-sky-50' }}">
+
+                @if (request()->routeIs('pelanggan.*'))
+                    <span class="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r"></span>
+                @endif
+
+                <span>Management Pelanggan</span>
             </a>
 
 

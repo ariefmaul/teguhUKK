@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\SuperAdmin;
 
 use App\Http\Controllers\Controller;
+use App\Models\KelompokPelanggan;
 use App\Models\Pelanggan;
+use App\Models\Sekolah;
 use Illuminate\Http\Request;
 
 class PelangganController extends Controller
@@ -13,8 +15,51 @@ class PelangganController extends Controller
      */
     public function index(request $request)
     {
-        // redirect to unified master pelanggan page
-        return redirect()->route('masterPelanggan.index', $request->query());
+
+        $id_sekolah = $request->input('id_sekolah');
+        $searchKK = $request->input('search');
+        $searchK = $request->input('search');
+        $paginateKK = $request->input('paginate');
+        $paginateK = $request->input('paginate');
+
+        if (auth()->user()->id_role !== 1) {
+            $id_sekolah = auth()->user()->id_sekolah;
+        }
+
+        $sekolah = Sekolah::all();
+
+        $kelompok = KelompokPelanggan::with('sekolah')
+            ->when($id_sekolah, function ($query) use ($id_sekolah) {
+                return $query->where('id_sekolah', $id_sekolah);
+            })
+            ->when($searchKK, function ($query) use ($searchKK) {
+                return $query->where('nama', 'like', '%'.$searchKK.'%');
+            })
+            ->paginate($paginateKK ?? 10, ['*'], 'page');
+
+        $pelanggan = Pelanggan::with('kelompokPelanggan.sekolah')
+            ->when($id_sekolah, function ($query) use ($id_sekolah) {
+                return $query->whereHas('kelompokPelanggan', function ($q) use ($id_sekolah) {
+                    $q->where('id_sekolah', $id_sekolah);
+                });
+            })
+            ->when($searchK, function ($query) use ($searchK) {
+                return $query->where('nama_pelanggan', 'like', '%'.$searchK.'%');
+            })
+            ->paginate($paginateK ?? 10, ['*'], 'page');
+
+        return view('super.pelanggan.index', compact(
+            'kelompok',
+            'pelanggan',
+            'sekolah',
+            'id_sekolah',
+            'searchKK',
+            'searchK',
+            'paginateKK',
+            'paginateK'
+        ));
+
+        // return redirect()->route('masterPelanggan.index', $request->query());
     }
 
     /**
@@ -40,13 +85,15 @@ class PelangganController extends Controller
         $request->validate([
             'nama_pelanggan' => 'required|string|max:255',
             'id_kelompok_pelanggan' => 'required|exists:tb_kelompok_pelanggan,id_kelompok_pelanggan',
-
+            'no_telepon' => 'nullable|string|max:50',
+            'alamat_pelanggan' => 'nullable|string|max:500',
         ]);
 
         Pelanggan::create([
             'nama_pelanggan' => $request->nama_pelanggan,
             'id_kelompok_pelanggan' => $request->id_kelompok_pelanggan,
-
+            'no_telepon' => $request->no_telepon,
+            'alamat_pelanggan' => $request->alamat_pelanggan,
             'created_by' => auth()->id(),
         ]);
 
@@ -85,14 +132,16 @@ class PelangganController extends Controller
         $request->validate([
             'nama_pelanggan' => 'required|string|max:255',
             'id_kelompok_pelanggan' => 'required|exists:tb_kelompok_pelanggan,id_kelompok_pelanggan',
-
+            'no_telepon' => 'nullable|string|max:50',
+            'alamat_pelanggan' => 'nullable|string|max:500',
         ]);
 
         $kategori = \App\Models\Pelanggan::findOrFail($id);
         $kategori->update([
             'nama_pelanggan' => $request->nama_pelanggan,
             'id_kelompok_pelanggan' => $request->id_kelompok_pelanggan,
-
+            'no_telepon' => $request->no_telepon,
+            'alamat_pelanggan' => $request->alamat_pelanggan,
         ]);
 
         return redirect()->route('masterPelanggan.index')->with('success', 'Data berhasil diupdate');
@@ -104,6 +153,11 @@ class PelangganController extends Controller
     public function destroy(string $id)
     {
         $pelanggan = \App\Models\Pelanggan::findOrFail($id);
+        $pelanggan->update([
+            'is_delete' => 1,
+            'deleted_at' => now(),
+            'deleted_by' => auth()->id(),
+        ]);
         $pelanggan->delete();
 
         return redirect()->route('masterPelanggan.index')->with('success', 'Data berhasil dihapus');

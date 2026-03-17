@@ -54,26 +54,29 @@
 
                 </div>
 
-                {{-- BUTTON TAMBAH --}}
-                <div class="flex gap-3">
-                    <a href="{{ route('kelompok-pelanggan.create') }}"
-                        class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow">
-                        + Kelompok
-                    </a>
+                @if (auth()->user()->id_role !== 1)
+                    {{-- BUTTON TAMBAH --}}
+                    <div class="flex gap-3">
+                        <a href="{{ route('kelompok-pelanggan.create') }}"
+                            class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow">
+                            + Kelompok
+                        </a>
 
-                    <a href="{{ route('pelanggan.create') }}"
-                        class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-xl shadow">
-                        + Pelanggan
-                    </a>
-                </div>
+                        <a href="{{ route('pelanggan.create') }}"
+                            class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-xl shadow">
+                            + Pelanggan
+                        </a>
+                    </div>
+                @endif
+
 
             </form>
         </div>
 
-    @if (session('success'))
-        <div class="mb-4 px-4 py-3 rounded-lg bg-green-600 text-white">
-            {{ session('success') }}
-        </div>
+        @if (session('success'))
+            <div class="mb-4 px-4 py-3 rounded-lg bg-green-600 text-white">
+                {{ session('success') }}
+            </div>
         @endif
         {{-- DATA GRID --}}
         <div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
@@ -92,8 +95,10 @@
                                 <th class="px-5 py-3 text-left">Nama</th>
                                 @if (auth()->user()->role->id_role == 1)
                                     <th class="px-5 py-3 text-left">Sekolah</th>
+                                @elseif (auth()->user()->id_role !== 1)
+                                    <th class="px-6 py-3 text-center">Aksi</th>
                                 @endif
-                                <th class="px-5 py-3 text-center">Aksi</th>
+
                             </tr>
                         </thead>
                         <tbody class="divide-y dark:divide-slate-700">
@@ -104,17 +109,21 @@
                                     <td class="px-5 py-4">{{ $item->nama }}</td>
                                     @if (auth()->user()->role->id_role == 1)
                                         <td class="px-5 py-4">{{ $item->sekolah?->nama_sekolah ?? '-' }}</td>
+                                    @elseif (auth()->user()->role->id_role !== 1)
+                                        <td class="px-6 py-4">
+                                            <div class="flex justify-center gap-2 flex-nowrap">
+                                                <a href="{{ route('kelompok-pelanggan.edit', $item->id_kelompok_pelanggan) }}"
+                                                    class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white text-xs rounded-lg">
+                                                    Edit
+                                                </a>
+                                                <button onclick="confirmDeleteKK('{{ $item->id_kelompok_pelanggan }}')"
+                                                    class="px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white text-xs rounded-lg">
+                                                    Hapus
+                                                </button>
+                                            </div>
+                                        </td>
                                     @endif
-                                    <td class="px-5 py-4 text-center space-x-2">
-                                        <a href="{{ route('kelompok-pelanggan.edit', $item->id_kelompok_pelanggan) }}"
-                                            class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white text-xs rounded-lg">
-                                            Edit
-                                        </a>
-                                        <button onclick="confirmDeleteKK('{{ $item->id_kelompok_pelanggan }}')"
-                                            class="px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white text-xs rounded-lg">
-                                            Hapus
-                                        </button>
-                                    </td>
+
                                 </tr>
                             @endforeach
                         </tbody>
@@ -141,8 +150,10 @@
                                 <th class="px-5 py-3 text-left">Nama</th>
                                 @if (auth()->user()->role->id_role == 1)
                                     <th class="px-5 py-3 text-left">Sekolah</th>
+                                @elseif (auth()->user()->role->id_role !== 1)
+                                    <th class="px-6 py-3 text-center">Aksi</th>
                                 @endif
-                                <th class="px-5 py-3 text-center">Aksi</th>
+
                             </tr>
                         </thead>
                         <tbody class="divide-y dark:divide-slate-700">
@@ -153,19 +164,24 @@
                                     <td class="px-5 py-4">{{ $item->kelompokPelanggan?->nama ?? '-' }}</td>
                                     <td class="px-5 py-4">{{ $item->nama_pelanggan }}</td>
                                     @if (auth()->user()->role->id_role == 1)
-                                        <td class="px-5 py-4">{{ $item->kelompokPelanggan?->sekolah?->nama_sekolah ?? '-' }}
+                                        <td class="px-5 py-4">
+                                            {{ $item->kelompokPelanggan?->sekolah?->nama_sekolah ?? '-' }}
+                                        </td>
+                                    @elseif (auth()->user()->role->id_role !== 1)
+                                        <td class="px-6 py-4">
+                                            <div class="flex justify-center gap-2 flex-nowrap">
+                                                <a href="{{ route('pelanggan.edit', $item->id_pelanggan) }}"
+                                                    class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white text-xs rounded-lg">
+                                                    Edit
+                                                </a>
+                                                <button onclick="confirmDeleteK('{{ $item->id_pelanggan }}')"
+                                                    class="px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white text-xs rounded-lg">
+                                                    Hapus
+                                                </button>
+                                            </div>
                                         </td>
                                     @endif
-                                    <td class="px-5 py-4 text-center space-x-2">
-                                        <a href="{{ route('pelanggan.edit', $item->id_pelanggan) }}"
-                                            class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white text-xs rounded-lg">
-                                            Edit
-                                        </a>
-                                        <button onclick="confirmDeleteK('{{ $item->id_pelanggan }}')"
-                                            class="px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white text-xs rounded-lg">
-                                            Hapus
-                                        </button>
-                                    </td>
+
                                 </tr>
                             @endforeach
                         </tbody>
