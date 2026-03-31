@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Auth;
 
+use App\Models\User;
 use Illuminate\Auth\Events\Lockout;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
@@ -49,11 +50,20 @@ class LoginRequest extends FormRequest
             ]);
         }
 
+        $user = Auth::user();
+        if ($user && $user->sekolah && ! $user->sekolah->is_active) {
+            Auth::logout();
+            throw ValidationException::withMessages([
+                'email' => 'Sekolah tidak aktif, tidak dapat login.',
+            ]);
+        }
+
         RateLimiter::clear($this->throttleKey());
     }
 
     /**
-     * Ensure the login request is not rate limited.
+     * Ensure the login request is
+     *  not rate limited.
      *
      * @throws \Illuminate\Validation\ValidationException
      */
