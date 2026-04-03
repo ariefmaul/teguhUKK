@@ -219,11 +219,11 @@
                             <td class="px-6 py-4">
                                 {{ $item->satuan }}
                             </td>
-                            <td class="px-6 py-4">
+                            <td class="px-6 py-4 ">
                                 {{-- <span class="text-xs text-gray-500">{{ $item->is_active ? 'Aktif' : 'Tidak Aktif' }}</span><br> --}}
                                 <label class="relative inline-flex items-center cursor-pointer toggle-label"
                                     data-id="{{ $item->id_barang }}">
-                                    <input type="checkbox" class="sr-only toggle-active-barang"
+                                    <input type="checkbox" class="sr-only toggle-active-barang "
                                         data-id="{{ $item->id_barang }}" {{ $item->is_active ? 'checked' : '' }}>
                                     <div
                                         class="toggle-bg w-14 h-7 rounded-full transition-colors {{ $item->is_active == 1 ? 'bg-green-500' : 'bg-red-500' }}">

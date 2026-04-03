@@ -81,7 +81,7 @@
             </div>
 
             <button id="btn-proses" class="bg-green-600 text-white py-2 rounded-xl hover:bg-green-700 mt-3">
-                Bayar
+                Bayar (F9)
             </button>
 
         </div>
@@ -127,7 +127,7 @@
             <div class="flex justify-end gap-2 mt-2">
                 <button id="btn-batal" class="px-4 py-2 bg-gray-200 rounded-xl">Batal</button>
                 <button id="btn-lanjut" class="px-4 py-2 bg-slate-900 text-white rounded-xl">
-                    Simpan & Cetak
+                    Simpan & Cetak (F10)
                 </button>
             </div>
         </div>
@@ -140,6 +140,31 @@
 
 @section('scripts')
     <script>
+        $(document).on('keydown', function(e) {
+
+            // F9 = Proses Bayar
+            if (e.key === 'F9') {
+                e.preventDefault();
+                $('#btn-proses').click();
+            }
+
+            // F10 = Simpan & Cetak
+            if (e.key === 'F10') {
+                e.preventDefault();
+                $('#btn-lanjut').click();
+            }
+
+            // ESC = Tutup Modal
+            if (e.key === 'Escape') {
+                $('#modalPelanggan').addClass('hidden');
+            }
+
+        });
+        $('#bayar-input').on('keypress', function(e) {
+            if (e.which == 13) { // 13 = Enter
+                $('#btn-proses').click();
+            }
+        });
         $(document).ready(function() {
 
             const $search = $('#search-product');

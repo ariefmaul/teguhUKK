@@ -18,9 +18,15 @@
             <h1 class="text-lg font-bold dark:text-white tracking-wide">
                 POS Koperasi
             </h1>
-            <p class="text-xs dark:text-slate-400 mt-1">
-                {{ auth()->user()->sekolah->nama_sekolah }}
-            </p>
+            @if (auth()->user()->role->nama_role === 'super_admin')
+                <p class="text-xs dark:text-slate-400 mt-1">
+                    {{ auth()->user()->name }}
+                </p>
+            @else
+                <p class="text-xs dark:text-slate-400 mt-1">
+                    {{ auth()->user()->sekolah->nama_sekolah }}
+                </p>
+            @endif
         </div>
     </div>
 
@@ -84,6 +90,18 @@
                 @endif
 
                 <span>Master Kategori</span>
+            </a>
+            <a href="{{ route('barang.index') }}"
+                class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
+               {{ request()->routeIs('barang.*')
+                   ? 'dark:bg-slate-800 dark:text-white bg-blue-600 text-sky-50'
+                   : 'dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white hover:bg-blue-400 hover:text-sky-50' }}">
+
+                @if (request()->routeIs('barang.*'))
+                    <span class="absolute left-0 top-0 h-full w-1 bg-blue-500 rounded-r"></span>
+                @endif
+
+                <span>Management Barang</span>
             </a>
             <a href="{{ route('masterPelanggan.index') }}"
                 class="group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition relative
