@@ -1,34 +1,54 @@
 @extends('layouts.super')
 
 @section('content')
-    <div class="space-y-6">
+    <div class="space-y-8">
 
-        {{-- 1. Greeting --}}
-        <div class="dark:bg-slate-900 border dark:border-slate-700 rounded-2xl p-6 shadow">
-            <h1 class="text-2xl font-bold dark:text-white">
-                Halo, {{ auth()->user()->nama_lengkap }}
-            </h1>
-            <p class="dark:text-slate-400 text-sm">
-                {{ now()->translatedFormat('l, d F Y') }}
-            </p>
+        {{-- 1. HERO SECTION --}}
+        <div
+            class="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 rounded-3xl shadow-2xl p-8 text-white border border-blue-400 border-opacity-30">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-5xl font-bold mb-2">👋 Halo, {{ auth()->user()->nama_lengkap }}</h1>
+                    <p class="text-blue-100 text-lg">{{ now()->translatedFormat('l, d F Y') }}</p>
+                </div>
+                <div class="hidden lg:block text-8xl opacity-20">📊</div>
+            </div>
         </div>
 
-        {{-- 2. Statistik --}}
+        {{-- 2. STATISTIK CARDS --}}
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
 
-            <div class="dark:bg-slate-800 p-5 rounded-xl border shadow dark:border-slate-700">
-                <p class="dark:text-slate-400 text-sm">Total Sekolah</p>
-                <h2 class="text-2xl font-bold dark:text-white">{{ $totalSekolah }}</h2>
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 hover:shadow-xl transition">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-14 h-14 bg-blue-100 rounded-2xl flex items-center justify-center">
+                        <span class="text-2xl">🏫</span>
+                    </div>
+                    <div class="text-blue-600 text-sm font-bold">Total</div>
+                </div>
+                <p class="text-gray-600 text-sm mb-1">Total Sekolah</p>
+                <h2 class="text-4xl font-bold text-gray-900">{{ $totalSekolah }}</h2>
             </div>
 
-            <div class="dark:bg-slate-800 p-5 rounded-xl border shadow dark:border-slate-700">
-                <p class="dark:text-slate-400 text-sm">Total User</p>
-                <h2 class="text-2xl font-bold dark:text-white">{{ $totalUser }}</h2>
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 hover:shadow-xl transition">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-14 h-14 bg-indigo-100 rounded-2xl flex items-center justify-center">
+                        <span class="text-2xl">👥</span>
+                    </div>
+                    <div class="text-indigo-600 text-sm font-bold">Total</div>
+                </div>
+                <p class="text-gray-600 text-sm mb-1">Total User</p>
+                <h2 class="text-4xl font-bold text-gray-900">{{ $totalUser }}</h2>
             </div>
 
-            <div class="dark:bg-slate-800 p-5 rounded-xl border shadow dark:border-slate-700">
-                <p class="dark:text-slate-400 text-sm">Total Barang</p>
-                <h2 class="text-2xl font-bold dark:text-white">{{ $totalBarang }}</h2>
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 hover:shadow-xl transition">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-14 h-14 bg-purple-100 rounded-2xl flex items-center justify-center">
+                        <span class="text-2xl">📦</span>
+                    </div>
+                    <div class="text-purple-600 text-sm font-bold">Total</div>
+                </div>
+                <p class="text-gray-600 text-sm mb-1">Total Barang</p>
+                <h2 class="text-4xl font-bold text-gray-900">{{ $totalBarang }}</h2>
             </div>
 
         </div>
@@ -45,27 +65,45 @@
         <div class="grid md:grid-cols-2 gap-6">
 
             {{-- User Terbaru --}}
-            <div class="dark:bg-slate-900 border dark:border-slate-700 rounded-2xl p-6 shadow">
-                <h2 class="dark:text-white font-semibold mb-4">User Terbaru</h2>
-                @foreach ($userTerbaru as $user)
-                    <div
-                        class="flex justify-between text-sm dark:text-slate-300 border-b border-blue-100 dark:border-slate-700 pb-2 mb-2">
-                        <span>{{ $user->name }}</span>
-                        <span>{{ $user->created_at->format('d M Y') }}</span>
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center">
+                        <span class="text-xl">👤</span>
                     </div>
-                @endforeach
+                    <h2 class="text-xl font-bold text-gray-900">User Terbaru</h2>
+                </div>
+                <div class="space-y-3">
+                    @forelse ($userTerbaru as $user)
+                        <div
+                            class="flex items-center justify-between p-3 bg-blue-50 rounded-lg hover:bg-blue-100 transition">
+                            <span class="font-medium text-gray-900">{{ $user->name }}</span>
+                            <span class="text-xs text-gray-500">{{ $user->created_at->format('d M Y') }}</span>
+                        </div>
+                    @empty
+                        <p class="text-gray-500 text-center py-4">Tidak ada data</p>
+                    @endforelse
+                </div>
             </div>
 
             {{-- Sekolah Terbaru --}}
-            <div class="dark:bg-slate-900 dark:border border-slate-700 rounded-2xl p-6 shadow">
-                <h2 class="dark:text-white font-semibold mb-4">Sekolah Terbaru</h2>
-                @foreach ($sekolahTerbaru as $sekolah)
-                    <div
-                        class="flex justify-between text-sm dark:text-slate-300 border-b dark:border-slate-700 border-blue-100 pb-2 mb-2">
-                        <span>{{ $sekolah->nama_sekolah }}</span>
-                        <span>{{ $sekolah->created_at->format('d M Y') }}</span>
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 bg-indigo-100 rounded-2xl flex items-center justify-center">
+                        <span class="text-xl">🏫</span>
                     </div>
-                @endforeach
+                    <h2 class="text-xl font-bold text-gray-900">Sekolah Terbaru</h2>
+                </div>
+                <div class="space-y-3">
+                    @forelse ($sekolahTerbaru as $sekolah)
+                        <div
+                            class="flex items-center justify-between p-3 bg-indigo-50 rounded-lg hover:bg-indigo-100 transition">
+                            <span class="font-medium text-gray-900">{{ $sekolah->nama_sekolah }}</span>
+                            <span class="text-xs text-gray-500">{{ $sekolah->created_at->format('d M Y') }}</span>
+                        </div>
+                    @empty
+                        <p class="text-gray-500 text-center py-4">Tidak ada data</p>
+                    @endforelse
+                </div>
             </div>
 
         </div>

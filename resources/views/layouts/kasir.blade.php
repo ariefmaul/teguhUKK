@@ -27,29 +27,31 @@
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 </head>
 
-<body class="font-sans antialiased bg-gray-50 dark:bg-gray-900">
+<body class="font-sans antialiased bg-gradient-to-br from-blue-50 via-white to-purple-50">
     <div x-data="{ sidebarOpen: false }" class="flex h-screen overflow-hidden">
 
         {{-- Sidebar --}}
         @include('layouts.sidebar')
 
         {{-- Content Area --}}
-        <div class="flex-1 flex flex-col overflow-hidden">
+        <div class="flex-1 flex flex-col overflow-hidden lg:ml-72">
 
             {{-- Mobile Header --}}
-            <div class="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 lg:hidden">
+            <div class="bg-white/90 backdrop-blur-lg border-b border-white/20 lg:hidden shadow-lg">
                 <div class="px-4 sm:px-6">
                     <div class="flex items-center justify-between h-16">
                         <button @click="sidebarOpen = true"
-                            class="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white p-2 -ml-2">
+                            class="text-gray-600 hover:text-gray-900 p-2 -ml-2 rounded-xl hover:bg-gray-100 transition-all duration-200">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M4 6h16M4 12h16M4 18h16"></path>
                             </svg>
                         </button>
-                        <span class="text-lg font-bold text-gray-800 dark:text-white">POS Sekolah</span>
+                        <span
+                            class="text-lg font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">POS
+                            Sekolah</span>
                         <a href="{{ route('profile.edit') }}"
-                            class="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white p-2 -mr-2">
+                            class="text-gray-600 hover:text-gray-900 p-2 -mr-2 rounded-xl hover:bg-gray-100 transition-all duration-200">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
@@ -61,7 +63,7 @@
 
             {{-- Header Optional --}}
             @isset($header)
-                <header class="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+                <header class="bg-white/90 backdrop-blur-lg border-b border-white/20 shadow-lg">
                     <div class="max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8">
                         {{ $header }}
                     </div>
@@ -117,16 +119,15 @@
         });
 
         const getSwalTheme = () => {
-            const isDark = document.documentElement.classList.contains('dark');
             return {
-                background: isDark ? '#1f2937' : '#ffffff', // gray-800 vs white
-                color: isDark ? '#f9fafb' : '#111827', // gray-50 vs gray-900
-                confirmButtonColor: '#dc2626', // red-600
-                cancelButtonColor: '#4b5563', // gray-600
+                background: '#ffffff',
+                color: '#111827',
+                confirmButtonColor: '#dc2626',
+                cancelButtonColor: '#4b5563',
             };
         };
         @if (session('error'))
-            const theme = getSwalTheme(); // Fungsi yang kita buat tadi
+            const theme = getSwalTheme();
             Swal.fire({
                 icon: 'error',
                 title: 'Waduh!',

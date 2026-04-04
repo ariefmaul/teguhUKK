@@ -3,24 +3,41 @@
 @section('title', 'Tambah Pembelian')
 
 @section('content')
-    <div class="max-w-7xl mx-auto p-6">
-
-        {{-- HEADER --}}
-        <div class="mb-6">
-            <h1 class="text-2xl font-bold text-gray-800 dark:text-gray-200">🧾 Tambah Pembelian</h1>
-            <p class="text-sm text-gray-500 dark:text-gray-300">Input data pembelian barang</p>
+    <!-- Hero Section -->
+    <div class="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-3xl p-8 mb-6 text-white shadow-lg">
+        <div class="flex items-center gap-4">
+            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                    stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M12 6v12m-3-3h6m-6 0a3 3 0 103 3m3-3a3 3 0 11-3-3m-3 3V9a3 3 0 006 0v3" />
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-3xl font-bold mb-2">🧾 Tambah Pembelian</h1>
+                <p class="text-blue-100">Input data pembelian barang dari supplier</p>
+            </div>
         </div>
+    </div>
 
+    <div class="max-w-7xl mx-auto">
         <form action="{{ route('pembelian.store') }}" method="POST">
             @csrf
 
             {{-- ERROR GLOBAL --}}
             @if ($errors->any())
-                <div class="mb-6 rounded-lg bg-red-50 border border-red-200 p-4">
-                    <div class="text-sm font-semibold text-red-700 mb-2">
-                        Terjadi kesalahan:
+                <div class="mb-6 rounded-2xl bg-red-50 border border-red-200 p-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-red-600" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-sm font-bold text-red-700">⚠️ Terjadi kesalahan:</h3>
                     </div>
-                    <ul class="list-disc list-inside text-sm text-red-600 space-y-1">
+                    <ul class="list-disc list-inside text-sm text-red-600 space-y-1 ml-11">
                         @foreach ($errors->all() as $error)
                             <li>{{ $error }}</li>
                         @endforeach
@@ -29,13 +46,21 @@
             @endif
 
             {{-- HEADER PEMBELIAN --}}
-            <div class="bg-white rounded-xl shadow p-6 mb-6 dark:text-gray-300 dark:bg-slate-800">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 mb-6">
+                <h2 class="text-lg font-semibold mb-6 text-gray-800 flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-blue-600" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    Header Pembelian
+                </h2>
 
-                    <div>
-                        <label class="block text-sm font-semibold mb-1">Supplier</label>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-gray-700">🏢 Supplier</label>
                         <select name="id_supplier" required
-                            class="w-full rounded-lg {{ $errors->has('id_supplier') ? 'border-red-500' : 'border-gray-300 dark:bg-slate-900 dark:border-slate-700 ' }} focus:ring-indigo-500 focus:border-indigo-500 dark:bg-slate-900 dark:border-gray-700">
+                            class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors bg-white">
                             <option value="">-- Pilih Supplier --</option>
                             @foreach ($supplier as $s)
                                 <option value="{{ $s->id_supplier }}"
@@ -49,21 +74,22 @@
                         @enderror
                     </div>
 
-                    <div>
-                        <label class="block text-sm font-semibold mb-1">Tanggal Pembelian</label>
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-gray-700">📅 Tanggal Pembelian</label>
                         <input type="date" name="tanggal_pembelian" required value="{{ old('tanggal_pembelian') }}"
-                            class="w-full rounded-lg {{ $errors->has('tanggal_pembelian') ? 'border-red-500' : 'border-gray-300 dark:bg-slate-900 dark:border-slate-700 ' }} focus:ring-indigo-500 focus:border-indigo-500 dark:bg-slate-900 dark:border-slate-700 ">
+                            class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors bg-white">
                         @error('tanggal_pembelian')
                             <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
                         @enderror
                     </div>
 
-                    <div>
-                        <label class="block text-sm font-semibold mb-1">Jenis Transaksi</label>
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-gray-700">💳 Jenis Transaksi</label>
                         <select name="jenis_transaksi" required
-                            class="w-full rounded-lg {{ $errors->has('jenis_transaksi') ? 'border-red-500' : 'border-gray-300 dark:bg-slate-900 dark:border-slate-700 ' }} focus:ring-indigo-500 focus:border-indigo-500 dark:bg-slate-900 dark:border-slate-700 ">
-                            <option value="tunai" {{ old('jenis_transaksi') == 'tunai' ? 'selected' : '' }}>Tunai</option>
-                            <option value="kredit" {{ old('jenis_transaksi') == 'kredit' ? 'selected' : '' }}>Kredit
+                            class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors bg-white">
+                            <option value="tunai" {{ old('jenis_transaksi') == 'tunai' ? 'selected' : '' }}>💵 Tunai
+                            </option>
+                            <option value="kredit" {{ old('jenis_transaksi') == 'kredit' ? 'selected' : '' }}>💳 Kredit
                             </option>
                         </select>
                         @error('jenis_transaksi')
@@ -71,42 +97,49 @@
                         @enderror
                     </div>
 
-                    <div>
-                        <label class="block text-sm font-semibold mb-1">Cara Bayar</label>
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-gray-700">💰 Cara Bayar</label>
                         <input type="text" name="cara_bayar" value="{{ old('cara_bayar') }}"
                             placeholder="Cash / Transfer"
-                            class="w-full rounded-lg {{ $errors->has('cara_bayar') ? 'border-red-500' : 'border-gray-300 dark:bg-slate-900 dark:border-slate-700 ' }} focus:ring-indigo-500 focus:border-indigo-500 dark:bg-slate-900 dark:border-slate-700 ">
+                            class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors bg-white">
                         @error('cara_bayar')
                             <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
                         @enderror
                     </div>
 
-                    <div class="md:col-span-2">
-                        <label class="block text-sm font-semibold mb-1">Catatan</label>
-                        <textarea name="note" rows="2"
-                            class="w-full rounded-lg {{ $errors->has('note') ? 'border-red-500' : 'border-gray-300 dark:bg-slate-900 dark:border-slate-700 ' }} focus:ring-indigo-500 focus:border-indigo-500 dark:bg-slate-900 dark:border-slate-700 ">{{ old('note') }}</textarea>
+                    <div class="md:col-span-2 space-y-2">
+                        <label class="block text-sm font-semibold text-gray-700">📝 Catatan</label>
+                        <textarea name="note" rows="3"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors bg-white resize-none"
+                            placeholder="Tambahkan catatan jika diperlukan...">{{ old('note') }}</textarea>
                         @error('note')
                             <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
                         @enderror
                     </div>
-
                 </div>
             </div>
 
             {{-- DETAIL PEMBELIAN --}}
-            <div class="bg-white rounded-xl shadow p-6 dark:bg-slate-800 dark:text-gray-200">
-                <h2 class="text-lg font-semibold mb-4 dark:bg-slate-800">📦 Detail Barang</h2>
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 mb-6">
+                <h2 class="text-lg font-semibold mb-6 text-gray-800 flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-blue-600" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                    </svg>
+                    Detail Barang
+                </h2>
 
                 <div class="overflow-x-auto">
-                    <table class="min-w-full text-sm border dark:border-slate-700 " id="tabel-barang">
-                        <thead class="bg-gray-100 dark:bg-slate-800">
+                    <table class="min-w-full text-sm border-collapse" id="tabel-barang">
+                        <thead class="bg-gradient-to-r from-blue-50 to-indigo-50 border-b border-gray-200">
                             <tr>
-                                <th class="px-3 py-2 text-left">Barang</th>
-                                <th class="px-3 py-2 text-center w-28">Jumlah</th>
-                                <th class="px-3 py-2 text-center w-32">Satuan</th>
-                                <th class="px-3 py-2 text-right w-40">Harga Beli</th>
-                                <th class="px-3 py-2 text-right w-40">Subtotal</th>
-                                <th class="px-3 py-2 text-center w-16">Aksi</th>
+                                <th class="px-4 py-4 text-left font-semibold text-gray-700">📦 Barang</th>
+                                <th class="px-4 py-4 text-center font-semibold text-gray-700 w-28">🔢 Jumlah</th>
+                                <th class="px-4 py-4 text-center font-semibold text-gray-700 w-32">📏 Satuan</th>
+                                <th class="px-4 py-4 text-right font-semibold text-gray-700 w-40">💰 Harga Beli</th>
+                                <th class="px-4 py-4 text-right font-semibold text-gray-700 w-40">🧮 Subtotal</th>
+                                <th class="px-4 py-4 text-center font-semibold text-gray-700 w-16">⚙️ Aksi</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -116,21 +149,19 @@
                             @endphp
 
                             @for ($i = 0; $i < $rowCount; $i++)
-                                <tr class="border-t dark:border-slate-700  barang-row">
-                                    <td class="px-3 py-2">
+                                <tr class="border-t border-gray-100 hover:bg-blue-50 transition-colors barang-row">
+                                    <td class="px-4 py-4">
                                         <input type="text" name="nama_barang[]" value="{{ old('nama_barang.' . $i) }}"
-                                            class="barang-name w-full rounded-lg border-gray-300 dark:bg-slate-900 dark:border-slate-700 "
+                                            class="barang-name w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors mb-2"
                                             list="barang-list" placeholder="Nama Barang">
 
                                         <input type="hidden" name="id_barang[]" value="{{ old('id_barang.' . $i) }}"
                                             class="id-barang">
 
                                         <div
-                                            class="new-barang-fields mt-2
-            {{ old('id_barang.' . $i) ? 'hidden' : '' }}">
-
+                                            class="new-barang-fields space-y-2 {{ old('id_barang.' . $i) ? 'hidden' : '' }}">
                                             <select name="id_kategori_new[]"
-                                                class="w-full rounded-lg border-gray-300 dark:bg-slate-900 dark:border-slate-700  mb-1">
+                                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors bg-white">
                                                 <option value="">-- Pilih Kategori --</option>
                                                 @foreach ($kategori as $k)
                                                     <option value="{{ $k->id_kategori }}"
@@ -142,49 +173,53 @@
 
                                             <input type="text" name="barcode_new[]" placeholder="Barcode"
                                                 value="{{ old('barcode_new.' . $i) }}"
-                                                class="w-full rounded-lg border-gray-300 dark:bg-slate-900 dark:border-slate-700 dark:text-white mb-1">
+                                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors">
 
                                             @error('barcode_new.' . $i)
-                                                <p class="text-xs text-red-500 mb-1">{{ $message }}</p>
+                                                <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
                                             @enderror
 
                                             <input type="number" step="0.01" name="harga_jual_new[]"
                                                 placeholder="Harga jual" value="{{ old('harga_jual_new.' . $i) }}"
-                                                class="w-full rounded-lg border-gray-300 dark:bg-slate-900 dark:border-slate-700 ">
+                                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors">
 
                                             @error('harga_jual_new.' . $i)
                                                 <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
                                             @enderror
-
                                         </div>
                                     </td>
 
-                                    <td class="px-3 py-2">
+                                    <td class="px-4 py-4">
                                         <input type="number" name="jumlah[]" value="{{ old('jumlah.' . $i, 1) }}"
                                             min="1"
-                                            class="w-full rounded-lg border-gray-300 dark:bg-slate-900 dark:border-slate-700  jumlah">
+                                            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors text-center jumlah">
                                     </td>
 
-                                    <td class="px-3 py-2">
+                                    <td class="px-4 py-4">
                                         <input type="text" name="satuan[]" value="{{ old('satuan.' . $i, 'pcs') }}"
-                                            class="w-full rounded-lg border-gray-300 dark:bg-slate-900 dark:border-slate-700 ">
+                                            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors text-center">
                                     </td>
 
-                                    <td class="px-3 py-2">
-                                        <input type="number" name="harga_beli[]" value="{{ old('harga_beli.' . $i, 0) }}"
-                                            class="w-full rounded-lg border-gray-300 dark:bg-slate-900 dark:border-slate-700  harga">
+                                    <td class="px-4 py-4">
+                                        <input type="number" name="harga_beli[]"
+                                            value="{{ old('harga_beli.' . $i, 0) }}"
+                                            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors text-right harga">
                                     </td>
 
-                                    <td class="px-3 py-2">
+                                    <td class="px-4 py-4">
                                         <input type="number" readonly
                                             value="{{ old('jumlah.' . $i, 1) * old('harga_beli.' . $i, 0) }}"
-                                            class="w-full rounded-lg bg-gray-100 border-gray-300 dark:bg-slate-900 dark:border-slate-700  subtotal">
+                                            class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-right subtotal">
                                     </td>
 
-                                    <td class="px-3 py-2 text-center">
+                                    <td class="px-4 py-4 text-center">
                                         <button type="button"
-                                            class="remove px-2 py-1 bg-red-500 text-white rounded hover:bg-red-600">
-                                            ✕
+                                            class="inline-flex items-center justify-center w-8 h-8 bg-red-100 hover:bg-red-200 text-red-600 rounded-lg transition-colors remove">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none"
+                                                viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M6 18L18 6M6 6l12 12" />
+                                            </svg>
                                         </button>
                                     </td>
                                 </tr>
@@ -194,7 +229,11 @@
                 </div>
 
                 <button type="button" id="add-row"
-                    class="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-gray-200 rounded-lg hover:bg-gray-300 dark:bg-indigo-600 dark:hover:bg-slate-700">
+                    class="mt-6 inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-500 to-indigo-600 text-white rounded-xl hover:shadow-lg transition-all duration-200 font-medium shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                    </svg>
                     ➕ Tambah Barang
                 </button>
 
@@ -206,15 +245,24 @@
             </div>
 
             {{-- ACTION --}}
-            <div class="flex justify-end gap-3 mt-6">
-                <a href="{{ route('pembelian.index') }}" class="px-4 py-2 rounded-lg bg-gray-200 hover:bg-gray-300">
-                    Kembali
+            <div class="flex justify-end gap-4 mt-8">
+                <a href="{{ route('pembelian.index') }}"
+                    class="inline-flex items-center gap-2 px-6 py-3 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded-xl font-medium transition-all duration-200 shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                    ← Kembali
                 </a>
-                <button type="submit" class="px-5 py-2 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700">
-                    Simpan Pembelian
+                <button type="submit"
+                    class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl hover:shadow-lg transition-all duration-200 font-medium shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                    ✓ Simpan Pembelian
                 </button>
             </div>
-
         </form>
     </div>
 @endsection

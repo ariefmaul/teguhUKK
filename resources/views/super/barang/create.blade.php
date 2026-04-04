@@ -1,161 +1,175 @@
 @extends('layouts.super')
 
 @section('content')
-    <div class="py-12">
+    <div class="space-y-8">
+        {{-- Header --}}
+        <div>
+            <div class="flex items-center gap-3 mb-2">
+                <div
+                    class="w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl flex items-center justify-center">
+                    <span class="text-2xl">➕</span>
+                </div>
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900">Tambah Barang</h1>
+                    <p class="text-sm text-gray-600">Tambahkan produk baru ke inventori</p>
+                </div>
+            </div>
+        </div>
 
-
-        <div class="max-w-2xl dark:bg-slate-900 dark:border border-slate-700 rounded-2xl shadow p-6 mx-auto">
-
-            <h2 class="text-lg font-semibold dark:text-white mb-6">
-                Tambah Barang
-            </h2>
-
-            <form action="{{ route('barang.store') }}" method="POST" class="space-y-5">
+        {{-- Form Card --}}
+        <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-8">
+            <form action="{{ route('barang.store') }}" method="POST" class="space-y-6">
                 @csrf
 
-                <!-- Nama -->
-                <div>
-                    <label for="kategori" class="block text-sm font-medium dark:text-slate-300 mb-1">
-                        Kategori
-                    </label>
-                    <select name="id_kategori" id="kategori"
-                        class="w-full rounded-lg dark:bg-slate-800 border border-slate-700
-                       dark:text-white px-4 py-2
-                       focus:outline-none focus:ring-2 focus:ring-blue-500
-                       focus:border-blue-500 transition">
-                        <option value="">Pilih Kategori</option>
-                        @foreach ($kategoris as $kategori)
-                            <option value="{{ $kategori->id_kategori }}"
-                                {{ old('id_kategori') == $kategori->id_kategori ? 'selected' : '' }}>
-                                {{ $kategori->nama_kategori }}
-                            </option>
-                        @endforeach
-                    </select>
-                    @error('id_kategori')
-                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                    @enderror
-                </div>
-                <div>
-                    <label for="supplier" class="block text-sm font-medium dark:text-slate-300 mb-1">
-                        Supplier
-                    </label>
-                    <select name="id_supplier" id="supplier"
-                        class="w-full rounded-lg dark:bg-slate-800 border border-slate-700
-                       dark:text-white px-4 py-2
-                       focus:outline-none focus:ring-2 focus:ring-blue-500
-                       focus:border-blue-500 transition">
-                        <option value="">Pilih Supplier</option>
-                        @foreach ($suppliers as $supplier)
-                            <option value="{{ $supplier->id_supplier }}"
-                                {{ old('id_supplier') == $supplier->id_supplier ? 'selected' : '' }}>
-                                {{ $supplier->nama }}
-                            </option>
-                        @endforeach
-                    </select>
-                    @error('id_supplier')
-                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                    @enderror
-                </div>
-                <div>
-                    <label class="block text-sm font-medium dark:text-slate-300 mb-1">
-                        Nama Barang
-                    </label>
-                    <input type="text" name="nama_barang"
-                        class="w-full rounded-lg dark:bg-slate-800 border border-slate-700
-                       dark:text-white px-4 py-2
-                       focus:outline-none focus:ring-2 focus:ring-blue-500
-                       focus:border-blue-500 transition"
-                        placeholder="Masukkan nama barang" value="{{ old('nama_barang') }}">
-                    @error('nama_barang')
-                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                    @enderror
-                </div>
-                <div>
-                    <label for="barcode" class="block text-sm font-medium dark:text-slite-300 mb-1">Kode Barang</label>
-                    <input type="text" name="barcode" id="barcode"
-                        class="w-full rounded-lg dark:bg-slate-800 border border-slate-700
-                       dark:text-white px-4 py-2
-                       focus:outline-none focus:ring-2 focus:ring-blue-500
-                       focus:border-blue-500 transition"
-                        placeholder="Masukkan kode barang" value="{{ old('barcode') }}">
-                    @error('barcode')
-                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                    @enderror
-                </div>
-                <div>
-                    <label for="harga_beli" class="block text-sm font-medium dark:text-slate-300 mb-1">Harga Beli</label>
-                    <input type="text" name="harga_beli" id="harga_beli"
-                        class="w-full rounded-lg dark:bg-slate-800 border border-slate-700
-                       dark:text-white px-4 py-2
-                       focus:outline-none focus:ring-2 focus:ring-blue-500
-                       focus:border-blue-500 transition"
-                        placeholder="Masukkan harga beli" value="{{ old('harga_beli') }}">
-                    @error('harga_beli')
-                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                    @enderror
-                </div>
-                <div>
-                    <label for="harga_jual" class="block text-sm font-medium dark:text-slate-300 mb-1">Harga Jual</label>
-                    <input type="text" name="harga_jual" id="harga_jual"
-                        class="w-full rounded-lg dark:bg-slate-800 border border-slate-700
-                       dark:text-white px-4 py-2
-                       focus:outline-none focus:ring-2 focus:ring-blue-500
-                       focus:border-blue-500 transition"
-                        placeholder="Masukkan harga jual" value="{{ old('harga_jual') }}">
-                    @error('harga_jual')
-                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                    @enderror
-                </div>
-                <div>
-                    <label for="diskon" class="block text-sm font-medium dark:text-slate-300 mb-1">Diskon (%)</label>
-                    <input type="number" name="diskon" id="diskon" min="0" max="100"
-                        class="w-full rounded-lg dark:bg-slate-800 border border-slate-700
-                       dark:text-white px-4 py-2
-                       focus:outline-none focus:ring-2 focus:ring-blue-500
-                       focus:border-blue-500 transition"
-                        placeholder="Masukkan diskon (persen)" value="{{ old('diskon') }}">
-                    @error('diskon')
-                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                    @enderror
-                </div>
-                <div>
-                    <label for="satuan" class="block text-sm font-medium dark:text-slate-300 mb-1">Satuan</label>
-                    <input type="text" name="satuan" id="satuan"
-                        class="w-full rounded-lg dark:bg-slate-800 border border-slate-700
-                       dark:text-white px-4 py-2
-                       focus:outline-none focus:ring-2 focus:ring-blue-500
-                       focus:border-blue-500 transition"
-                        placeholder="Masukkan satuan" value="{{ old('satuan') }}">
-                    @error('satuan')
-                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                    @enderror
-                </div>
-                <div>
-                    <label for="stok" class="block text-sm font-medium dark:text-slate-300 mb-1">Stok</label>
-                    <input type="number" name="stok" id="stok"
-                        class="w-full rounded-lg dark:bg-slate-800 border border-slate-700
-                       dark:text-white px-4 py-2
-                       focus:outline-none focus:ring-2 focus:ring-blue-500
-                       focus:border-blue-500 transition"
-                        placeholder="Masukkan stok" value="{{ old('stok') }}">
-                    @error('stok')
-                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                    @enderror
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {{-- Kategori --}}
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">
+                            📂 Kategori <span class="text-red-500">*</span>
+                        </label>
+                        <select name="id_kategori" id="kategori"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition @error('id_kategori') border-red-500 @enderror">
+                            <option value="">-- Pilih Kategori --</option>
+                            @foreach ($kategoris as $kategori)
+                                <option value="{{ $kategori->id_kategori }}"
+                                    {{ old('id_kategori') == $kategori->id_kategori ? 'selected' : '' }}>
+                                    {{ $kategori->nama_kategori }}
+                                </option>
+                            @endforeach
+                        </select>
+                        @error('id_kategori')
+                            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    {{-- Supplier --}}
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">
+                            🚚 Supplier <span class="text-red-500">*</span>
+                        </label>
+                        <select name="id_supplier" id="supplier"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition @error('id_supplier') border-red-500 @enderror">
+                            <option value="">-- Pilih Supplier --</option>
+                            @foreach ($suppliers as $supplier)
+                                <option value="{{ $supplier->id_supplier }}"
+                                    {{ old('id_supplier') == $supplier->id_supplier ? 'selected' : '' }}>
+                                    {{ $supplier->nama }}
+                                </option>
+                            @endforeach
+                        </select>
+                        @error('id_supplier')
+                            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    {{-- Nama Barang --}}
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">
+                            📦 Nama Barang <span class="text-red-500">*</span>
+                        </label>
+                        <input type="text" name="nama_barang"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition @error('nama_barang') border-red-500 @enderror"
+                            placeholder="Contoh: Buku Tulis A4" value="{{ old('nama_barang') }}">
+                        @error('nama_barang')
+                            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    {{-- Kode Barang --}}
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">
+                            🏷️ Kode Barang <span class="text-red-500">*</span>
+                        </label>
+                        <input type="text" name="barcode" id="barcode"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition @error('barcode') border-red-500 @enderror"
+                            placeholder="Contoh: BRG001" value="{{ old('barcode') }}">
+                        @error('barcode')
+                            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    {{-- Harga Beli --}}
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">
+                            💰 Harga Beli <span class="text-red-500">*</span>
+                        </label>
+                        <input type="number" name="harga_beli" id="harga_beli"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition @error('harga_beli') border-red-500 @enderror"
+                            placeholder="0" value="{{ old('harga_beli') }}">
+                        @error('harga_beli')
+                            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    {{-- Harga Jual --}}
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">
+                            💵 Harga Jual <span class="text-red-500">*</span>
+                        </label>
+                        <input type="number" name="harga_jual" id="harga_jual"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition @error('harga_jual') border-red-500 @enderror"
+                            placeholder="0" value="{{ old('harga_jual') }}">
+                        @error('harga_jual')
+                            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    {{-- Diskon --}}
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">
+                            🎁 Diskon (%)
+                        </label>
+                        <input type="number" name="diskon" id="diskon" min="0" max="100"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition @error('diskon') border-red-500 @enderror"
+                            placeholder="0" value="{{ old('diskon') }}">
+                        @error('diskon')
+                            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    {{-- Satuan --}}
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">
+                            📏 Satuan <span class="text-red-500">*</span>
+                        </label>
+                        <input type="text" name="satuan" id="satuan"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition @error('satuan') border-red-500 @enderror"
+                            placeholder="Contoh: Pcs, Box, Dus" value="{{ old('satuan') }}">
+                        @error('satuan')
+                            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    {{-- Stok --}}
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">
+                            📊 Stok Awal <span class="text-red-500">*</span>
+                        </label>
+                        <input type="number" name="stok" id="stok"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition @error('stok') border-red-500 @enderror"
+                            placeholder="0" value="{{ old('stok') }}">
+                        @error('stok')
+                            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
                 </div>
 
-
-                <!-- Button -->
-                <div class="pt-4 flex gap-3">
+                {{-- Action Buttons --}}
+                <div class="pt-6 flex gap-3 border-t border-gray-200">
                     <button type="submit"
-                        class="px-5 py-2 bg-blue-600 hover:bg-blue-700
-                       text-white text-sm font-medium rounded-lg shadow
-                       transition">
-                        Simpan
+                        class="inline-flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-bold rounded-lg shadow-lg transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        Simpan Barang
                     </button>
 
                     <a href="{{ route('barang.index') }}"
-                        class="px-5 py-2 bg-slate-700 hover:bg-slate-600
-                      text-white text-sm font-medium rounded-lg transition">
+                        class="inline-flex items-center gap-2 px-8 py-3 bg-gray-400 hover:bg-gray-500 text-white font-bold rounded-lg transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
                         Batal
                     </a>
                 </div>

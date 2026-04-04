@@ -143,8 +143,11 @@ class PelangganController extends Controller
             'no_telepon' => $request->no_telepon,
             'alamat_pelanggan' => $request->alamat_pelanggan,
         ]);
-
-        return redirect()->route('masterPelanggan.index')->with('success', 'Data berhasil diupdate');
+        if (auth()->user()->id_role == 3) {
+            return redirect()->route('pelanggan.index')->with('success', 'Data berhasil diupdate');
+        } else {
+            return redirect()->route('masterPelanggan.index', $request->query())->with('success', 'Data berhasil diupdate');
+        }
     }
 
     /**

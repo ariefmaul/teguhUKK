@@ -1,174 +1,154 @@
 @extends('layouts.super')
 
 @section('content')
-    <div class="py-12">
+    <div class="space-y-8">
+        {{-- Header --}}
+        <div>
+            <div class="flex items-center gap-3 mb-2">
+                <div
+                    class="w-12 h-12 bg-gradient-to-br from-teal-500 to-cyan-600 rounded-2xl flex items-center justify-center">
+                    <span class="text-2xl">➕</span>
+                </div>
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900">Tambah User</h1>
+                    <p class="text-sm text-gray-600">Buat akun pengguna baru</p>
+                </div>
+            </div>
+        </div>
 
-
-        <div class="max-w-2xl dark:bg-slate-900 dark:border border-slate-700 rounded-2xl shadow p-6 mx-auto">
-
-            <h2 class="text-lg font-semibold dark:text-white mb-6">
-                Tambah User
-            </h2>
-
-
-            {{-- @if ($errors->any())
-    <div class="mb-4 p-4 rounded-lg bg-red-600 dark:text-white text-sm">
-        <ul class="list-disc pl-5 space-y-1">
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    </div>
-@endif --}}
-            <form action="{{ route('users.store') }}" method="POST" class="space-y-5">
+        {{-- Form Card --}}
+        <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-8">
+            <form action="{{ route('users.store') }}" method="POST" class="space-y-6">
                 @csrf
 
-                <!-- Nama -->
-                <div>
-                    <label class="block text-sm font-medium dark:text-slate-300 mb-1">
-                        Nama
-                    </label>
-                    <input type="text" name="nama_lengkap"
-                        class="w-full rounded-lg dark:bg-slate-800 border border-slate-700
-                       dark:text-white px-4 py-2
-                       focus:outline-none focus:ring-2 focus:ring-blue-500
-                       focus:border-blue-500 transition"
-                        placeholder="Masukkan nama" value="{{ old('nama_lengkap') }}">
-                    @error('nama_lengkap')
-                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                    @enderror
-                </div>
-                {{-- username --}}
-                <div>
-                    <label class="block text-sm font-medium dark:text-slate-300 mb-1">
-                        Username
-                    </label>
-                    <input type="text" name="username"
-                        class="w-full rounded-lg dark:bg-slate-800 border border-slate-700
-                       dark:text-white px-4 py-2
-                       focus:outline-none focus:ring-2 focus:ring-blue-500
-                       focus:border-blue-500 transition"
-                        placeholder="Masukkan username" value="{{ old('username') }}">
-                    @error('username')
-                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                    @enderror
-                </div>
-
-                <!-- Email -->
-                <div>
-                    <label class="block text-sm font-medium dark:text-slate-300 mb-1">
-                        Email
-                    </label>
-                    <input type="email" name="email"
-                        class="w-full rounded-lg dark:bg-slate-800 border border-slate-700
-                       dark:text-white px-4 py-2
-                       focus:outline-none focus:ring-2 focus:ring-blue-500
-                       focus:border-blue-500 transition"
-                        placeholder="Masukkan email" value="{{ old('email') }}">
-                    @error('email')
-                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                    @enderror
-                </div>
-
-                <!-- Password -->
-                <div>
-                    <label class="block text-sm font-medium dark:text-slate-300 mb-1">
-                        Password
-                    </label>
-                    <input type="password" name="password"
-                        class="w-full rounded-lg dark:bg-slate-800 border border-slate-700
-                       dark:text-white px-4 py-2
-                       focus:outline-none focus:ring-2 focus:ring-blue-500
-                       focus:border-blue-500 transition"
-                        placeholder="Masukkan password" value="{{ old('password') }}">
-                    @error('password')
-                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                    @enderror
-                </div>
-
-                <div>
-                    <label class="block text-sm font-medium dark:text-slate-300 mb-1">
-                        Confirm Password
-                    </label>
-                    <input type="password" name="password_confirmation"
-                        class="w-full rounded-lg dark:bg-slate-800 border border-slate-700
-                       dark:text-white px-4 py-2
-                       focus:outline-none focus:ring-2 focus:ring-blue-500
-                       focus:border-blue-500 transition"
-                        placeholder="Masukkan konfirmasi password" value="{{ old('password_confirmation') }}">
-                    @error('password_confirmation')
-                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                    @enderror
-                </div>
-
-                <!-- Role -->
-                <!-- Role -->
-                <div>
-                    <label class="block text-sm font-medium dark:text-slate-300 mb-1">
-                        Role
-                    </label>
-                    <select name="id_role" id="roleSelect"
-                        class="w-full rounded-lg dark:bg-slate-800 border border-slate-700
-               dark:text-white px-4 py-2
-               focus:outline-none focus:ring-2 focus:ring-blue-500
-               transition">
-                        <option value="">-- Pilih Role --</option>
-                        @foreach ($roles as $role)
-                            <option value="{{ $role->id_role }}" data-role="{{ strtolower($role->nama_role) }}">
-                                {{ $role->nama_role }}
-                            </option>
-                        @endforeach
-                    </select>
-                    @error('id_role')
-                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                    @enderror
-                </div>
-
-                <!-- Sekolah (Hidden by default) -->
-                <div id="sekolahField">
-                    @if (auth()->user()->id_role == 1)
-                        <label class="block text-sm font-medium dark:text-slate-300 mb-1">
-                            Sekolah
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {{-- Nama Lengkap --}}
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">
+                            👤 Nama Lengkap <span class="text-red-500">*</span>
                         </label>
+                        <input type="text" name="nama_lengkap"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent transition @error('nama_lengkap') border-red-500 @enderror"
+                            placeholder="Contoh: Ahmad Surya" value="{{ old('nama_lengkap') }}">
+                        @error('nama_lengkap')
+                            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
 
-                        {{-- Super Admin bisa pilih --}}
-                        <select name="id_sekolah"
-                            class="w-full rounded-lg dark:bg-slate-800 border border-slate-700
-                   dark:text-white px-4 py-2
-                   focus:outline-none focus:ring-2 focus:ring-blue-500
-                   transition">
+                    {{-- Username --}}
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">
+                            🔑 Username <span class="text-red-500">*</span>
+                        </label>
+                        <input type="text" name="username"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent transition @error('username') border-red-500 @enderror"
+                            placeholder="Contoh: ahmad_surya" value="{{ old('username') }}">
+                        @error('username')
+                            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
 
-                            <option value="">-- Pilih Sekolah --</option>
+                    {{-- Email --}}
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">
+                            📧 Email <span class="text-red-500">*</span>
+                        </label>
+                        <input type="email" name="email"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent transition @error('email') border-red-500 @enderror"
+                            placeholder="Contoh: ahmad@example.com" value="{{ old('email') }}">
+                        @error('email')
+                            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
 
-                            @foreach ($sekolahs as $sekolah)
-                                <option value="{{ $sekolah->id_sekolah }}"
-                                    {{ old('id_sekolah') == $sekolah->id_sekolah ? 'selected' : '' }}>
-                                    {{ $sekolah->nama_sekolah }}
+                    {{-- Role --}}
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">
+                            🛡️ Role <span class="text-red-500">*</span>
+                        </label>
+                        <select name="id_role" id="roleSelect"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent transition @error('id_role') border-red-500 @enderror">
+                            <option value="">-- Pilih Role --</option>
+                            @foreach ($roles as $role)
+                                <option value="{{ $role->id_role }}" data-role="{{ strtolower($role->nama_role) }}">
+                                    {{ $role->nama_role }}
                                 </option>
                             @endforeach
                         </select>
-                    @else
-                        {{-- Hidden input supaya tetap terkirim --}}
-                        <input type="hidden" name="id_sekolah" value="{{ auth()->user()->id_sekolah }}">
-                    @endif
+                        @error('id_role')
+                            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
 
-                    @error('id_sekolah')
-                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                    @enderror
+                    {{-- Password --}}
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">
+                            🔒 Password <span class="text-red-500">*</span>
+                        </label>
+                        <input type="password" name="password"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent transition @error('password') border-red-500 @enderror"
+                            placeholder="Minimal 8 karakter" value="{{ old('password') }}">
+                        @error('password')
+                            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    {{-- Confirm Password --}}
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">
+                            🔒 Konfirmasi Password <span class="text-red-500">*</span>
+                        </label>
+                        <input type="password" name="password_confirmation"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent transition @error('password_confirmation') border-red-500 @enderror"
+                            placeholder="Ulangi password" value="{{ old('password_confirmation') }}">
+                        @error('password_confirmation')
+                            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
                 </div>
 
-                <!-- Button -->
-                <div class="pt-4 flex gap-3">
+                {{-- Sekolah Field (Hidden by default) --}}
+                <div id="sekolahField" class="hidden">
+                    @if (auth()->user()->id_role == 1)
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">
+                                🏫 Sekolah <span class="text-red-500">*</span>
+                            </label>
+                            <select name="id_sekolah"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent transition @error('id_sekolah') border-red-500 @enderror">
+                                <option value="">-- Pilih Sekolah --</option>
+                                @foreach ($sekolahs as $sekolah)
+                                    <option value="{{ $sekolah->id_sekolah }}"
+                                        {{ old('id_sekolah') == $sekolah->id_sekolah ? 'selected' : '' }}>
+                                        {{ $sekolah->nama_sekolah }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            @error('id_sekolah')
+                                <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                            @enderror
+                        </div>
+                    @else
+                        <input type="hidden" name="id_sekolah" value="{{ auth()->user()->id_sekolah }}">
+                    @endif
+                </div>
+
+                {{-- Action Buttons --}}
+                <div class="pt-6 flex gap-3 border-t border-gray-200">
                     <button type="submit"
-                        class="px-5 py-2 bg-blue-600 hover:bg-blue-700
-                       text-white text-sm font-medium rounded-lg shadow
-                       transition">
-                        Simpan
+                        class="inline-flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 text-white font-bold rounded-lg shadow-lg transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        Simpan User
                     </button>
 
                     <a href="{{ route('users.index') }}"
-                        class="px-5 py-2 bg-slate-700 hover:bg-slate-600
-                      text-white text-sm font-medium rounded-lg transition">
+                        class="inline-flex items-center gap-2 px-8 py-3 bg-gray-400 hover:bg-gray-500 text-white font-bold rounded-lg transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                            </path>
+                        </svg>
                         Batal
                     </a>
                 </div>

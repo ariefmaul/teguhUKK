@@ -1,159 +1,155 @@
 @extends('layouts.super')
+
 @section('content')
-    <div class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm mb-6 border border-slate-200 dark:border-slate-700">
-        <h2 class="text-lg font-semibold dark:text-white mb-4">
-            Trash Barang
-        </h2>
-        <p class="text-sm text-slate-600 dark:text-slate-300">
-            Daftar barang yang telah dihapus. Anda dapat mengembalikan atau menghapus secara permanen.
-        </p>
-        <div class="flex flex-col sm:flex-row sm:items-end gap-4 w-full">
-
-
-
-            <!-- SEARCH -->
-            <div class="w-full sm:w-80">
-                <form action="{{ route('trash.barang') }}" method="GET" class="space-y-1">
-                    <label class="text-sm font-medium text-slate-600 dark:text-slate-300">
-                        Cari Barang
-                    </label>
-
-                    <div class="relative">
-                        <input type="text" name="search" id="search" value="{{ request('search') }}"
-                            placeholder="Ketik keyword..."
-                            class="block w-full rounded-md
-                                      border border-slate-300 dark:border-slate-700
-                                      dark:bg-slate-800 dark:text-white
-                                      focus:ring-blue-500 focus:border-blue-500">
-
-                        <button type="submit"
-                            class="absolute right-2 top-1/2 -translate-y-1/2
-                                   px-3 py-1 bg-slate-700 hover:bg-slate-800
-                                   text-white text-sm font-medium rounded-md transition">
-                            Cari
-                        </button>
-                    </div>
-                </form>
+    <!-- Hero Section -->
+    <div class="bg-gradient-to-r from-slate-500 to-gray-600 rounded-3xl p-8 mb-6 text-white shadow-lg">
+        <div class="flex items-center gap-4">
+            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                    stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
             </div>
-
-            <!-- RIGHT SECTION -->
-
-            <div class=" w-24">
-                <label for="paginate" class="mr-2 text-sm text-slate-500 font-medium">Tampilkan:</label>
-                <select name="paginate" id="paginate"
-                    onchange="window.location.href='{{ route('trash.barang') }}?paginate=' + this.value + '&search={{ request('search') }}&id_sekolah={{ request('id_sekolah') }}'"
-                    class="px-3 py-2 bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full transition">
-                    <option value="10" {{ request('paginate') == 10 ? 'selected' : '' }}>10</option>
-                    <option value="25" {{ request('paginate') == 25 ? 'selected' : '' }}>25</option>
-                    <option value="50" {{ request('paginate') == 50 ? 'selected' : '' }}>50</option>
-                    <option value="100" {{ request('paginate') == 100 ? 'selected' : '' }}>100</option>
-                </select>
+            <div>
+                <h1 class="text-3xl font-bold mb-2">🗑️ Trash Barang</h1>
+                <p class="text-slate-100">Kelola data barang yang telah dihapus</p>
             </div>
-
-
-
         </div>
     </div>
 
-    {{-- alert --}}
+    <!-- Filter & Actions Card -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-6">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+            <!-- Left Section -->
+            <div class="flex flex-col sm:flex-row sm:items-end gap-4 w-full">
+                <!-- Search -->
+                <div class="w-full sm:w-80">
+                    <form action="{{ route('trash.barang') }}" method="GET" class="space-y-2">
+                        <label class="block text-sm font-medium text-slate-700">🔍 Cari Barang</label>
+                        <div class="relative">
+                            <input type="text" name="search" id="search" value="{{ request('search') }}"
+                                placeholder="Ketik nama barang..."
+                                class="w-full px-4 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-slate-500 focus:border-slate-500 transition-colors pr-20">
+                            <button type="submit"
+                                class="absolute right-2 top-1/2 -translate-y-1/2 px-4 py-1.5 bg-slate-600 hover:bg-slate-700 text-white text-sm font-medium rounded-lg transition-colors">
+                                Cari
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Pagination -->
+                <div class="w-32">
+                    <label for="paginate" class="block text-sm font-medium text-slate-700 mb-2">📊 Tampilkan</label>
+                    <select name="paginate" id="paginate"
+                        onchange="window.location.href='{{ route('trash.barang') }}?paginate=' + this.value + '&search={{ request('search') }}&id_sekolah={{ request('id_sekolah') }}'"
+                        class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-slate-500 focus:border-slate-500 transition-colors">
+                        <option value="10" {{ request('paginate') == 10 ? 'selected' : '' }}>10</option>
+                        <option value="25" {{ request('paginate') == 25 ? 'selected' : '' }}>25</option>
+                        <option value="50" {{ request('paginate') == 50 ? 'selected' : '' }}>50</option>
+                        <option value="100" {{ request('paginate') == 100 ? 'selected' : '' }}>100</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Alert -->
     @if (session('success'))
-        <div class="mb-4 px-4 py-3 rounded-lg bg-green-600 text-white">
-            {{ session('success') }}
+        <div class="mb-6 px-6 py-4 bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-2xl shadow-sm">
+            ✅ {{ session('success') }}
         </div>
     @endif
-    <div class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm mb-6 border border-slate-200 dark:border-slate-700">
+
+    <!-- Data Table -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200">
+            <h3 class="text-lg font-semibold text-slate-800">📦 Daftar Barang Terhapus</h3>
+            <p class="text-sm text-slate-600 mt-1">Data barang yang telah dihapus dapat dikembalikan atau dihapus permanen
+            </p>
+        </div>
+
         <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-slate-200 dark:divide-slate-700">
-                <thead class="bg-slate-50 dark:bg-slate-700">
+            <table class="min-w-full text-sm text-left">
+                <thead class="bg-slate-50">
                     <tr>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Nama
-                        </th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Kode
-                            Barang
-                        </th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Kategori
-                        </th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Dihapus
-                            Oleh</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Dihapus
-                            Tanggal</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Dihapus
-                            Sejak</th>
-                        <th class="px-6 py-3 text-center text-xs font-medium text-slate-500 uppercase tracking-wider">Aksi
-                        </th>
+                        <th class="px-6 py-4 font-semibold text-slate-700">📦 Nama Barang</th>
+                        <th class="px-6 py-4 font-semibold text-slate-700">🏷️ Kode Barang</th>
+                        <th class="px-6 py-4 font-semibold text-slate-700">📂 Kategori</th>
+                        <th class="px-6 py-4 font-semibold text-slate-700">👤 Dihapus Oleh</th>
+                        <th class="px-6 py-4 font-semibold text-slate-700">📅 Tanggal Hapus</th>
+                        <th class="px-6 py-4 font-semibold text-slate-700">⏰ Lama Terhapus</th>
+                        <th class="px-6 py-4 font-semibold text-slate-700 text-center">⚙️ Aksi</th>
                     </tr>
                 </thead>
-                <tbody class="bg-white dark:bg-slate-800 divide-y divide-slate-200 dark:divide-slate-700">
+                <tbody class="divide-y divide-slate-200">
                     @if ($barangs->count() == 0)
                         <tr>
-                            <td colspan="7" class="px-6 py-10 text-center">
-                                <div class="flex flex-col items-center justify-center space-y-3">
-
+                            <td colspan="7" class="px-6 py-16 text-center">
+                                <div class="flex flex-col items-center justify-center space-y-4">
                                     <!-- Icon -->
-                                    <div
-                                        class="w-16 h-16 flex items-center justify-center rounded-full bg-slate-100 dark:bg-slate-700">
-                                        <svg xmlns="http://www.w3.org/2000/svg"
-                                            class="w-8 h-8 text-slate-400 dark:text-slate-300" fill="none"
-                                            viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                    <div class="w-20 h-20 flex items-center justify-center rounded-full bg-slate-100">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-slate-400"
+                                            fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                                             <path stroke-linecap="round" stroke-linejoin="round"
-                                                d="M9 12h6m-6 4h6M7 4h10a2 2 0 012 2v12a2 2 0 01-2 2H7a2 2 0 01-2-2V6a2 2 0 012-2z" />
+                                                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                                         </svg>
                                     </div>
-
                                     <!-- Title -->
-                                    <h3 class="text-base font-semibold text-slate-700 dark:text-slate-200">
-                                        Tidak Ada Data
-                                    </h3>
-
+                                    <h3 class="text-lg font-semibold text-slate-700">Trash Kosong</h3>
                                     <!-- Description -->
-                                    <p class="text-sm text-slate-500 dark:text-slate-400">
-                                        Belum ada data yang tersedia pada halaman ini.
-                                    </p>
-
+                                    <p class="text-sm text-slate-500 max-w-sm">Belum ada barang yang dihapus atau semua
+                                        sudah dikembalikan/dihapus permanen.</p>
                                 </div>
                             </td>
                         </tr>
                     @else
                         @foreach ($barangs as $barang)
-                            <tr>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-900 dark:text-white">
-                                    {{ $barang->nama_barang }}</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500 dark:text-slate-300">
-                                    {{ $barang->barcode }}</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500 dark:text-slate-300">
-                                    {{ $barang->kategori->nama_kategori ?? '-' }}</td>
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="px-6 py-4 text-slate-700 font-semibold">{{ $barang->nama_barang }}</td>
+                                <td class="px-6 py-4 text-slate-700 font-mono text-sm">{{ $barang->barcode }}</td>
+                                <td class="px-6 py-4 text-slate-700">
+                                    <span class="inline-flex items-center gap-2">
+                                        📂 {{ $barang->kategori->nama_kategori ?? 'Tidak ada kategori' }}
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 text-slate-700">
+                                    <span class="inline-flex items-center gap-2">
+                                        👤 {{ $barang->deletedBy ? $barang->deletedBy->name : 'Sistem' }}
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 text-slate-700 text-sm">
+                                    {{ $barang->deleted_at ? $barang->deleted_at->format('d M Y, H:i') : '-' }}
+                                </td>
+                                <td class="px-6 py-4 text-slate-700 text-sm">
+                                    <span class="inline-flex items-center gap-1 text-amber-600">
+                                        ⏰ {{ $barang->deleted_at ? $barang->deleted_at->diffForHumans() : '-' }}
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <div class="flex items-center justify-center gap-2">
+                                        {{-- Restore --}}
+                                        <form action="{{ route('trash.barang_restore', $barang->id_barang) }}"
+                                            method="POST" class="inline form-restore">
+                                            @csrf
+                                            <button type="button"
+                                                class="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-xl hover:from-green-600 hover:to-emerald-700 transition-all duration-200 text-sm font-medium shadow-sm">
+                                                ↩️ Restore
+                                            </button>
+                                        </form>
 
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500 dark:text-slate-300">
-                                    {{ $barang->deletedBy ? $barang->deletedBy->name : '-' }}</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500 dark:text-slate-300">
-                                    {{ $barang->deleted_at ? $barang->deleted_at->format('d M Y, H:i') : '-' }}</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500 dark:text-slate-300">
-                                    {{ $barang->deleted_at ? $barang->deleted_at->diffForHumans() : '-' }}</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-
-                                    {{-- Restore --}}
-                                    <form action="{{ route('trash.barang_restore', $barang->id_barang) }}" method="POST"
-                                        class="inline form-restore">
-                                        @csrf
-                                        <button type="button"
-                                            class="btn-restore inline-flex items-center px-3 py-1 bg-green-600 hover:bg-green-700
-                       text-white text-xs font-medium rounded-lg transition">
-                                            Restore
-                                        </button>
-                                    </form>
-
-                                    {{-- Delete Permanently --}}
-                                    <form action="{{ route('trash.barang_delete', $barang->id_barang) }}" method="POST"
-                                        class="inline form-delete">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="button"
-                                            class="btn-delete inline-flex items-center px-3 py-1 bg-red-600 hover:bg-red-700
-                       text-white text-xs font-medium rounded-lg transition">
-                                            Delete Permanently
-                                        </button>
-                                    </form>
-
+                                        {{-- Delete Permanently --}}
+                                        <form action="{{ route('trash.barang_delete', $barang->id_barang) }}"
+                                            method="POST" class="inline form-delete">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="button"
+                                                class="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-red-500 to-rose-600 text-white rounded-xl hover:from-red-600 hover:to-rose-700 transition-all duration-200 text-sm font-medium shadow-sm">
+                                                🗑️ Hapus Permanen
+                                            </button>
+                                        </form>
+                                    </div>
                                 </td>
                             </tr>
                         @endforeach
@@ -161,9 +157,13 @@
                 </tbody>
             </table>
         </div>
-        <div class="mt-4">
-            {{ $barangs->withQueryString()->links() }}
-        </div>
+
+        <!-- Pagination -->
+        @if ($barangs->hasPages())
+            <div class="px-6 py-4 border-t border-slate-200 bg-slate-50">
+                {{ $barangs->withQueryString()->links() }}
+            </div>
+        @endif
     </div>
 @endsection
 @section('scripts')
